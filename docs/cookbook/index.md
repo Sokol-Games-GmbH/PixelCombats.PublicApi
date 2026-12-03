@@ -6,6 +6,7 @@
 - Сделать матч TDM с подсчётом убийств/смертей: см. `services/damage.md`, `services/leaderboard.md`
 - Захват точек по зонам: см. `services/areas_triggers_views.md`
 - Неуязвимость после спавна: см. `services/timers.md`
+- Зомби видят выживших сквозь стены (или наоборот — никто никого): см. `services/contexted_properties.md`, раздел «Видеть сквозь стены»
 
 Примеры из папки `Examples`:
 

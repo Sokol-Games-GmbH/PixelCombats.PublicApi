@@ -58,6 +58,24 @@ namespace PixelCombats.Api.RoomServer.Services.DefaultPropertiesContexted
 	}
 
 	/// <summary>
+	/// кого игрок видит сквозь стены карты: вблизи — контур тела, над головой — стрелка, ник и оружие в руках, на любом расстоянии
+	/// </summary>
+	public enum SeeThroughWallsTypes
+	{
+		/// <summary>
+		/// только союзников — свою команду, если в комнате не меньше двух команд (по умолчанию). Цвет — по цвету команды
+		/// </summary>
+		Allies = 0,
+		/// <summary>
+		/// союзников и всех остальных игроков (например, зомби видят живых); остальные — красным
+		/// </summary>
+		AlliesAndEnemies = 1,
+		/// <summary>
+		/// никого
+		/// </summary>
+		Nobody = 2
+	}
+	/// <summary>
 	/// контекст стандартных контекстных свойств
 	/// </summary>
 	public interface IContextedPropertiesContext
@@ -83,6 +101,27 @@ namespace PixelCombats.Api.RoomServer.Services.DefaultPropertiesContexted
 		/// <para>если заданы бесконечные блоки то не учитывается</para>
 		/// </summary>
 		IApiProp<int, IContextedPropertiesContext> StartBlocksCount { get; }
+		/// <summary>
+		/// кого игрок видит сквозь стены карты; свойство смотрящего — задаётся комнате, команде или игроку
+		/// <para>пример, зомби видят живых: infected.ContextedProperties.SeeThroughWalls.Value = 1</para>
+		/// <para>клиенты до этого свойства его не знают: в режиме проверяйте, что свойство есть, перед записью</para>
+		/// </summary>
+		IApiProp<SeeThroughWallsTypes, IContextedPropertiesContext> SeeThroughWalls { get; }
+		/// <summary>
+		/// до какого расстояния (м) от игрока бойцы сквозь стены обведены контуром; дальше — только стрелка. По умолчанию 15.
+		/// <para>пример, зомби видят живых через всю карту: infected.ContextedProperties.SeeThroughWallsDistance.Value = 1000</para>
+		/// <para>вблизи (до 15 м) контур со свечением, дальше — тонкая линия</para>
+		/// </summary>
+		IApiProp<float, IContextedPropertiesContext> SeeThroughWallsDistance { get; }
+		/// <summary>
+		/// контур бойцов сквозь стены (по умолчанию да); нет — только стрелки и подписи
+		/// </summary>
+		IApiProp<bool, IContextedPropertiesContext> SeeThroughWallsOutline { get; }
+		/// <summary>
+		/// стрелка, оружие и ник над бойцами сквозь стены (по умолчанию да); нет — только контур, ник — по обычному правилу
+		/// (виден и ближе 15 м)
+		/// </summary>
+		IApiProp<bool, IContextedPropertiesContext> SeeThroughWallsArrows { get; }
 	}
 
 	/// <summary>
