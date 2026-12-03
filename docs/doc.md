@@ -36,7 +36,7 @@
  - Новая игра: [services/new_game.md](services/new_game.md)
  - Голосование за новую игру: [services/new_game_vote.md](services/new_game_vote.md)
  - Разрешения комнаты: [services/permissions.md](services/permissions.md)
- - Контекстные свойства: [services/contexted_properties.md](services/contexted_properties.md)
+ - Контекстные свойства (в том числе «видеть сквозь стены»): [services/contexted_properties.md](services/contexted_properties.md)
  - Комната: [services/room.md](services/room.md)
  - Чат комнаты: [services/chat.md](services/chat.md)
  - Попапы: [services/popups.md](services/popups.md)
