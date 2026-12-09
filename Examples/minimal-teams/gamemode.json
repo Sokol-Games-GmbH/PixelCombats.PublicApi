@@ -1,0 +1,17 @@
+{
+  "ApiVersion": 2,
+  "Name": "Пример: две команды",
+  "Description": "Синие против красных. Побеждает команда, первой набравшая 30 убийств.",
+  "StartClientVersion": 733,
+  "MapFilter": {
+    "IsBlank": false
+  },
+  "MapLists": [
+    { "MapListId": 324, "Name": "Официальные карты" }
+  ],
+  "Parameters": {
+    "Bool": [
+      { "Name": "FriendlyFire", "DisplayName": "Огонь по своим", "Default": false, "Order": 1 }
+    ]
+  }
+}

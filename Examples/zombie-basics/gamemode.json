@@ -1,0 +1,12 @@
+{
+  "ApiVersion": 2,
+  "Name": "Пример: зомби",
+  "Description": "Люди против зомби. Погибший человек становится зомби. Люди побеждают, если доживут до конца времени.",
+  "StartClientVersion": 733,
+  "MapFilter": {
+    "IsBlank": false
+  },
+  "MapLists": [
+    { "MapListId": 324, "Name": "Официальные карты" }
+  ]
+}
