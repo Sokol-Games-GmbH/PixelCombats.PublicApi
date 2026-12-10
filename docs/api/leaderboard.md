@@ -21,7 +21,7 @@
 - [Служба `LeaderBoard`](#служба-leaderboard): [`PlayerLeaderBoardValues`](#playerleaderboardvalues) · [`TeamLeaderBoardValue`](#teamleaderboardvalue) · [`PlayersWeightGetter`](#playersweightgetter) · [`TeamWeightGetter`](#teamweightgetter) · [`GetPlayers()`](#getplayers) · [`GetPlayers(team)`](#getplayersteam) · [`GetTeams()`](#getteams) · [`Compare(x, y)`](#comparex-y)
 - [Функция веса `ApiFunc`](#функция-веса-apifunc): [`Set(action)`](#setaction) · [`Remove()`](#remove)
 - [Столбец `DisplayValueHeader`](#столбец-displayvalueheader): [`Value`](#value) · [`DisplayName`](#displayname) · [`ShortDisplayName`](#shortdisplayname)
-- [Строки результата `LeaderBoardPlayerItem` и `LeaderBoardTeamItem`](#строки-результата-leaderboardplayeritem-и-leaderboardteamitem): [`Team`](#team) · [`Weight`](#weight)
+- [Строки результата `LeaderBoardPlayerItem` и `LeaderBoardTeamItem`](#строки-результата-leaderboardplayeritem-и-leaderboardteamitem): [`Player`](#player) · [`Weight`](#weight) · [`Team`](#team) · [`Weight`](#weight-1)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
 ## Служба `LeaderBoard`
@@ -218,10 +218,36 @@ ShortDisplayName: string | null
 
 | Тип | Поле | Тип поля | Что это |
 |---|---|---|---|
-| `LeaderBoardPlayerItem` | `Player` | `IPlayerApi` | игрок |
-| `LeaderBoardPlayerItem` | `Weight` | `number` | вес игрока |
+| `LeaderBoardPlayerItem` | [`Player`](#player) | `IPlayerApi` | игрок |
+| `LeaderBoardPlayerItem` | [`Weight`](#weight) | `number` | вес игрока |
 | `LeaderBoardTeamItem` | [`Team`](#team) | `ITeamApi` | команда |
-| `LeaderBoardTeamItem` | [`Weight`](#weight) | `number` | вес команды |
+| `LeaderBoardTeamItem` | [`Weight`](#weight-1) | `number` | вес команды |
+
+### Свойства `LeaderBoardPlayerItem`
+
+#### `Player`
+
+```ts
+Player: IPlayerApi
+```
+
+Игрок.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `Weight`
+
+```ts
+Weight: number
+```
+
+Вес игрока в лидерборде: значение [`PlayersWeightGetter`](#playersweightgetter) на момент вызова `GetPlayers()`. По нему `GetPlayers()` сортирует игроков по убыванию.
+
+**С версии:** после 1.802 · **Где работает:** у всех
+
+> [!WARNING]
+> В клиентах до 1.802 включительно `Weight` из JS не читается: `undefined`. Проверяйте `item.Weight !== undefined`;
+> в старых клиентах вес игрока берите из своего свойства.
 
 ### Свойства `LeaderBoardTeamItem`
 

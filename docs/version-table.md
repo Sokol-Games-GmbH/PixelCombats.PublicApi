@@ -5,7 +5,7 @@
 Здесь видно, с какой версии клиента Pixel Combats работает каждый член API режимов
 и есть ли он у игроков на старых версиях 1.740/1.741.
 
-Всего строк: 579. Новых (нет в 1.740/1.741): 17.
+Всего строк: 581. Новых (нет в 1.740/1.741): 18.
 
 ## Как читать
 
@@ -37,6 +37,7 @@
 | `Get` | [Interact](#interact) | метод | после 1.802 |
 | `OnUse` | [Interact](#interact) | событие | после 1.802 |
 | `ClientVersion` | [IPlayerPropertiesContext](#iplayerpropertiescontext) | свойство | после 1.802 |
+| `Weight` | [LeaderBoardPlayerItem](#leaderboardplayeritem) | поле | после 1.802 |
 | `MinClientVersion` | [Players](#players) | свойство | после 1.802 |
 | `IsHost` | [Room](#room) | свойство | после 1.802 |
 
@@ -126,6 +127,7 @@
 - [ITimersContext](#itimerscontext)
 - [IUIContext](#iuicontext)
 - [LeaderBoard](#leaderboard)
+- [LeaderBoardPlayerItem](#leaderboardplayeritem)
 - [LeaderBoardTeamItem](#leaderboardteamitem)
 - [Localization](#localization)
 - [log](#log)
@@ -1187,6 +1189,15 @@
 | `PlayersWeightGetter` | свойство | ≤1.733 | да |
 | `TeamLeaderBoardValue` | свойство | ≤1.733 | да |
 | `TeamWeightGetter` | свойство | ≤1.733 | да |
+
+## LeaderBoardPlayerItem
+
+Страница в справочнике: [LeaderBoardPlayerItem](api/leaderboard.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `Player` | свойство | ≤1.733 | да |
+| `Weight` | поле | после 1.802 | нет |
 
 ## LeaderBoardTeamItem
 

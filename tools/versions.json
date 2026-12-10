@@ -83,6 +83,7 @@
     "Validate": "validate.md",
     "AnalyticsParameter": "analytics.md",
     "ApiFunc": "leaderboard.md",
+    "LeaderBoardPlayerItem": "leaderboard.md",
     "LeaderBoardTeamItem": "leaderboard.md",
     "BlockArea": "basic-types.md",
     "Color": "basic-types.md",
