@@ -199,6 +199,7 @@ SkinId: number
 
 ```ts
 LookAt: Vector3 | null
+// не путать с методом бота IBot.LookAt(lookPoint: Vector3): void
 ```
 
 Точка, куда смотрит бот. По умолчанию не задана.

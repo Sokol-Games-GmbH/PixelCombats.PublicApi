@@ -18,9 +18,11 @@ API главного меню: оформление меню, создание �
 
 ## Содержание
 
-- [Служба `menu`](#служба-menu): [`ItemsService`](#itemsservice--не-работает) · [настройки меню `IMenuItemsService`](#настройки-меню-imenuitemsservice)
-- [Служба `RoomConstructor`](#служба-roomconstructor): [`TryCreateRoom(parameters)`](#trycreateroomparameters) · [`OnRoomCreated`](#onroomcreated) · [тип `RoomCreationParameters`](#тип-roomcreationparameters)
-- [Служба `Rooms`](#служба-rooms): [`ShowDetails(room)`](#showdetailsroom) · [`GetRoomByNameAsync(roomName)`](#getroombynameasyncroomname) · [`MakeRequestAsync(filter, onlyCompatibleVersions, includeFullRooms)`](#makerequestasyncfilter-onlycompatibleversions-includefullrooms) · [`OnRoomDetailsRequest`](#onroomdetailsrequest) · [комната `IRoomHandler`](#комната-iroomhandler) · [типы ответов](#типы-ответов-getroomsresponce-и-roomjoinresult)
+- [Служба `menu`](#служба-menu): [`ItemsService`](#itemsservice--не-работает) · [настройки меню `IMenuItemsService`](#настройки-меню-imenuitemsservice): [`Fireworks`](#fireworks--не-работает) · [`CristmasTree`](#cristmastree--не-работает) · [`SkyColor`](#skycolor--не-работает) · [`OnFireworks`](#onfireworks--не-работает) · [`OnCristmassTree`](#oncristmasstree--не-работает) · [`OnSkyColor`](#onskycolor--не-работает)
+- [Служба `RoomConstructor`](#служба-roomconstructor): [`TryCreateRoom(parameters, ct)`](#trycreateroomparameters-ct) · [`OnRoomCreated`](#onroomcreated) · [тип `RoomCreationParameters`](#тип-roomcreationparameters)
+- [Служба `Rooms`](#служба-rooms): [`ShowDetails(room)`](#showdetailsroom) · [`GetRoomByNameAsync(roomName)`](#getroombynameasyncroomname) · [`MakeRequestAsync(filter, onlyCompatibleVersions, includeFullRooms)`](#makerequestasyncfilter-onlycompatibleversions-includefullrooms) · [`OnRoomDetailsRequest`](#onroomdetailsrequest) · [типы ответов](#типы-ответов-getroomsresponce-и-roomjoinresult)
+- [Комната `IRoomHandler`](#комната-iroomhandler): [`Name`](#name) · [`PlayersMax`](#playersmax) · [`PlayersCount`](#playerscount) · [`HasPassword`](#haspassword) · [`IsExperimental`](#isexperimental) · [`IsOpen`](#isopen) · [`MinLvl`](#minlvl) · [`GameMode`](#gamemode) · [`GameModeParameters`](#gamemodeparameters) · [`Map`](#map) · [`IsFull`](#isfull) · [`IsClientVersionCorrectForGameMode`](#isclientversioncorrectforgamemode) · [`NetworkVersion`](#networkversion) · [`MapListId`](#maplistid) · [`Join(password)`](#joinpassword)
+- [Фильтр комнат `IRoomsFilter`](#фильтр-комнат-iroomsfilter): [`FilterRoom(room)`](#filterroomroom)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
 ## Служба `menu`
@@ -40,9 +42,9 @@ readonly ItemsService: IMenuItemsService
 > [!CAUTION]
 > **Не работает**: реализации в клиенте нет. Замены пока нет.
 
-### Настройки меню `IMenuItemsService`
+## Настройки меню `IMenuItemsService`
 
-Доступ: `menu.ItemsService`. Члены перечислены для справки: служба не работает.
+Доступ: `menu.ItemsService`. Члены перечислены для справки: служба не работает. Подробнее о каждом — в разделах ниже.
 
 | Член | Тип | Что это |
 |---|---|---|
@@ -53,14 +55,96 @@ readonly ItemsService: IMenuItemsService
 | `OnCristmassTree` | событие | изменилось `CristmasTree` |
 | `OnSkyColor` | событие | изменилось `SkyColor` |
 
+### Свойства
+
+#### `Fireworks` — не работает
+
+```ts
+Fireworks: boolean
+```
+
+Фейерверки на заднем плане меню. Свойство для чтения и записи.
+
+**С версии:** ≤1.733 · **Где работает:** нигде (реализации в клиенте нет)
+
+> [!CAUTION]
+> **Не работает**: реализации `IMenuItemsService` в клиенте нет. Замены пока нет.
+
+#### `CristmasTree` — не работает
+
+```ts
+CristmasTree: boolean
+```
+
+Новогодняя ёлка в меню. Имя пишется именно так. Свойство для чтения и записи.
+
+**С версии:** ≤1.733 · **Где работает:** нигде (реализации в клиенте нет)
+
+> [!CAUTION]
+> **Не работает**: реализации `IMenuItemsService` в клиенте нет. Замены пока нет.
+
+#### `SkyColor` — не работает
+
+```ts
+SkyColor: Color
+```
+
+Делает небо меню заданного цвета. Свойство для чтения и записи.
+
+**С версии:** ≤1.733 · **Где работает:** нигде (реализации в клиенте нет)
+
+> [!CAUTION]
+> **Не работает**: реализации `IMenuItemsService` в клиенте нет. Замены пока нет.
+
+### События
+
+#### `OnFireworks` — не работает
+
+```ts
+OnFireworks.Add((service: IMenuItemsService) => void)
+```
+
+Изменилось `Fireworks`. В C# это обычное событие `event Action<IMenuItemsService>`.
+
+**С версии:** ≤1.733 · **Где работает:** нигде (реализации в клиенте нет)
+
+> [!CAUTION]
+> **Не работает**: реализации `IMenuItemsService` в клиенте нет. Замены пока нет.
+
+#### `OnCristmassTree` — не работает
+
+```ts
+OnCristmassTree.Add((service: IMenuItemsService) => void)
+```
+
+Изменилось `CristmasTree`. Имя события пишется с двумя `s`, в отличие от свойства. В C# это обычное событие `event Action<IMenuItemsService>`.
+
+**С версии:** ≤1.733 · **Где работает:** нигде (реализации в клиенте нет)
+
+> [!CAUTION]
+> **Не работает**: реализации `IMenuItemsService` в клиенте нет. Замены пока нет.
+
+#### `OnSkyColor` — не работает
+
+```ts
+OnSkyColor.Add((service: IMenuItemsService) => void)
+```
+
+Изменилось `SkyColor`. В C# это обычное событие `event Action<IMenuItemsService>`.
+
+**С версии:** ≤1.733 · **Где работает:** нигде (реализации в клиенте нет)
+
+> [!CAUTION]
+> **Не работает**: реализации `IMenuItemsService` в клиенте нет. Замены пока нет.
+
 ## Служба `RoomConstructor`
 
 ### Методы
 
-#### `TryCreateRoom(parameters)`
+#### `TryCreateRoom(parameters, ct)`
 
 ```ts
-TryCreateRoom(parameters: RoomCreationParameters): Promise<boolean>
+TryCreateRoom(parameters: RoomCreationParameters, ct?: CancellationToken): Promise<boolean>
 ```
 
 Пытается создать комнату. Этим пользуется само меню.
@@ -68,12 +152,16 @@ TryCreateRoom(parameters: RoomCreationParameters): Promise<boolean>
 | Параметр | Тип | Что это |
 |---|---|---|
 | `parameters` | `RoomCreationParameters` | параметры комнаты ([тип](#тип-roomcreationparameters)) |
+| `ct` | `CancellationToken` | токен отмены; в C# необязательный |
 
 **Возвращает:** обещание `boolean` — удалось ли создать комнату.
 
 **С версии:** ≤1.733 · **Где работает:** режиму недоступно
 
 - В C# есть второй, необязательный аргумент — токен отмены.
+
+> [!NOTE]
+> В интерфейсе `IRoomConstructor` у `ct` есть значение по умолчанию — пустой токен (`new()`), который никогда не отменяется. В JS клиент кладёт под именем `RoomConstructor` сам объект `RoomConstructorService`, а у его метода `TryCreateRoom(parameters, ct)` значения по умолчанию нет. Как движок Jint заполняет пропущенный из JS `ct`, по коду клиента не видно: Jint подключён готовой библиотекой. Если токен отменён, метод возвращает `false` без сообщения об ошибке.
 
 ### События
 
@@ -167,9 +255,9 @@ OnRoomDetailsRequest.Add((room: IRoomHandler, service: Rooms) => void)
 
 **С версии:** ≤1.733 · **Где работает:** режиму недоступно
 
-### Комната `IRoomHandler`
+## Комната `IRoomHandler`
 
-Элемент списка комнат. Все поля только для чтения.
+Элемент списка комнат. Все поля только для чтения. Подробнее о каждом — в разделах ниже.
 
 | Член | Тип | Что это |
 |---|---|---|
@@ -189,6 +277,174 @@ OnRoomDetailsRequest.Add((room: IRoomHandler, service: Rooms) => void)
 | `MapListId` | `number \| null` | выбранный официальный список карт |
 | `Join(password?)` | `Promise<RoomJoinResult>` | войти в комнату |
 
+### Свойства
+
+#### `Name`
+
+```ts
+readonly Name: string
+```
+
+Имя комнаты.
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+#### `PlayersMax`
+
+```ts
+readonly PlayersMax: number
+```
+
+Максимум игроков в комнате. Если данных о комнате нет, клиент возвращает `0`.
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+#### `PlayersCount`
+
+```ts
+readonly PlayersCount: number
+```
+
+Сколько игроков в комнате сейчас. Если данных о комнате нет, клиент возвращает `0`.
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+#### `HasPassword`
+
+```ts
+readonly HasPassword: boolean
+```
+
+`true`, если у комнаты есть пароль. Тогда `Join()` без аргумента сначала просит игрока ввести пароль.
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+#### `IsExperimental`
+
+```ts
+readonly IsExperimental: boolean
+```
+
+`true`, если это экспериментальная комната, созданная разработчиком.
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+#### `IsOpen`
+
+```ts
+readonly IsOpen: boolean
+```
+
+Если `false`, войти в комнату нельзя никак. Если данных о комнате нет, клиент возвращает `false`.
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+#### `MinLvl`
+
+```ts
+readonly MinLvl: number
+```
+
+Минимальный уровень игрока для входа или `0`. Если уровень игрока ниже, `Join` показывает сообщение и не входит в комнату.
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+#### `GameMode`
+
+```ts
+readonly GameMode: GameModeMeta
+```
+
+Игровой режим комнаты. Если данных о комнате нет, клиент возвращает пустой `GameModeMeta`, а не `null`.
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+#### `GameModeParameters`
+
+```ts
+readonly GameModeParameters: GameModeParametersValues
+```
+
+Значения параметров игрового режима, выбранные при создании комнаты. Если данных нет, клиент возвращает пустой набор значений.
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+#### `Map`
+
+```ts
+readonly Map: MapMeta
+```
+
+Карта комнаты. Если данных о комнате нет, клиент возвращает пустой `MapMeta`, а не `null`.
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+#### `IsFull`
+
+```ts
+readonly IsFull: boolean
+```
+
+`true`, если комната полная. Клиент считает так: `PlayersCount` равно `PlayersMax`.
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+#### `IsClientVersionCorrectForGameMode`
+
+```ts
+readonly IsClientVersionCorrectForGameMode: boolean
+```
+
+`true`, если версия режима подходит этому клиенту. Клиент сравнивает свою версию со `StartClientVersion` и `EndClientVersion` режима; `0` означает «без ограничения».
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+- Если значение `false`, `Join` не входит в комнату и возвращает ошибку о несовместимой версии режима.
+
+#### `NetworkVersion`
+
+```ts
+readonly NetworkVersion: string
+```
+
+Версия сетевого протокола комнаты.
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+- Если она не совпадает с версией сетевой игры клиента, `Join` не входит в комнату и возвращает ошибку о несовместимой версии клиента.
+
+#### `MapListId`
+
+```ts
+readonly MapListId: number | null
+```
+
+Выбранный официальный список карт, если он есть; иначе `null`.
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+### Методы
+
+#### `Join(password)`
+
+```ts
+Join(password: string): Promise<RoomJoinResult>
+Join(): Promise<RoomJoinResult>
+```
+
+Пытается войти в комнату. Есть два варианта: с паролем и без аргумента.
+
+| Параметр | Тип | Что это |
+|---|---|---|
+| `password` | `string` | пароль комнаты; во втором варианте не передаётся |
+
+**Возвращает:** обещание `RoomJoinResult` ([тип](#типы-ответов-getroomsresponce-и-roomjoinresult)): `IsJoined` и текст ошибки в `Error`.
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+- `Join()` без аргумента: если у комнаты есть пароль, клиент просит игрока ввести его; если игрок отменил ввод, результат — `IsJoined: false`.
+- Пока идёт вход в одну комнату, новый вызов `Join` завершается исключением.
+
 ### Типы ответов `GetRoomsResponce` и `RoomJoinResult`
 
 | Тип | Поле | Тип поля | Что это |
@@ -198,6 +454,30 @@ OnRoomDetailsRequest.Add((room: IRoomHandler, service: Rooms) => void)
 | `GetRoomsResponce` | `Rooms` | `IRoomHandler[]` | список комнат |
 | `RoomJoinResult` | `IsJoined` | `boolean` | войти удалось |
 | `RoomJoinResult` | `Error` | `string \| null` | ошибка входа |
+
+## Фильтр комнат `IRoomsFilter`
+
+Фильтр для `MakeRequestAsync`: решает, попадёт ли комната в список.
+
+### Методы
+
+#### `FilterRoom(room)`
+
+```ts
+FilterRoom(room: IRoomHandler): boolean
+```
+
+Проверяет комнату из списка комнат.
+
+| Параметр | Тип | Что это |
+|---|---|---|
+| `room` | `IRoomHandler` | проверяемая комната ([тип](#комната-iroomhandler)) |
+
+**Возвращает:** `true`, если комната подходит.
+
+**С версии:** ≤1.733 · **Где работает:** режиму недоступно
+
+- В C# есть готовый фильтр по имени: `RoomFilters.Name(roomName)` оставляет комнаты, у которых `Name` совпадает с `roomName`.
 
 ## Примеры
 
