@@ -208,6 +208,11 @@ def api_entries(members, types):
     return out
 
 
+def entry_name(e):
+    """Имя записи для отчёта: Тип.Член, у перечисления — просто Тип."""
+    return e["name"] if e["kind"] == "enum" else "%s.%s" % (e["owner"], e["name"])
+
+
 def base(t):
     return t.split("<")[0].strip()
 
@@ -391,7 +396,7 @@ def collect(root=ROOT):
             ok = any(e["name"] in {h["name"] for h in pages[pg]["heads"]} for pg in ps)
         if not ok:
             where = ", ".join(pg for pg in ps) if e["file"] in linked else "файл не связан ни с одной страницей"
-            missing_head.append("%s.%s (%s) — %s" % (e["owner"], e["name"], e["kind"], where))
+            missing_head.append("%s (%s) — %s" % (entry_name(e), e["kind"], where))
 
     # 3. параметры и 4. лишние заголовки
     param_mismatch, orphan_head = [], []
@@ -445,7 +450,7 @@ def collect(root=ROOT):
         if not ok and "%s.%s" % (svc, mem) not in ignore and "%s.*" % svc not in ignore:
             reason = "служба не найдена в Api/" if svc not in by_label else "член не найден у типа"
             orphan_rows.append("%s.%s (%s) — %s" % (svc, mem, r.get("kind", ""), reason))
-    missing_rows = sorted({"%s.%s (%s) [%s]" % (e["owner"], e["name"], e["kind"], e["file"])
+    missing_rows = sorted({"%s (%s) [%s]" % (entry_name(e), e["kind"], e["file"])
                            for e in checked if (e["owner"], e["name"]) not in covered})
 
     return dict(
