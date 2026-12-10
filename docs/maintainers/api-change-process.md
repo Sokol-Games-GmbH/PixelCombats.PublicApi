@@ -126,7 +126,7 @@ if (typeof inventory.SelectSlot === "function") {
 
 - старое имя → новое имя;
 - что изменилось в поведении и аргументах;
-- пример кода «было» и «стало»:
+- пример кода «было» и «стало» (ниже условный пример, а не настоящая переделка):
 
 ```js
 // Было (устарело с 1.N)
@@ -153,14 +153,14 @@ Damage.OnHit.Add(function (attacker, victim, hit) { /* ... */ });
 На каждый PR автоматически запускаются проверки. Перед PR их можно запустить у себя из корня репозитория:
 
 ```text
-python -I tools/check_docs.py
-python -I tools/check_api_coverage.py --strict
-python -I tools/gen_version_table.py --check
-python -I tools/sync_api.py --verify-stamp
+python -I -X utf8 tools/check_docs.py
+python -I -X utf8 tools/check_api_coverage.py
+python -I -X utf8 tools/gen_version_table.py --check
+python -I -X utf8 tools/sync_api.py --verify-stamp
 ```
 
 - `check_docs.py` — ссылки, якоря, заголовки и блоки кода в страницах.
-- `check_api_coverage.py --strict` — у каждого члена из `Api/` есть строка в `tools/api-members.json` и заголовок на странице службы (исключения — в `tools/api-coverage-ignore.txt`).
+- `check_api_coverage.py` — строгая по умолчанию (код 1 при любом пробеле; `--report` — только отчёт): у каждого члена из `Api/` есть строка в `tools/api-members.json` и заголовок на странице службы (исключения — в `tools/api-coverage-ignore.txt`).
 - `gen_version_table.py --check` — таблица версий совпадает с данными.
 - `sync_api.py --verify-stamp` — копия `Api/` совпадает с отметкой `Api/CLIENT_REVISION`.
 - Ещё проверяется синтаксис скриптов в `Examples/`.
