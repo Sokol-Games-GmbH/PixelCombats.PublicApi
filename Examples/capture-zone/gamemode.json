@@ -1,0 +1,12 @@
+{
+  "ApiVersion": 2,
+  "Name": "Пример: захват точки",
+  "Description": "Захватите точку и удерживайте её. Каждая секунда владения — очко команде.",
+  "StartClientVersion": 733,
+  "MapFilter": {
+    "IsBlank": false
+  },
+  "MapLists": [
+    { "MapListId": 324, "Name": "Официальные карты" }
+  ]
+}

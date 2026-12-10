@@ -121,6 +121,20 @@ namespace PixelCombats.Api.RoomServer.Services.Inventory
 		/// </summary>
 		/// <param name="items">массив ID вещей, первый доступный из которых, будет установлен</param>
 		public void TrySetFirstItem(params GetInventoryItemParams[] items);
+		/// <summary>
+		/// берет в руки оружие из указанного слота
+		/// <para>слоты нумеруются с 1, как в Restore: 1 — основное, 2 — пистолет, 3 — холодное, 4 — взрывчатка, 5 — блоки</para>
+		/// <para>если слот пустой или запрещен, то ничего не делает</para>
+		/// <para>есть только в новых версиях клиента: перед вызовом проверяйте typeof inventory.SelectSlot === "function"</para>
+		/// </summary>
+		/// <param name="slot">номер слота (с 1)</param>
+		public void SelectSlot(byte slot);
+		/// <summary>
+		/// лечит: прибавляет жизни, но не выше максимума; мёртвых не поднимает
+		/// <para>есть только в новых версиях клиента: перед вызовом проверяйте typeof inventory.RestoreHealth === "function"</para>
+		/// </summary>
+		/// <param name="hp">сколько жизней прибавить (больше 0)</param>
+		public void RestoreHealth(float hp);
 
 		/// <summary>
 		/// настройки инвентаря в данном контексте
