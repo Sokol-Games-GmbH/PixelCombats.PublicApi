@@ -20,7 +20,7 @@
 
 - [Служба `Build`](#служба-build): [`GetContext()`](#getcontext) · [`GetContext(team)`](#getcontextteam) · [`GetContext(player)`](#getcontextplayer)
 - [Контекст строительства `IBuildContext`](#контекст-строительства-ibuildcontext): [`BlocksSet`](#blocksset) · [`BuildModeEnable`](#buildmodeenable) · [`FlyEnable`](#flyenable) · [`Pipette`](#pipette) · [`FloodFill`](#floodfill) · [`FillQuad`](#fillquad) · [`RemoveQuad`](#removequad) · [`QuadChangeEnable`](#quadchangeenable) · [`BuildRangeEnable`](#buildrangeenable) · [`BalkLenChange`](#balklenchange) · [`BalkLen`](#balklen--не-работает) · [`CollapseChangeEnable`](#collapsechangeenable) · [`SetSkyEnable`](#setskyenable) · [`GenMapEnable`](#genmapenable) · [`ChangeCameraPointsEnable`](#changecamerapointsenable) · [`RenameMapEnable`](#renamemapenable) · [`ChangeMapAuthorsEnable`](#changemapauthorsenable) · [`LoadMapEnable`](#loadmapenable) · [`ChangeSpawnsEnable`](#changespawnsenable) · [`BuildBlockId`](#buildblockid)
-- [Служба `BuildBlocksSet`](#служба-buildblocksset): [`NullSet`](#nullset) · [`All`](#all) · [`AllClear`](#allclear) · [`Blue`](#blue) · [`Red`](#red) · [`Get(id)`](#getid)
+- [Служба `BuildBlocksSet`](#служба-buildblocksset): [`NullSet`](#nullset) · [`All`](#all) · [`AllClear`](#allclear) · [`Blue`](#blue) · [`Red`](#red) · [`Green`](#green) · [`Get(id)`](#getid)
 - [Набор блоков `IBlocksSet`](#набор-блоков-iblocksset): [`Id`](#id) · [`Count`](#count) · [`Contains(id)`](#containsid) · [`GetByIndex(index)`](#getbyindexindex)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
@@ -354,6 +354,21 @@ readonly Red: IBlocksSet
 **С версии:** ≤1.733 · **Где работает:** у всех
 
 - См. оговорку у [`Blue`](#blue).
+
+#### `Green`
+
+```ts
+readonly Green: IBlocksSet
+```
+
+Набор блоков для зомби: зелёный командный блок. ID набора 5: блок 600 и стадии разрушения 601–604.
+
+**С версии:** после 1.802 (готовится, ещё не в клиенте) · **Где работает:** у всех
+
+- Если на сцене нет зелёного набора, возвращается [`NullSet`](#nullset).
+
+> [!WARNING]
+> У старых клиентов свойства нет: `BuildBlocksSet.Green` даёт `undefined`. Что увидит игрок со старым клиентом, если режим даст ему набор 5, не проверено в комнате.
 
 ### Методы
 

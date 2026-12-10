@@ -35,7 +35,28 @@ namespace PixelCombats.Api.RoomServer.Services.DefaultPropertiesContexted
 		/// <summary>
 		/// зомби
 		/// </summary>
-		Zombie = 1
+		Zombie = 1,
+		/// <summary>
+		/// зомби-подрывник: подрыв цепью (слот Main), бросок блока (Secondary), руки (Melee), блоки (Build)
+		/// <para>клиенты до уровня API 2 этого значения не знают: проверяйте room.GameMode.ClientApiLevel >= 2 перед записью</para>
+		/// </summary>
+		ZombieBomber = 2,
+		/// <summary>
+		/// зомби-плевун: бросок блока (Secondary), руки (Melee), кислотный плевок (Explosive, 8 зарядов), блоки (Build)
+		/// <para>клиенты до уровня API 2 этого значения не знают: проверяйте room.GameMode.ClientApiLevel >= 2 перед записью</para>
+		/// </summary>
+		ZombieSpitter = 3,
+		/// <summary>
+		/// зомби-прыгун: бросок блока (Secondary), руки (Melee), блоки (Build); высоту прыжка режим задаёт через JumpHeightMul
+		/// <para>клиенты до уровня API 2 этого значения не знают: проверяйте room.GameMode.ClientApiLevel >= 2 перед записью</para>
+		/// </summary>
+		ZombieJumper = 4,
+		/// <summary>
+		/// базовый зомби Infection v2: как <see cref="Zombie"/>, но нож бьёт раз в 0,45 с (псевдоним ножа 44; урон 75 тот же).
+		/// Другие режимы с <see cref="Zombie"/> не меняются (баланс скоростью удара — только в Infection v2)
+		/// <para>клиенты до этой версии значения не знают — режим пишет его только при room.GameMode.ClientApiLevel >= 2</para>
+		/// </summary>
+		ZombieBase = 5
 	}
 
 	/// <summary>
@@ -73,7 +94,13 @@ namespace PixelCombats.Api.RoomServer.Services.DefaultPropertiesContexted
 		/// <summary>
 		/// никого
 		/// </summary>
-		Nobody = 2
+		Nobody = 2,
+		/// <summary>
+		/// только чужих (красным), своих не подсвечивать; в комнате с одной командой — всех остальных
+		/// <para>пример, зомби видят живых: infected.ContextedProperties.SeeThroughWalls.Value = 3</para>
+		/// <para>клиенты до уровня API 2 примут 3 как Allies: проверяйте room.GameMode.ClientApiLevel >= 2</para>
+		/// </summary>
+		Enemies = 3
 	}
 	/// <summary>
 	/// контекст стандартных контекстных свойств
@@ -122,6 +149,37 @@ namespace PixelCombats.Api.RoomServer.Services.DefaultPropertiesContexted
 		/// (виден и ближе 15 м)
 		/// </summary>
 		IApiProp<bool, IContextedPropertiesContext> SeeThroughWallsArrows { get; }
+		/// <summary>
+		/// множитель скорости ходьбы, бега и движения в воздухе своего игрока (по умолчанию 1). Клиент ограничивает 0.1…3
+		/// <para>пример, быстрые зомби: infected.ContextedProperties.MoveSpeedMul.Value = 1.2</para>
+		/// <para>применяется сразу, не ждёт возрождения; замедление зон и отравления умножается поверх</para>
+		/// <para>клиенты до этого свойства его не знают: в режиме проверяйте, что свойство есть, перед записью</para>
+		/// </summary>
+		IApiProp<float, IContextedPropertiesContext> MoveSpeedMul { get; }
+		/// <summary>
+		/// множитель высоты прыжка (по умолчанию 1; 2 — вдвое выше). Клиент ограничивает 0.25…4
+		/// <para>пример, прыгун: player.ContextedProperties.JumpHeightMul.Value = 2</para>
+		/// <para>клиенты до этого свойства его не знают: в режиме проверяйте, что свойство есть, перед записью</para>
+		/// </summary>
+		IApiProp<float, IContextedPropertiesContext> JumpHeightMul { get; }
+		/// <summary>
+		/// какой из скинов зомби показывать при SkinType = 1: 0 — базовый (по умолчанию), 1 — подрывник, 2 — плевун, 3 — прыгун
+		/// <para>свойство того, кто выглядит; видят все игроки</para>
+		/// <para>клиенты до этого свойства его не знают: в режиме проверяйте, что свойство есть, перед записью</para>
+		/// </summary>
+		IApiProp<int, IContextedPropertiesContext> ZombieLook { get; }
+		/// <summary>
+		/// уровень накачки: 0 — нет (по умолчанию), 1 — слабое зелёное пиксельное свечение, 2 — горящие зелёные глаза и зелёные квадратики
+		/// <para>свойство того, кто выглядит; видят все игроки</para>
+		/// <para>клиенты до этого свойства его не знают: в режиме проверяйте, что свойство есть, перед записью</para>
+		/// </summary>
+		IApiProp<int, IContextedPropertiesContext> PumpLevel { get; }
+		/// <summary>
+		/// звуки зомби для других игроков (по умолчанию нет): хрип при беге, редкие стоны, рык при атаке.
+		/// Переход false → true у живого игрока — вой заражения, слышен всем
+		/// <para>клиенты до этого свойства его не знают: в режиме проверяйте, что свойство есть, перед записью</para>
+		/// </summary>
+		IApiProp<bool, IContextedPropertiesContext> ZombieSounds { get; }
 	}
 
 	/// <summary>

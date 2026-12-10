@@ -2,6 +2,7 @@
 using PixelCombats.Annotation;
 using PixelCombats.Api.RoomServer.Basic;
 using PixelCombats.Api.RoomServer.Interfaces;
+using PixelCombats.Api.RoomServer.Services.Players;
 using System;
 
 namespace PixelCombats.Api.RoomServer.Services.Inventory
@@ -135,6 +136,27 @@ namespace PixelCombats.Api.RoomServer.Services.Inventory
 		/// </summary>
 		/// <param name="hp">сколько жизней прибавить (больше 0)</param>
 		public void RestoreHealth(float hp);
+		/// <summary>
+		/// наносит урон без автора (как от среды): смерть засчитывается как самоубийство
+		/// <para>мёртвых и бессмертных (Properties.Immortality) не бьёт, учитывает Damage.DamageIn жертвы</para>
+		/// <para>урон больше 0; больше 1000 — урезается до 1000 (с предупреждением в журнале клиента); 0, отрицательное,
+		/// NaN и бесконечность — урона нет, предупреждение в журнале; у команды и комнаты — всем живым игрокам контекста</para>
+		/// <para>Damage.OnDamage/OnHit для этого урона не гарантированы; гарантированы Damage.OnDeath и Damage.OnKill</para>
+		/// <para>есть только в новых версиях клиента: перед вызовом проверяйте typeof inventory.Hurt === "function"</para>
+		/// </summary>
+		/// <param name="hp">сколько урона нанести (больше 0; больше 1000 — урезается до 1000)</param>
+		public void Hurt(float hp);
+		/// <summary>
+		/// наносит урон от имени игрока attacker: при смерти фраг засчитывается ему (Damage.OnKill(attacker, victim), лента убийств)
+		/// <para>attacker = null — как Hurt(hp), без автора</para>
+		/// <para>мёртвых и бессмертных (Properties.Immortality) не бьёт, учитывает Damage.DamageIn жертвы</para>
+		/// <para>урон больше 0; больше 1000 — урезается до 1000 (с предупреждением в журнале клиента); 0, отрицательное,
+		/// NaN и бесконечность — урона нет, предупреждение в журнале; у команды и комнаты — всем живым игрокам контекста</para>
+		/// <para>есть только в новых версиях клиента: перед вызовом проверяйте typeof inventory.Hurt === "function"</para>
+		/// </summary>
+		/// <param name="hp">сколько урона нанести (больше 0; больше 1000 — урезается до 1000)</param>
+		/// <param name="attacker">от чьего имени урон (или null)</param>
+		public void Hurt(float hp, IPlayerApi attacker);
 
 		/// <summary>
 		/// настройки инвентаря в данном контексте

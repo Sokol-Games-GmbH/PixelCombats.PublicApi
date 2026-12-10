@@ -12,14 +12,14 @@
 ## Коротко
 
 - `Room.Close()` закрывает комнату: все игроки выходят из неё.
-- `Room.IsHost` — `true` у хозяина комнаты (готовится, есть не во всех клиентах).
+- `Room.IsHost` — `true` у хозяина комнаты (готовится, есть не во всех клиентах). `Room.IsMasterClient` — то же значение под старым именем: устарело, оставлено для совместимости, в новых режимах используйте `IsHost`.
 - Работает, только если режим разрешил это в `client/room/permissions.json` (`"CloseRoom": true`). Подробнее — в [Permissions](permissions.md).
 - Вызывайте `Room.Close()` только у хозяина комнаты: у остальных игроков вызов бросает исключение.
 - Не путайте `Room` (служба) и `room` (объект комнаты со свойством `PopupsEnable`).
 
 ## Содержание
 
-- [Служба `Room`](#служба-room): [`IsHost`](#ishost) · [`Close()`](#close)
+- [Служба `Room`](#служба-room): [`IsHost`](#ishost) · [`IsMasterClient`](#ismasterclient) · [`Close()`](#close)
 - [Объект комнаты `room`](#объект-комнаты-room): [`PopupsEnable`](#popupsenable) · [`PopUp(text)`](#popuptext) · [`Properties`, `Players`, `Teams` и другие службы](#properties-players-teams-и-другие-службы) · [`Timers`](#timers) · [`Spawns`](#spawns) · [`Inventory`](#inventory) · [`TeamsBalancer`](#teamsbalancer) · [`Game`](#game) · [`LeaderBoard`](#leaderboard) · [`Ui`](#ui)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
@@ -42,6 +42,25 @@ readonly IsHost: boolean
 
 > [!WARNING]
 > В клиентах до выхода этого свойства его нет: `Room.IsHost` даёт `undefined`. Проверяйте `Room.IsHost !== undefined`; `undefined` не значит «не хозяин».
+
+#### `IsMasterClient`
+
+```ts
+readonly IsMasterClient: boolean
+```
+
+Устарело. То же, что [`IsHost`](#ishost); оставлено для совместимости, в новых режимах используйте `IsHost`.
+
+**С версии:** после 1.802 (готовится, ещё не в клиенте) · **Где работает:** у всех
+
+- По коду клиента даёт то же значение, что [`IsHost`](#ishost): оба читают, хозяин ли этот клиент, и появились в одной версии клиента.
+- Режимы, которые уже читают `Room.IsMasterClient`, продолжают работать; удаление имени — только отдельным решением с записью в журнале.
+
+> [!NOTE]
+> Устарело, используйте [`IsHost`](#ishost).
+
+> [!WARNING]
+> В клиентах до выхода этого свойства его нет: `Room.IsMasterClient` даёт `undefined`. Проверяйте `Room.IsMasterClient !== undefined`; `undefined` не значит «не хозяин».
 
 ### Методы
 

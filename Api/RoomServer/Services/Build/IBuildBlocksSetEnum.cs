@@ -28,6 +28,10 @@ namespace PixelCombats.Api.RoomServer.Services.Build
 		/// набор блоков для синей команды
 		/// </summary>
 		IBlocksSet Red { get; }
+		/// <summary>
+		/// набор блоков для зомби: зелёный командный блок (ID набора 5, блок 600 и стадии 601–604)
+		/// </summary>
+		IBlocksSet Green { get; }
 
 		/// <summary>
 		/// возвращает набор блоков по его ID

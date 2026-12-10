@@ -1,6 +1,6 @@
 # contextedProperties
 
-Готовые свойства бойца с наследованием «игрок → команда → комната»: максимум здоровья, скин, стартовый набор оружия, скорость стройки, блоки на старте, кого видно сквозь стены. Имя объекта пишется с маленькой буквы.
+Готовые свойства бойца с наследованием «игрок → команда → комната»: максимум здоровья, скин, стартовый набор оружия, скорость стройки, блоки на старте, кого видно сквозь стены, скорость бега и высота прыжка, вид и звуки зомби. Имя объекта пишется с маленькой буквы.
 
 | | |
 |---|---|
@@ -16,11 +16,12 @@
 - Значения перечислений передавайте числами: `SkinType.Value = 1`.
 - Диапазоны значений игра не проверяет. Значение вне списка у `InventoryType` и `BuildSpeed` вызывает ошибки у игроков. Пишите только значения из таблиц ниже.
 - Свойства `SeeThroughWalls*` есть только в клиенте 1.800 и новее. Перед записью проверяйте, что свойство есть.
+- Готовится (клиент после 1.802): `MoveSpeedMul`, `JumpHeightMul`, `ZombieLook`, `PumpLevel`, `ZombieSounds`, наборы зомби-классов `InventoryType` 2–5 и `SeeThroughWalls = 3`. Проверяйте `(GameMode.ClientApiLevel | 0) >= 2` — см. [`ClientApiLevel`](game-mode.md#clientapilevel).
 
 ## Содержание
 
 - [Служба `contextedProperties`](#служба-contextedproperties): [`GetContext()`](#getcontext) · [`GetContext(team)`](#getcontextteam) · [`GetContext(player)`](#getcontextplayer)
-- [Контекст `IContextedPropertiesContext`](#контекст-icontextedpropertiescontext): [`MaxHp`](#maxhp) · [`SkinType`](#skintype) · [`InventoryType`](#inventorytype) · [`BuildSpeed`](#buildspeed) · [`StartBlocksCount`](#startblockscount) · [`SeeThroughWalls`](#seethroughwalls) · [`SeeThroughWallsDistance`](#seethroughwallsdistance) · [`SeeThroughWallsOutline`](#seethroughwallsoutline) · [`SeeThroughWallsArrows`](#seethroughwallsarrows)
+- [Контекст `IContextedPropertiesContext`](#контекст-icontextedpropertiescontext): [`MaxHp`](#maxhp) · [`SkinType`](#skintype) · [`InventoryType`](#inventorytype) · [`BuildSpeed`](#buildspeed) · [`StartBlocksCount`](#startblockscount) · [`SeeThroughWalls`](#seethroughwalls) · [`SeeThroughWallsDistance`](#seethroughwallsdistance) · [`SeeThroughWallsOutline`](#seethroughwallsoutline) · [`SeeThroughWallsArrows`](#seethroughwallsarrows) · [`MoveSpeedMul`](#movespeedmul) · [`JumpHeightMul`](#jumpheightmul) · [`ZombieLook`](#zombielook) · [`PumpLevel`](#pumplevel) · [`ZombieSounds`](#zombiesounds)
 - [Перечисления](#перечисления): [`SkinTypes`](#skintypes) · [`InventoryTypes`](#inventorytypes) · [`BuildSpeedTypes`](#buildspeedtypes) · [`SeeThroughWallsTypes`](#seethroughwallstypes)
 - [Внутренняя служба `IPropertiesContextedService`](#внутренняя-служба-ipropertiescontextedservice): [`GetProperty(name)`](#getpropertyname)
 - [Внутреннее свойство `IContextedProperty`](#внутреннее-свойство-icontextedproperty): [`Name`](#name) · [`Value`](#value) · [`HasValue`](#hasvalue) · [`Reset()`](#reset) · [`ResetUp()`](#resetup) · [`OnValue`](#onvalue)
@@ -125,13 +126,20 @@ readonly InventoryType: IApiProp<InventoryTypes>  // число, пишите .V
 |---|---|---|
 | `0` | `Default` | обычный |
 | `1` | `Zombie` | зомби |
+| `2` | `ZombieBomber` | зомби-подрывник: подрыв цепью (`Main`), бросок блока (`Secondary`), руки (`Melee`), блоки (`Build`); готовится |
+| `3` | `ZombieSpitter` | зомби-плевун: бросок блока (`Secondary`), руки (`Melee`), кислотный плевок (`Explosive`, 8 зарядов), блоки (`Build`); готовится |
+| `4` | `ZombieJumper` | зомби-прыгун: бросок блока (`Secondary`), руки (`Melee`), блоки (`Build`); готовится |
+| `5` | `ZombieBase` | базовый зомби Infection v2: как `Zombie`, но нож бьёт раз в 0,45 с (урон 75 тот же); готовится |
 
-**С версии:** ≤1.733 · **Где работает:** у всех (запись — только у хозяина)
+**С версии:** ≤1.733 (значения 2–5 — после 1.802, готовится) · **Где работает:** у всех (запись — только у хозяина)
 
 - Смена пересобирает инвентарь, как смена флагов [Inventory](inventory.md): патроны возвращаются к стартовым.
+- Какие слоты выдаются, решают ещё флаги [Inventory](inventory.md) (`Main`, `Secondary`, `Melee`, `Explosive`, `Build`).
+- Высоту прыжка прыгуна режим задаёт сам через [`JumpHeightMul`](#jumpheightmul); облик класса — через [`ZombieLook`](#zombielook).
+- `Zombie` (`1`) в других режимах не меняется.
 
 > [!WARNING]
-> Другие числа вызывают ошибку у игроков.
+> Другие числа вызывают ошибку у игроков. Значения 2–5 пишите, только если `(GameMode.ClientApiLevel | 0) >= 2`. Игроки со старым клиентом этих значений не знают: у клиентов 1.740–1.802 незнакомое значение вызывает ошибку при сборке инвентаря, клиент после 1.802 выдаёт обычный набор. Не давайте эти значения игрокам со старой версией — её покажет [`player.Properties.ClientVersion`](properties.md#clientversion). В комнате это не проверено.
 
 #### `BuildSpeed`
 
@@ -178,10 +186,14 @@ readonly SeeThroughWalls: IApiProp<SeeThroughWallsTypes>  // число, пиш�
 | `0` | `Allies` | союзников (по умолчанию) |
 | `1` | `AlliesAndEnemies` | союзников и всех остальных |
 | `2` | `Nobody` | никого |
+| `3` | `Enemies` | только чужих (красным), своих не подсвечивать; в комнате с одной командой — всех остальных; готовится |
 
-**С версии:** 1.800 · **Где работает:** у всех (запись — только у хозяина)
+**С версии:** 1.800 (значение `3` — после 1.802, готовится) · **Где работает:** у всех (запись — только у хозяина)
 
 - Союзников видно, только если в комнате не меньше двух команд. Остальные подсвечиваются красным.
+
+> [!WARNING]
+> Клиенты, которые не знают значения `3`, примут его как `Allies` (видны только свои). Пишите `3`, только если `(GameMode.ClientApiLevel | 0) >= 2`.
 
 > [!WARNING]
 > На клиентах до 1.800 свойства нет. Проверяйте `if (ctx.SeeThroughWalls)` перед записью.
@@ -222,6 +234,103 @@ readonly SeeThroughWallsArrows: IApiProp<boolean>  // пишите .Value
 
 - `false` — только контур.
 
+#### `MoveSpeedMul`
+
+```ts
+readonly MoveSpeedMul: IApiProp<number>  // пишите .Value
+```
+
+Множитель скорости ходьбы, бега и движения в воздухе. По умолчанию 1.
+
+**С версии:** после 1.802 (готовится, ещё не в клиенте) · **Где работает:** у всех (запись — только у хозяина)
+
+- Клиент ограничивает итог 0,1…3; `0`, меньше нуля и бесконечность — как 1.
+- Действует сразу, не ждёт возрождения. Замедление [зон](area-effects.md#slowmul) и отравления умножается поверх.
+- Применяет клиент самого игрока: у игрока со старым клиентом скорость обычная.
+
+> [!WARNING]
+> У старых клиентов свойства нет. Проверяйте `ctx.MoveSpeedMul !== undefined` перед записью.
+
+#### `JumpHeightMul`
+
+```ts
+readonly JumpHeightMul: IApiProp<number>  // пишите .Value
+```
+
+Множитель высоты прыжка: `2` — вдвое выше. По умолчанию 1.
+
+**С версии:** после 1.802 (готовится, ещё не в клиенте) · **Где работает:** у всех (запись — только у хозяина)
+
+- Клиент ограничивает 0,25…4; `0`, меньше нуля и бесконечность — как 1.
+- Клиент подбирает силу прыжка так, чтобы высота выросла во столько раз. Точность на разных картах и при задержке не проверена в комнате.
+- Действует сразу, не ждёт возрождения. Применяет клиент самого игрока.
+
+> [!WARNING]
+> У старых клиентов свойства нет. Проверяйте `ctx.JumpHeightMul !== undefined` перед записью.
+
+#### `ZombieLook`
+
+```ts
+readonly ZombieLook: IApiProp<number>  // пишите .Value
+```
+
+Какой облик зомби показать при `SkinType = 1`.
+
+| Значение | Что это |
+|---|---|
+| `0` | базовый (по умолчанию) |
+| `1` | подрывник |
+| `2` | плевун |
+| `3` | прыгун |
+
+**С версии:** после 1.802 (готовится, ещё не в клиенте) · **Где работает:** у всех (запись — только у хозяина)
+
+- Это свойство того, кто выглядит; видят все игроки.
+- Другие числа и `SkinType` не `1` — облик по скину игрока, как раньше.
+
+> [!WARNING]
+> У старых клиентов свойства нет. Проверяйте `ctx.ZombieLook !== undefined` перед записью. Игрок со старым клиентом видит обычного зомби.
+
+#### `PumpLevel`
+
+```ts
+readonly PumpLevel: IApiProp<number>  // пишите .Value
+```
+
+Уровень накачки зомби.
+
+| Значение | Что это |
+|---|---|
+| `0` | нет (по умолчанию) |
+| `1` | слабое зелёное пиксельное свечение |
+| `2` | горящие зелёные глаза и зелёные квадратики |
+
+**С версии:** после 1.802 (готовится, ещё не в клиенте) · **Где работает:** у всех (запись — только у хозяина)
+
+- Это свойство того, кто выглядит; видят все игроки.
+- Меньше 0 — как 0, больше 2 — как 2. У мёртвого свечения нет.
+- Квадратики видны, только если зомби в кадре и не дальше 25 м.
+
+> [!WARNING]
+> У старых клиентов свойства нет. Проверяйте `ctx.PumpLevel !== undefined` перед записью.
+
+#### `ZombieSounds`
+
+```ts
+readonly ZombieSounds: IApiProp<boolean>  // пишите .Value
+```
+
+Звуки зомби для других игроков: хрип при беге, редкие стоны, рык при атаке. По умолчанию `false`.
+
+**С версии:** после 1.802 (готовится, ещё не в клиенте) · **Где работает:** у всех (запись — только у хозяина)
+
+- Переход `false` → `true` у живого игрока — вой заражения, его слышат все.
+- Если включить у мёртвого, вой прозвучит при его появлении, если оно будет в течение 20 с.
+- Значение, которое клиент увидел первым (например, при входе в комнату), воя не даёт.
+
+> [!WARNING]
+> У старых клиентов свойства нет. Проверяйте `ctx.ZombieSounds !== undefined` перед записью.
+
 ### Перечисления
 
 Объявлены в [`IContextedPropertiesService.cs`](../../Api/RoomServer/Services/DefaultPropertiesContexted/IContextedPropertiesService.cs). В режиме пишите в `.Value` число из таблицы у свойства.
@@ -239,12 +348,12 @@ enum SkinTypes { Default = 0, Zombie = 1, Prizoner = 2 }
 #### `InventoryTypes`
 
 ```ts
-enum InventoryTypes { Default = 0, Zombie = 1 }
+enum InventoryTypes { Default = 0, Zombie = 1, ZombieBomber = 2, ZombieSpitter = 3, ZombieJumper = 4, ZombieBase = 5 }
 ```
 
-Типы инвентаря — значения свойства [`InventoryType`](#inventorytype): стандартный инвентарь, зомби.
+Типы инвентаря — значения свойства [`InventoryType`](#inventorytype): стандартный инвентарь, зомби и зомби-классы Infection v2.
 
-**С версии:** ≤1.733 · **Где работает:** у всех
+**С версии:** ≤1.733 (значения 2–5 — после 1.802, готовится) · **Где работает:** у всех
 
 #### `BuildSpeedTypes`
 
@@ -259,12 +368,12 @@ enum BuildSpeedTypes { Default = 1, X2 = 2, X3 = 3 }
 #### `SeeThroughWallsTypes`
 
 ```ts
-enum SeeThroughWallsTypes { Allies = 0, AlliesAndEnemies = 1, Nobody = 2 }
+enum SeeThroughWallsTypes { Allies = 0, AlliesAndEnemies = 1, Nobody = 2, Enemies = 3 }
 ```
 
-Кого игрок видит сквозь стены — значения свойства [`SeeThroughWalls`](#seethroughwalls): только союзников, союзников и всех остальных, никого.
+Кого игрок видит сквозь стены — значения свойства [`SeeThroughWalls`](#seethroughwalls): только союзников, союзников и всех остальных, никого, только чужих.
 
-**С версии:** 1.800 · **Где работает:** у всех
+**С версии:** 1.800 (`Enemies` — после 1.802, готовится) · **Где работает:** у всех
 
 ## Внутренняя служба `IPropertiesContextedService`
 
@@ -405,13 +514,33 @@ function unmakeBoss(player) {
 }
 ```
 
+```js
+// зомби-прыгун Infection v2: свой набор, облик, прыжок вдвое выше и звуки — только у хозяина с уровнем API 2+
+import { GameMode } from 'pixel_combats/room';
+
+function makeJumper(player) {
+    const cp = player.ContextedProperties;
+    cp.SkinType.Value = 1;
+    if ((GameMode.ClientApiLevel | 0) < 2) {
+        cp.InventoryType.Value = 1; // старый хозяин: обычный зомби
+        return;
+    }
+    cp.InventoryType.Value = 4;     // ZombieJumper
+    cp.ZombieLook.Value = 3;        // облик прыгуна
+    cp.JumpHeightMul.Value = 2;
+    cp.MoveSpeedMul.Value = 1.1;
+    cp.ZombieSounds.Value = true;   // вой заражения при переходе false → true
+}
+```
+
 ## Подводные камни
 
 - Порядок настройки: сначала комната, потом команды, потом отдельные игроки.
 - У флагов [Inventory](inventory.md) и `RespawnTime` в [Spawns](spawns.md) запись значения, которое и так приходит сверху, может не сохраниться на нижнем уровне. Если потом поменять верхний уровень, нижний поменяется вместе с ним. Меняете комнату посреди игры — задайте переопределения команд и игроков заново.
 - Проверка `if (ctx.SeeThroughWalls)` видит API хозяина комнаты. Игрок на старом клиенте новое свойство просто не знает: подсветки у него не будет, ошибки тоже.
 - Смена `InventoryType` пересобирает инвентарь: патроны возвращаются к стартовым.
-- Множителей скорости бега, прыжка, гравитации и урона в API нет.
+- Множители скорости и прыжка (`MoveSpeedMul`, `JumpHeightMul`) готовятся в клиенте после 1.802. Множителей гравитации и урона в API нет.
+- `ClientApiLevel` и проверки `!== undefined` говорят об API хозяина. Игрок со старым клиентом новые свойства не знает: у него обычная скорость, прыжок, облик и звуки.
 
 ## См. также
 

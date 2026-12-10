@@ -19,10 +19,23 @@
 Это обсуждается или утверждено, но ещё не влито в клиент. Сроков нет.
 Имена и поведение могут измениться до выпуска. Не используйте это в своих режимах, пока раздел не переедет в версию.
 
-- Множитель скорости бега игрока для режима.
-- Множитель высоты прыжка игрока для режима.
-- Эффекты зон: зона сама действует на игроков внутри, без своего таймера в скрипте. Набор эффектов ещё не утверждён.
-- Новые типы инвентаря (`ContextedProperties.InventoryType`) для зомби-классов.
+- Infection v2: эффекты зон, свойства зомби, урон из скрипта, автовозрождение (версия клиента — следующая после 1.802; у старого
+  хозяина этих членов нет — проверяйте `(GameMode.ClientApiLevel | 0) >= 2`, у игрока со старым клиентом эффекта нет — нужен запасной путь):
+  - [`GameMode.ClientApiLevel`](docs/api/game-mode.md#clientapilevel) — уровень API клиента хозяина одним числом; `2` — всё из этого списка;
+  - служба [`AreaEffectService`](docs/api/area-effects.md) — зона сама ранит (`DamagePerTick`, `TickSec`), убивает (`Kill`),
+    замедляет (`SlowMul`) или не пускает (`Solid`) игроков из `Teams`; `Owner` — кому засчитать урон и фраги;
+  - [`Inventory.Hurt(hp)`](docs/api/inventory.md#hurthp) и [`Hurt(hp, attacker)`](docs/api/inventory.md#hurthp-attacker) — урон из скрипта, до 1000 за вызов
+    (больше 1000 урезается до 1000 с предупреждением в журнале клиента; `0`, отрицательное, `NaN` — урона нет, тоже с предупреждением), фраг — автору;
+  - [`ContextedProperties.MoveSpeedMul`](docs/api/contexted-properties.md#movespeedmul) (0,1…3) и
+    [`JumpHeightMul`](docs/api/contexted-properties.md#jumpheightmul) (0,25…4) — скорость и высота прыжка;
+  - [`ZombieLook`](docs/api/contexted-properties.md#zombielook), [`PumpLevel`](docs/api/contexted-properties.md#pumplevel),
+    [`ZombieSounds`](docs/api/contexted-properties.md#zombiesounds) — облик класса, накачка и звуки зомби;
+  - [`InventoryType`](docs/api/contexted-properties.md#inventorytype) `2`–`5`: подрывник, плевун, прыгун, базовый зомби Infection v2;
+  - [`SeeThroughWalls`](docs/api/contexted-properties.md#seethroughwalls) `= 3` (`Enemies`) — только чужих, без своих;
+  - [`Spawns.AutoRespawn`](docs/api/spawns.md#autorespawn) — возрождение без кнопки, когда истёк `RespawnTime`;
+  - [`BuildBlocksSet.Green`](docs/api/build.md#green) — зелёный набор блоков зомби (ID 5);
+  - [`Room.IsMasterClient`](docs/api/room.md#ismasterclient) — то же значение, что `Room.IsHost`. Устарело: оставлено для
+    совместимости, в новых режимах используйте `Room.IsHost`.
 - Стиль подсказки для одного игрока и уровни сообщений (следующая версия клиента после 1.802). Подробно — в
   [свойствах, которые читает клиент](docs/client-properties.md#hint_style):
   - свойство игрока `hint_style`: главнее стиля комнаты;
@@ -31,7 +44,6 @@
   - у стиля с уровнем нет автоматического звука `done`/`win`, только явный `sfx=`;
   - смена стиля больше не показывает погасшую подсказку и не перезапускает срок показанной;
   - `player.Ui.Hint.Value = ""` сразу гасит подсказку, даже бессрочную.
-- Номер уровня API клиента, чтобы режим мог проверить набор возможностей одним числом, а не перебором `typeof`.
 - `LeaderBoard.GetPlayers()[i].Weight` теперь виден из JS (версия клиента — следующая после 1.802). Раньше
   `Weight` у элементов [`GetPlayers()`](docs/api/leaderboard.md#getplayers) читался как `undefined`, `Player` читался.
   В старых клиентах проверяйте `item.Weight !== undefined`.

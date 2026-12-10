@@ -43,6 +43,7 @@
 - [AreaService](api/areas.md) — зоны на карте: наборы ящиков и тэгов.
 - [AreaPlayerTriggerService](api/area-triggers.md) — события входа и выхода игроков из зон.
 - [AreaViewService](api/area-view.md) — подсветка зон цветом для всех, команды или игрока.
+- [AreaEffectService](api/area-effects.md) — эффекты зон: ранит, убивает, замедляет, не пускает; готовится, клиент после 1.802.
 - [Build и BuildBlocksSet](api/build.md) — что и какими инструментами игрокам разрешено строить.
 - [BreackGraph](api/breack-graph.md) — какие блоки можно ломать и насколько они прочные.
 

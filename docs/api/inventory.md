@@ -1,6 +1,6 @@
 # Inventory
 
-Какое оружие доступно игрокам, бесконечные патроны, пополнение боезапаса, выдача оружия, выбор слота и лечение.
+Какое оружие доступно игрокам, бесконечные патроны, пополнение боезапаса, выдача оружия, выбор слота, лечение и урон из скрипта.
 
 | | |
 |---|---|
@@ -20,7 +20,7 @@
 ## Содержание
 
 - [Служба `Inventory`](#служба-inventory): [`GetContext()`](#getcontext) · [`GetContext(team)`](#getcontextteam) · [`GetContext(player)`](#getcontextplayer)
-- [Контекст инвентаря `IInventoryContext`](#контекст-инвентаря-iinventorycontext): [`Main`](#main) · [`Secondary`](#secondary) · [`Melee`](#melee) · [`Explosive`](#explosive) · [`Build`](#build) · [`MainInfinity`](#maininfinity) · [`SecondaryInfinity`](#secondaryinfinity) · [`ExplosiveInfinity`](#explosiveinfinity) · [`BuildInfinity`](#buildinfinity) · [`Restore()`](#restore) · [`Restore(...slots)`](#restoreslots) · [`RestoreMagazine()`](#restoremagazine) · [`RestoreMagazine(...slots)`](#restoremagazineslots) · [`TrySetFirstItem(...items)`](#trysetfirstitemitems) · [`SelectSlot(slot)`](#selectslotslot) · [`RestoreHealth(hp)`](#restorehealthhp)
+- [Контекст инвентаря `IInventoryContext`](#контекст-инвентаря-iinventorycontext): [`Main`](#main) · [`Secondary`](#secondary) · [`Melee`](#melee) · [`Explosive`](#explosive) · [`Build`](#build) · [`MainInfinity`](#maininfinity) · [`SecondaryInfinity`](#secondaryinfinity) · [`ExplosiveInfinity`](#explosiveinfinity) · [`BuildInfinity`](#buildinfinity) · [`Restore()`](#restore) · [`Restore(...slots)`](#restoreslots) · [`RestoreMagazine()`](#restoremagazine) · [`RestoreMagazine(...slots)`](#restoremagazineslots) · [`TrySetFirstItem(...items)`](#trysetfirstitemitems) · [`SelectSlot(slot)`](#selectslotslot) · [`RestoreHealth(hp)`](#restorehealthhp) · [`Hurt(hp)`](#hurthp) · [`Hurt(hp, attacker)`](#hurthp-attacker)
 - [Типы данных](#типы-данных): [`GetInventoryItemParams`](#getinventoryitemparams)
 - [Тип `GetInventoryItemParams`](#тип-getinventoryitemparams): [`Id`](#id) · [`GetItemType`](#getitemtype) · [`AmmoCount`](#ammocount) · [`GetInventoryItemTypes`](#getinventoryitemtypes)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
@@ -303,6 +303,50 @@ RestoreHealth(hp: number): void
 
 > [!WARNING]
 > Есть только в новых клиентах. Проверяйте `typeof inv.RestoreHealth === 'function'`. Игрок на старом клиенте не вылечится, ошибки не будет.
+
+#### `Hurt(hp)`
+
+```ts
+Hurt(hp: number): void
+```
+
+Наносит урон без автора, как от среды: смерть засчитывается как самоубийство.
+
+| Параметр | Тип | Что это |
+|---|---|---|
+| `hp` | `number` | сколько урона нанести: больше 0; больше 1000 — урезается до 1000 |
+
+**С версии:** после 1.802 (готовится, ещё не в клиенте) · **Где работает:** только у хозяина
+
+- Больше 1000 — урезается до 1000: урон наносится, а в журнал клиента хозяина пишется предупреждение `Hurt: урон 9999 урезан до 1000`.
+- `0`, отрицательное число, `NaN` и бесконечность — урона нет, в журнал клиента пишется предупреждение (вызов не пропускается молча).
+- Мёртвых и бессмертных (`Properties.Immortality`) не бьёт, учитывает `Damage.DamageIn` жертвы.
+- У команды и комнаты — всем живым игрокам контекста. Урон применяет клиент самой жертвы.
+- При смерти гарантированы `Damage.OnDeath` и `Damage.OnKill`. `Damage.OnDamage` и `Damage.OnHit` для этого урона не гарантированы.
+
+> [!WARNING]
+> Есть только в новых клиентах. Проверяйте `typeof inv.Hurt === 'function'`. Игрок на старом клиенте урона не получит.
+
+#### `Hurt(hp, attacker)`
+
+```ts
+Hurt(hp: number, attacker: IPlayerApi | null): void
+```
+
+Наносит урон от имени игрока `attacker`: при смерти фраг засчитывается ему (`Damage.OnKill(attacker, victim)`, лента убийств).
+
+| Параметр | Тип | Что это |
+|---|---|---|
+| `hp` | `number` | сколько урона нанести: больше 0; больше 1000 — урезается до 1000 |
+| `attacker` | `IPlayerApi \| null` | от чьего имени урон; `null` — как `Hurt(hp)`, без автора |
+
+**С версии:** после 1.802 (готовится, ещё не в клиенте) · **Где работает:** только у хозяина
+
+- Те же правила, что у [`Hurt(hp)`](#hurthp): пределы `hp`, мёртвые, бессмертие, `DamageIn`, события.
+- Урон идёт мимо проверки урона по своим: автор из той же команды тоже ранит.
+
+> [!WARNING]
+> Есть только в новых клиентах. Проверяйте `typeof inv.Hurt === 'function'`. Как ведёт себя `attacker`, который вышел из комнаты до применения урона, не проверено в комнате.
 
 ## Типы данных
 

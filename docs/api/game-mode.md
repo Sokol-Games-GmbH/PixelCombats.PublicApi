@@ -15,10 +15,11 @@
 - Значение складывается так: значение по умолчанию из `gamemode.json` → значения выбранного списка карт → значения, сохранённые в комнате.
 - Неизвестное имя параметра не вызывает ошибку: возвращается значение по умолчанию для типа.
 - Читать можно у любого игрока.
+- `GameMode.ClientApiLevel` — уровень API клиента хозяина одним числом (готовится).
 
 ## Содержание
 
-- [Служба `GameMode`](#служба-gamemode): [`Parameters`](#parameters) · [`Value`](#value)
+- [Служба `GameMode`](#служба-gamemode): [`Parameters`](#parameters) · [`Value`](#value) · [`ClientApiLevel`](#clientapilevel)
 - [Параметры `GameModeParametersValues`](#параметры-gamemodeparametersvalues): [`GameLength`](#gamelength) · [`GetBool(name)`](#getboolname) · [`GetInt(name)`](#getintname) · [`GetFloat(name)`](#getfloatname) · [`GetString(name)`](#getstringname)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
@@ -48,6 +49,24 @@ readonly Value: GameModeMeta
 
 > [!NOTE]
 > Официальные режимы его не используют. Какие поля доступны из JS, не проверено.
+
+#### `ClientApiLevel`
+
+```ts
+readonly ClientApiLevel: number
+```
+
+Уровень API клиента, на котором исполняется скрипт. Одна проверка вместо перебора `typeof` по каждому новому члену.
+
+**С версии:** после 1.802 (готовится, ещё не в клиенте) · **Где работает:** у всех
+
+| Уровень | Что есть |
+|---|---|
+| нет (`undefined`) | клиенты до этого свойства |
+| `2` | [`MoveSpeedMul`](contexted-properties.md#movespeedmul), [`JumpHeightMul`](contexted-properties.md#jumpheightmul), [`ZombieLook`](contexted-properties.md#zombielook), [`PumpLevel`](contexted-properties.md#pumplevel), [`ZombieSounds`](contexted-properties.md#zombiesounds), [`Spawns.AutoRespawn`](spawns.md#autorespawn), [`Inventory.Hurt`](inventory.md#hurthp), [`AreaEffectService`](area-effects.md), `SeeThroughWalls = 3` и `InventoryType` 2–5 |
+
+- Проверка: `(GameMode.ClientApiLevel | 0) >= 2` — `undefined | 0` даёт `0`.
+- Решения режима принимает хозяин, поэтому значение говорит об API **хозяина**. Игроки в той же комнате могут быть на старом клиенте — их версию покажет [`player.Properties.ClientVersion`](properties.md#clientversion).
 
 ## Параметры `GameModeParametersValues`
 
