@@ -1,0 +1,70 @@
+# Проверки документации API режимов. Секреты не нужны, права только на чтение.
+# Локально те же команды описаны в tools/*.py (строки «Запуск»).
+name: docs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+# Шаги после первого идут с `if: !cancelled()`: падение одной проверки не прячет результаты остальных.
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Ссылки, якоря, блоки кода, уровни заголовков
+        run: python -I -X utf8 tools/check_docs.py -q
+
+      - name: Покрытие Api/ заголовками и tools/api-members.json
+        if: ${{ !cancelled() }}
+        run: python -I -X utf8 tools/check_api_coverage.py
+
+      - name: docs/version-table.md собран из данных
+        if: ${{ !cancelled() }}
+        run: python -I -X utf8 tools/gen_version_table.py --check
+
+      - name: Api/ совпадает с Api/CLIENT_REVISION
+        if: ${{ !cancelled() }}
+        run: python -I -X utf8 tools/sync_api.py --verify-stamp
+
+      - name: Примеры JS компилируются
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          git ls-files -z 'Examples/*.js' | while IFS= read -r -d '' f; do
+            echo "node --check $f"
+            node --input-type=module --check < "$f"
+          done
+
+      - name: JSON читается (gamemode.json, tools/*.json)
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          git ls-files -z '*gamemode.json' 'tools/*.json' | xargs -0 python -I -X utf8 -c '
+          import json, sys
+          for path in sys.argv[1:]:
+              with open(path, encoding="utf-8-sig") as f:
+                  json.load(f)
+              print("OK", path)
+          '

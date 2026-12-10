@@ -8,18 +8,27 @@
 Пропускаются: *.meta, папки bin/ и obj/, *.asmdef, link.xml,
 AssemblyReference.cs и всё, что не *.cs.
 
-Строки сравниваются без учёта окончаний строк; записываются с CRLF
-(как остальные файлы рабочей копии), BOM сохраняется как в клиенте.
+Строки сравниваются без учёта окончаний строк; записываются с LF
+(как велит .gitattributes), BOM сохраняется как в клиенте.
+
+После копирования пишет Api/CLIENT_REVISION: коммит клиента, его версию
+(bundleVersion из ProjectSettings/ProjectSettings.asset этой ревизии) и sha256
+каждого файла Api/ (sha256 считается от текста с LF, поэтому не зависит от
+окончаний строк в рабочей копии). Руками этот файл не правят.
 
 Примеры:
   python tools/sync_api.py
   python tools/sync_api.py --check
+  python tools/sync_api.py --check --fetch      # сначала git fetch в клиенте
+  python tools/sync_api.py --verify-stamp       # клиент не нужен: Api/ == Api/CLIENT_REVISION?
   python tools/sync_api.py --client C:/repos/PixelCombats/PixelCombatsClient --rev origin/main
 
-Код выхода: 0 — всё совпадает или обновлено; 1 — --check нашёл различия;
-2 — ошибка git.
+Код выхода: 0 — всё совпадает или обновлено; 1 — --check или --verify-stamp
+нашёл различия; 2 — ошибка git.
 """
 import argparse
+import hashlib
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -30,6 +39,8 @@ SKIP_NAMES = {"AssemblyReference.cs", "link.xml"}
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEST = REPO_ROOT / "Api"
+STAMP = DEST / "CLIENT_REVISION"
+VERSION_FILE = "ProjectSettings/ProjectSettings.asset"
 
 
 def git(client, *args):
@@ -53,8 +64,68 @@ def normalize(data):
     return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
 
 
-def to_crlf(data):
-    return normalize(data).replace(b"\n", b"\r\n")
+def sha256(data):
+    return hashlib.sha256(normalize(data)).hexdigest()
+
+
+def local_files():
+    return sorted(p.relative_to(DEST).as_posix() for p in DEST.rglob("*.cs")) if DEST.exists() else []
+
+
+def write_stamp(commit, version):
+    lines = [
+        "# Api/ скопирован из клиента Pixel Combats скриптом tools/sync_api.py. Руками не править.",
+        "# Проверка: python -I -X utf8 tools/sync_api.py --verify-stamp",
+        "client_commit: %s" % commit,
+        "client_version: %s" % version,
+        "files:",
+    ]
+    for rel in local_files():
+        lines.append("%s  %s" % (sha256((DEST / rel).read_bytes()), rel))
+    STAMP.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
+
+
+def read_stamp():
+    meta, files = {}, {}
+    in_files = False
+    for line in STAMP.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        if in_files:
+            digest, _, rel = line.partition("  ")
+            files[rel.strip()] = digest.strip()
+        elif line.strip() == "files:":
+            in_files = True
+        else:
+            key, _, value = line.partition(":")
+            meta[key.strip()] = value.strip()
+    return meta, files
+
+
+def verify_stamp():
+    if not STAMP.exists():
+        print("Нет файла Api/CLIENT_REVISION. Запустите tools/sync_api.py (без --check).")
+        return 1
+    meta, files = read_stamp()
+    local = local_files()
+    problems = []
+    for rel in local:
+        if rel not in files:
+            problems.append("лишний файл (нет в отметке): Api/" + rel)
+        elif sha256((DEST / rel).read_bytes()) != files[rel]:
+            problems.append("изменён после синхронизации: Api/" + rel)
+    for rel in files:
+        if rel not in local:
+            problems.append("пропал файл: Api/" + rel)
+    print("Отметка: клиент %s, версия %s, файлов %d." % (
+        meta.get("client_commit", "?")[:12], meta.get("client_version", "?"), len(files)))
+    for p in problems:
+        print("  " + p)
+    if problems:
+        print("Api/ не совпадает с Api/CLIENT_REVISION (%d). Api/ правят только через tools/sync_api.py." % len(problems))
+        return 1
+    print("Api/ совпадает с Api/CLIENT_REVISION.")
+    return 0
 
 
 def main():
@@ -68,7 +139,16 @@ def main():
     ap.add_argument("--rev", default="origin/main", help="ревизия клиента (по умолчанию origin/main)")
     ap.add_argument("--check", action="store_true",
                     help="только сравнить; код 1, если есть различия")
+    ap.add_argument("--fetch", action="store_true",
+                    help="перед работой сделать git fetch в репозитории клиента")
+    ap.add_argument("--verify-stamp", action="store_true",
+                    help="без клиента: сверить sha256 файлов Api/ с Api/CLIENT_REVISION; код 1 при расхождении")
     args = ap.parse_args()
+
+    if args.verify_stamp:
+        return verify_stamp()
+    if args.fetch:
+        git(args.client, "fetch", "-q", "origin")
 
     commit = git(args.client, "rev-parse", "--short", args.rev).decode().strip()
     listing = git(args.client, "ls-tree", "-r", "-z", "--name-only", args.rev, "--", SRC_PREFIX)
@@ -78,7 +158,7 @@ def main():
         if p.startswith(SRC_PREFIX) and wanted(p[len(SRC_PREFIX):])
     )
 
-    local = sorted(p.relative_to(DEST).as_posix() for p in DEST.rglob("*.cs")) if DEST.exists() else []
+    local = local_files()
 
     added, changed, removed = [], [], []
     for rel in source:
@@ -92,7 +172,7 @@ def main():
             continue
         if not args.check:
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(to_crlf(data))
+            target.write_bytes(normalize(data))
 
     for rel in local:
         if rel not in source:
@@ -106,18 +186,24 @@ def main():
             if not any(d.iterdir()):
                 d.rmdir()
 
+    if not args.check:
+        full = git(args.client, "rev-parse", args.rev).decode().strip()
+        settings = git(args.client, "show", f"{args.rev}:{VERSION_FILE}").decode("utf-8", "replace")
+        m = re.search(r"^\s*bundleVersion:\s*(\S+)", settings, re.M)
+        write_stamp(full, m.group(1) if m else "?")
+
     print(f"Клиент: {args.client} @ {args.rev} ({commit}); файлов в клиенте: {len(source)}")
     for label, items in (("добавлен", added), ("изменён", changed), ("удалён", removed)):
         for rel in items:
             print(f"  {label}: Api/{rel}")
     total = len(added) + len(changed) + len(removed)
     if total == 0:
-        print("Api/ совпадает с клиентом.")
+        print("Api/ совпадает с клиентом." + ("" if args.check else " Отметка: Api/CLIENT_REVISION."))
         return 0
     if args.check:
         print(f"Различий: {total}. Запустите tools/sync_api.py без --check.")
         return 1
-    print(f"Обновлено файлов: {total}.")
+    print(f"Обновлено файлов: {total}. Отметка: Api/CLIENT_REVISION.")
     return 0
 
 
