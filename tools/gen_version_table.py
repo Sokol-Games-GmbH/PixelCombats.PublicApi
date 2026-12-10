@@ -12,6 +12,16 @@ tools/api-members.json — список членов API режимов. Пол�
 
 Новый член API: добавьте строку в tools/api-members.json и запустите скрипт заново.
 
+Версии и страницы служб — в tools/versions.json: вышедшие версии (released),
+готовящиеся (unreleased, в таблице помечаются «ещё не вышла»), даты смены версии
+(bumps) и служба -> страница справочника (service_pages). Когда версия вышла в
+магазине, перенесите её из unreleased в released и запустите скрипт.
+
+    python -I -X utf8 tools/gen_version_table.py --check
+собирает таблицу в памяти и сравнивает с docs/version-table.md (код 1, если отличается).
+Скрипт также предупреждает о членах Api/, которых нет в api-members.json
+(разбор Api/ — из tools/check_api_coverage.py).
+
 Для команды Pixel Combats: ключ --catalogs <папка> заново собирает tools/api-members.json
 из внутренних каталогов аудита (JSON-файлы D1..D4), а потом таблицу.
 
@@ -25,6 +35,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MEMBERS = os.path.join(HERE, "api-members.json")
+VERSIONS = os.path.join(HERE, "versions.json")
 OUT = os.path.join(HERE, "..", "docs", "version-table.md")
 
 CATALOG_FILES = (
@@ -44,15 +55,20 @@ RENAME = {
     ("ApiFunc", "Set/Remove/Invoke"): ("ApiFunc", "Set/Remove"),
 }
 
-# Дата смены версии в основной ветке клиента -> версия. Член, добавленный до этой даты
-# и не попавший в 1.740/1.741, впервые выходит в этой версии.
-VERSION_BUMPS = (
-    ("2026-11-29", "1.742"),
-    ("2026-12-06", "1.800"),
-    ("2026-12-08", "1.802"),
-)
-OLD_CUTOFF = "2026-11-01"  # выпуск 1.733
-UNRELEASED = ("1.802",)  # версии, которые ещё не вышли
+
+def load_versions(path=VERSIONS):
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    data["bumps"] = [(b["date"], b["version"]) for b in data["bumps"]]
+    return data
+
+
+# Дата смены версии -> версия; дата выпуска 1.733; невышедшие версии; служба -> страница.
+_V = load_versions()
+VERSION_BUMPS = tuple(_V["bumps"])
+OLD_CUTOFF = _V["old_cutoff"]
+UNRELEASED = tuple(_V["unreleased"])
+SERVICE_PAGES = _V["service_pages"]
 
 DATE_RE = re.compile(r"(\d{4})-(\d{2})(?:-(\d{2}))?")
 
@@ -153,76 +169,6 @@ def load_members(path):
     return sort_rows(result)
 
 
-# Служба или тип из api-members.json -> страница справочника (docs/api/<файл>.md).
-# Нет в словаре — раздел без ссылки. Новую страницу добавьте и сюда.
-SERVICE_PAGES = {
-    "Analytics": "analytics.md",
-    "ApiEvent": "basic-types.md",
-    "AreaPlayerTriggerService": "area-triggers.md",
-    "IPlayerTrigger": "area-triggers.md",
-    "AreaService": "areas.md",
-    "IArea": "areas.md",
-    "IRangesSet": "areas.md",
-    "ITagsSet": "areas.md",
-    "AreaViewService": "area-view.md",
-    "IAreaView": "area-view.md",
-    "IAreaViewContext": "area-view.md",
-    "basic": "basic-types.md",
-    "DisplayValueHeader": "basic-types.md",
-    "ScoreInformMessage": "basic-types.md",
-    "TeamPropertyBinding": "basic-types.md",
-    "Bots": "bots.md",
-    "IBot": "bots.md",
-    "IBotDeathData": "bots.md",
-    "HumanBotSpawnData": "bots.md",
-    "BreackGraph": "breack-graph.md",
-    "Build": "build.md",
-    "BuildBlocksSet": "build.md",
-    "IBlocksSet": "build.md",
-    "IBuildContext": "build.md",
-    "Chat": "chat.md",
-    "contextedProperties": "contexted-properties.md",
-    "Damage": "damage.md",
-    "Game": "game.md",
-    "GameMode": "game-mode.md",
-    "Inventory": "inventory.md",
-    "LeaderBoard": "leaderboard.md",
-    "Localization": "localization.md",
-    "Map": "map.md",
-    "MapEditor": "map-editor.md",
-    "IBlockEditData": "map-editor.md",
-    "IMapChangeDetails": "map-editor.md",
-    "NewGame": "new-game.md",
-    "NewGameVote": "new-game-vote.md",
-    "Permissions": "permissions.md",
-    "Players": "players.md",
-    "Player": "players.md",
-    "Popups": "popups.md",
-    "Properties": "properties.md",
-    "Properties.Context": "properties.md",
-    "Properties.Player": "properties.md",
-    "Properties.Property": "properties.md",
-    "Properties.Room": "properties.md",
-    "Properties.Room/Team/Player": "properties.md",
-    "IApiProp": "properties.md",
-    "IReadOnlyApiProp": "properties.md",
-    "Room": "room.md",
-    "Spawns": "spawns.md",
-    "Spawns.SpawnPointsData": "spawns.md",
-    "Spawns.SpawnPointsGroup": "spawns.md",
-    "Spawns.SpawnPointsGroupIndexSet": "spawns.md",
-    "SpawnContext": "spawns.md",
-    "Teams": "teams.md",
-    "Team": "teams.md",
-    "TeamsBalancer": "teams-balancer.md",
-    "Timers": "timers.md",
-    "Timer": "timers.md",
-    "TimersContext": "timers.md",
-    "Ui": "ui.md",
-    "IUIContext": "ui.md",
-    "ScoreInfo": "ui.md",
-    "Validate": "validate.md",
-}
 
 # Вид члена из данных -> слово в таблице (данные не меняются).
 KIND_NAMES = {
@@ -245,6 +191,25 @@ def slug(text, used):
         anchor = "%s-%d" % (base, n)
     used[base] = n + 1
     return anchor
+
+
+def unreleased_note():
+    if not UNRELEASED:
+        return []
+    if len(UNRELEASED) == 1:
+        return ["- Версия %s на момент составления таблицы ещё не вышла в магазине." % UNRELEASED[0]]
+    return ["- Версии %s на момент составления таблицы ещё не вышли в магазине." % ", ".join(UNRELEASED)]
+
+
+def missing_api_rows(rows):
+    """Члены Api/, которых нет в api-members.json (по разбору tools/check_api_coverage.py)."""
+    sys.path.insert(0, HERE)
+    sys.dont_write_bytecode = True  # не оставлять tools/__pycache__
+    try:
+        import check_api_coverage
+    finally:
+        sys.path.pop(0)
+    return check_api_coverage.collect()["missing_rows"]
 
 
 def version_text(r):
@@ -293,7 +258,7 @@ def render(rows):
         "- Версия выше 1.741 — член новый. Проверяйте его наличие в коде режима и поднимайте",
         "  `StartClientVersion`. Как это делать, смотрите в [совместимости](concepts/compatibility.md).",
         "- `StartClientVersion` в `gamemode.json` — число после точки: для 1.800 это `800`.",
-        "- Версия 1.802 на момент составления таблицы ещё не вышла в магазине.",
+    ] + unreleased_note() + [
         "- Имена членов пишите точно как здесь: регистр букв важен.",
         "",
         "## Новые члены (нет в 1.740/1.741)",
@@ -340,6 +305,8 @@ def main():
                     help="файл членов API (по умолчанию tools/api-members.json)")
     ap.add_argument("--catalogs",
                     help="папка внутренних каталогов D1..D4: пересобрать файл членов из них")
+    ap.add_argument("--check", action="store_true",
+                    help="не записывать: собрать в памяти и сравнить с docs/version-table.md (код 1, если отличается)")
     args = ap.parse_args()
 
     if args.catalogs:
@@ -348,10 +315,26 @@ def main():
         print("записано %d строк в %s" % (len(rows), os.path.normpath(args.members)))
     rows = load_members(args.members)
 
+    missing = missing_api_rows(rows)
+    if missing:
+        warn("членов Api/ нет в tools/api-members.json (в таблицу не попали): %d" % len(missing))
+        for item in missing:
+            print("    " + item, file=sys.stderr)
+
+    text = render(rows)
+    if args.check:
+        with open(OUT, encoding="utf-8", newline="") as f:
+            current = f.read().replace("\r\n", "\n")
+        if current != text:
+            print("docs/version-table.md устарел: запустите python -I -X utf8 tools/gen_version_table.py")
+            return 1
+        print("docs/version-table.md совпадает с данными (%d строк)." % len(rows))
+        return 0
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
-        f.write(render(rows))
+        f.write(text)
     print("записано %d строк в %s" % (len(rows), os.path.normpath(OUT)))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
