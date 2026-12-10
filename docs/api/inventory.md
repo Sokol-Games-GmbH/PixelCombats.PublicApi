@@ -22,7 +22,7 @@
 - [Служба `Inventory`](#служба-inventory): [`GetContext()`](#getcontext) · [`GetContext(team)`](#getcontextteam) · [`GetContext(player)`](#getcontextplayer)
 - [Контекст инвентаря `IInventoryContext`](#контекст-инвентаря-iinventorycontext): [`Main`](#main) · [`Secondary`](#secondary) · [`Melee`](#melee) · [`Explosive`](#explosive) · [`Build`](#build) · [`MainInfinity`](#maininfinity) · [`SecondaryInfinity`](#secondaryinfinity) · [`ExplosiveInfinity`](#explosiveinfinity) · [`BuildInfinity`](#buildinfinity) · [`Restore()`](#restore) · [`Restore(...slots)`](#restoreslots) · [`RestoreMagazine()`](#restoremagazine) · [`RestoreMagazine(...slots)`](#restoremagazineslots) · [`TrySetFirstItem(...items)`](#trysetfirstitemitems) · [`SelectSlot(slot)`](#selectslotslot) · [`RestoreHealth(hp)`](#restorehealthhp)
 - [Типы данных](#типы-данных): [`GetInventoryItemParams`](#getinventoryitemparams)
-- [Тип `GetInventoryItemParams`](#тип-getinventoryitemparams): [`Id`](#id) · [`GetItemType`](#getitemtype) · [`AmmoCount`](#ammocount)
+- [Тип `GetInventoryItemParams`](#тип-getinventoryitemparams): [`Id`](#id) · [`GetItemType`](#getitemtype) · [`AmmoCount`](#ammocount) · [`GetInventoryItemTypes`](#getinventoryitemtypes)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
 ## Служба `Inventory`
@@ -368,6 +368,18 @@ AmmoCount: number
 **С версии:** ≤1.733 · **Где работает:** у всех
 
 - Патроны прибавляются к имеющимся, но не больше максимума оружия.
+
+### Перечисление
+
+#### `GetInventoryItemTypes`
+
+```ts
+enum GetInventoryItemTypes { Default = 0, OneMagazine = 1, HasNoAmmo = 2, WithAmmoCount = 3 }
+```
+
+Как выдать вещь — значения поля [`GetItemType`](#getitemtype): полным комплектом с патронами, только один магазин, без боекомплекта, с числом патронов из [`AmmoCount`](#ammocount). В режиме пишите число.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
 
 ## Примеры
 

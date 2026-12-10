@@ -26,7 +26,8 @@
   4. Лишнее: заголовки `####` и строки api-members.json, которым не нашлось члена.
 
 Исключения: tools/api-coverage-ignore.txt (нет файла — исключений нет). Строка —
-`Тип.Член` или `Тип.*` (Тип — имя C# или имя в JS), после `#` — комментарий-причина.
+`Тип.Член` или `Тип.*` (Тип — имя C# или имя в JS; обобщённый тип — с параметрами,
+`ApiFunc<T1,TRes>.Invoke`, пробелы внутри <> не важны), после `#` — комментарий-причина.
 Исключение снимает член из проверок 1–3 и гасит «лишнюю» строку/заголовок с таким именем.
 
 Ограничения: это не настоящий парсер C# (регулярки и скобки); перегрузки сливаются
@@ -314,7 +315,8 @@ def load_ignore(root):
         for line in f:
             line = line.split("#", 1)[0].strip()
             if line:
-                items.add(line)
+                # `ApiEvent<T1, T2>.*` и `ApiEvent<T1,T2>.*` — одно и то же
+                items.add(re.sub(r"\s+", "", line))
     return items
 
 # ---------------------------------------------------------------- сверка
@@ -337,6 +339,11 @@ def collect(root=ROOT):
             by_label[j].add(t)
 
     def ignored(owner, name):
+        # Обобщённый тип можно исключить точно (`ApiFunc<T1,TRes>.Invoke`), не задевая
+        # одноимённый необобщённый (`ApiEvent` и `ApiEvent<T>` — разные типы).
+        exact = re.sub(r"\s+", "", owner)
+        if "<" in exact and ("%s.%s" % (exact, name) in ignore or "%s.*" % exact in ignore):
+            return True
         for label in js_names.get(base(owner), {base(owner)}):
             if "%s.%s" % (label, name) in ignore or "%s.*" % label in ignore:
                 return True

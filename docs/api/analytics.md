@@ -19,7 +19,7 @@
 ## Содержание
 
 - [Служба `Analytics`](#служба-analytics): [`LogEvent(eventName, ...parameters)`](#logeventeventname-parameters)
-- [Параметр `AnalyticsParameter`](#параметр-analyticsparameter): [`new AnalyticsParameter(name, value)`](#new-analyticsparametername-value) · [`Name`](#name) · [`Value`](#value) · [`Type`](#type)
+- [Параметр `AnalyticsParameter`](#параметр-analyticsparameter): [`new AnalyticsParameter(name, value)`](#new-analyticsparametername-value) · [`Name`](#name) · [`Value`](#value) · [`Type`](#type) · [`AnalyticsParameter.Types`](#analyticsparametertypes)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
 ## Служба `Analytics`
@@ -103,6 +103,18 @@ Type: AnalyticsParameter.Types  // STRING = 1, LONG = 2, DOUBLE = 3
 
 > [!NOTE]
 > Как перечисление выглядит в JS, не проверено. Не меняйте `Value` и `Type` вручную — создавайте новый параметр.
+
+### Перечисление
+
+#### `AnalyticsParameter.Types`
+
+```ts
+enum Types { STRING = 1, LONG = 2, DOUBLE = 3 }  // AnalyticsParameter.Types
+```
+
+Тип значения параметра — значение поля [`Type`](#type). Его выбирает конструктор по типу `value`.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
 
 ## Примеры
 

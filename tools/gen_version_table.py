@@ -179,6 +179,8 @@ KIND_NAMES = {
     "type": "тип",
     "enum": "перечисление",
     "interface": "интерфейс",
+    "field": "поле",
+    "ctor": "конструктор",
 }
 
 
@@ -228,7 +230,9 @@ def page_link(service):
     page = SERVICE_PAGES.get(service)
     if not page:
         return ""
-    return "[%s](api/%s)" % (cell(service), page)
+    # Путь в versions.json — от docs/api/; таблица лежит в docs/.
+    target = page[3:] if page.startswith("../") else "api/" + page
+    return "[%s](%s)" % (cell(service), target)
 
 
 def render(rows):

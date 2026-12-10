@@ -5,7 +5,7 @@
 Здесь видно, с какой версии клиента Pixel Combats работает каждый член API режимов
 и есть ли он у игроков на старых версиях 1.740/1.741.
 
-Всего строк: 550. Новых (нет в 1.740/1.741): 6.
+Всего строк: 569. Новых (нет в 1.740/1.741): 7.
 
 ## Как читать
 
@@ -22,12 +22,13 @@
 
 | Член | Служба | Вид | С версии |
 |---|---|---|---|
-| `SeeThroughWalls` | [contextedProperties](#contextedproperties) | свойство | 1.800 |
-| `SeeThroughWallsArrows` | [contextedProperties](#contextedproperties) | свойство | 1.800 |
-| `SeeThroughWallsDistance` | [contextedProperties](#contextedproperties) | свойство | 1.800 |
-| `SeeThroughWallsOutline` | [contextedProperties](#contextedproperties) | свойство | 1.800 |
-| `RestoreHealth` | [Inventory](#inventory) | метод | 1.800 |
-| `SelectSlot` | [Inventory](#inventory) | метод | 1.742 |
+| `SeeThroughWallsTypes` | [contextedProperties](#contextedproperties) | перечисление | 1.800 |
+| `SeeThroughWalls` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
+| `SeeThroughWallsArrows` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
+| `SeeThroughWallsDistance` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
+| `SeeThroughWallsOutline` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
+| `RestoreHealth` | [IInventoryContext](#iinventorycontext) | метод | 1.800 |
+| `SelectSlot` | [IInventoryContext](#iinventorycontext) | метод | 1.742 |
 
 ## Содержание
 
@@ -65,8 +66,11 @@
 - [IBot](#ibot)
 - [IBotDeathData](#ibotdeathdata)
 - [IBuildContext](#ibuildcontext)
+- [IContextedPropertiesContext](#icontextedpropertiescontext)
 - [IContextedProperty](#icontextedproperty)
+- [IDamageContext](#idamagecontext)
 - [IHitData](#ihitdata)
+- [IInventoryContext](#iinventorycontext)
 - [IKillContributionItem](#ikillcontributionitem)
 - [IKillReport](#ikillreport)
 - [IMapChange](#imapchange)
@@ -75,19 +79,39 @@
 - [Index](#index)
 - [IndexRange](#indexrange)
 - [Inventory](#inventory)
+- [IPlayerApi](#iplayerapi)
+- [IPlayerBuildContext](#iplayerbuildcontext)
 - [IPlayerContext](#iplayercontext)
+- [IPlayerPropertiesContext](#iplayerpropertiescontext)
+- [IPlayerSpawnContext](#iplayerspawncontext)
 - [IPlayerTimerApi](#iplayertimerapi)
 - [IPlayerTimersContext](#iplayertimerscontext)
 - [IPlayerTrigger](#iplayertrigger)
+- [IPopups](#ipopups)
+- [IPropertiesContext](#ipropertiescontext)
 - [IPropertiesContextedService](#ipropertiescontextedservice)
+- [IProperty](#iproperty)
 - [IRangesSet](#irangesset)
 - [IReadOnlyApiProp](#ireadonlyapiprop)
+- [IReadOnlyProperty](#ireadonlyproperty)
 - [IRoomHandler](#iroomhandler)
+- [IRoomPropertiesContext](#iroompropertiescontext)
 - [IRoomsFilter](#iroomsfilter)
+- [IRoomSpawnContext](#iroomspawncontext)
+- [IRoomTimersContext](#iroomtimerscontext)
+- [ISpawnContext](#ispawncontext)
+- [ISpawnPointsData](#ispawnpointsdata)
+- [ISpawnPointsGroup](#ispawnpointsgroup)
+- [ISpawnPointsGroupIndexSet](#ispawnpointsgroupindexset)
 - [ITagsSet](#itagsset)
+- [ITeamApi](#iteamapi)
 - [ITeamContext](#iteamcontext)
+- [ITeamPropertiesContext](#iteampropertiescontext)
+- [ITeamSpawnContext](#iteamspawncontext)
 - [ITeamTimerApi](#iteamtimerapi)
 - [ITeamTimersContext](#iteamtimerscontext)
+- [ITimerApi](#itimerapi)
+- [ITimersContext](#itimerscontext)
 - [IUIContext](#iuicontext)
 - [LeaderBoard](#leaderboard)
 - [LeaderBoardTeamItem](#leaderboardteamitem)
@@ -104,34 +128,21 @@
 - [NewGameVoteStartParameters](#newgamevotestartparameters)
 - [OnlyUniqueVariants](#onlyuniquevariants)
 - [Permissions](#permissions)
-- [Player](#player)
 - [Players](#players)
-- [Popups](#popups)
 - [Properties](#properties)
-- [Properties.Context](#propertiescontext)
-- [Properties.Player](#propertiesplayer)
-- [Properties.Property](#propertiesproperty)
-- [Properties.Room](#propertiesroom)
-- [Properties.Room/Team/Player](#propertiesroomteamplayer)
 - [Room](#room)
 - [room](#room-1)
 - [RoomConstructor](#roomconstructor)
 - [RoomMessageData](#roommessagedata)
 - [Rooms](#rooms)
+- [SameVariant](#samevariant)
 - [ScoreInfo](#scoreinfo)
 - [ScoreInformMessage](#scoreinformmessage)
-- [SpawnContext](#spawncontext)
 - [Spawns](#spawns)
-- [Spawns.SpawnPointsData](#spawnsspawnpointsdata)
-- [Spawns.SpawnPointsGroup](#spawnsspawnpointsgroup)
-- [Spawns.SpawnPointsGroupIndexSet](#spawnsspawnpointsgroupindexset)
-- [Team](#team)
 - [TeamPropertyBinding](#teampropertybinding)
 - [Teams](#teams)
 - [TeamsBalancer](#teamsbalancer)
-- [Timer](#timer)
 - [Timers](#timers)
-- [TimersContext](#timerscontext)
 - [Ui](#ui)
 - [Validate](#validate)
 - [Variant](#variant)
@@ -149,12 +160,15 @@
 
 ## AnalyticsParameter
 
+Страница в справочнике: [AnalyticsParameter](api/analytics.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `AnalyticsParameter` | ctor | ≤1.733 | да |
-| `Name` | field | ≤1.733 | да |
-| `Type` | field | ≤1.733 | да |
-| `Value` | field | ≤1.733 | да |
+| `AnalyticsParameter` | конструктор | ≤1.733 | да |
+| `Name` | поле | ≤1.733 | да |
+| `Type` | поле | ≤1.733 | да |
+| `Types` | перечисление | ≤1.733 | да |
+| `Value` | поле | ≤1.733 | да |
 
 ## ApiEvent
 
@@ -166,6 +180,8 @@
 | `Remove` | метод | ≤1.733 | да |
 
 ## ApiFunc
+
+Страница в справочнике: [ApiFunc](api/leaderboard.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
@@ -214,10 +230,12 @@
 
 ## BlockArea
 
+Страница в справочнике: [BlockArea](api/basic-types.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `BlockId` | field | ≤1.733 | да |
-| `Range` | field | ≤1.733 | да |
+| `BlockId` | поле | ≤1.733 | да |
+| `Range` | поле | ≤1.733 | да |
 
 ## Bots
 
@@ -283,14 +301,16 @@
 
 ## Color
 
+Страница в справочнике: [Color](api/basic-types.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `a` | field | ≤1.733 | да |
-| `b` | field | ≤1.733 | да |
-| `Color` | ctor | ≤1.733 | да |
+| `a` | поле | ≤1.733 | да |
+| `b` | поле | ≤1.733 | да |
+| `Color` | конструктор | ≤1.733 | да |
 | `FromInt32` | метод | ≤1.733 | да |
-| `g` | field | ≤1.733 | да |
-| `r` | field | ≤1.733 | да |
+| `g` | поле | ≤1.733 | да |
+| `r` | поле | ≤1.733 | да |
 | `ToInt32` | метод | ≤1.733 | да |
 
 ## contextedProperties
@@ -299,18 +319,15 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `BuildSpeed` | свойство | ≤1.733 | да |
+| `BuildSpeedTypes` | перечисление | ≤1.733 | да |
 | `GetContext` | метод | ≤1.733 | да |
-| `InventoryType` | свойство | ≤1.733 | да |
-| `MaxHp` | свойство | ≤1.733 | да |
-| `SeeThroughWalls` | свойство | 1.800 | нет |
-| `SeeThroughWallsArrows` | свойство | 1.800 | нет |
-| `SeeThroughWallsDistance` | свойство | 1.800 | нет |
-| `SeeThroughWallsOutline` | свойство | 1.800 | нет |
-| `SkinType` | свойство | ≤1.733 | да |
-| `StartBlocksCount` | свойство | ≤1.733 | да |
+| `InventoryTypes` | перечисление | ≤1.733 | да |
+| `SeeThroughWallsTypes` | перечисление | 1.800 | нет |
+| `SkinTypes` | перечисление | ≤1.733 | да |
 
 ## ContextTypes
+
+Страница в справочнике: [ContextTypes](concepts/properties-and-contexts.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
@@ -324,11 +341,7 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `DamageIn` | свойство | ≤1.733 | да |
-| `DamageOut` | свойство | ≤1.733 | да |
-| `FriendlyFire` | свойство | ≤1.733 | да |
 | `GetContext` | метод | ≤1.733 | да |
-| `GranadeTouchExplosion` | свойство | ≤1.733 | да |
 | `IHitData` | тип | ≤1.733 | да |
 | `IKillContributionItem` | тип | ≤1.733 | да |
 | `IKillReport` | тип | ≤1.733 | да |
@@ -344,23 +357,29 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `DisplayName` | field | ≤1.733 | да |
-| `DisplayValueHeader` | ctor | ≤1.733 | да |
-| `ShortDisplayName` | field | ≤1.733 | да |
-| `Value` | field | ≤1.733 | да |
+| `DisplayName` | поле | ≤1.733 | да |
+| `DisplayValueHeader` | конструктор | ≤1.733 | да |
+| `ShortDisplayName` | поле | ≤1.733 | да |
+| `Value` | поле | ≤1.733 | да |
 
 ## FromOfficialMapLists
+
+Страница в справочнике: [FromOfficialMapLists](api/new-game-vote.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `Count` | свойство | ≤1.733 | да |
 | `ExcludeSameMapList` | свойство | ≤1.733 | да |
+| `FromOfficialMapLists` | конструктор | ≤1.733 | да |
 
 ## FromSameMapList
+
+Страница в справочнике: [FromSameMapList](api/new-game-vote.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `Count` | свойство | ≤1.733 | да |
+| `FromSameMapList` | конструктор | ≤1.733 | да |
 
 ## Game
 
@@ -391,11 +410,13 @@
 
 ## GetInventoryItemParams
 
+Страница в справочнике: [GetInventoryItemParams](api/inventory.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `AmmoCount` | field | ≤1.733 | да |
-| `GetItemType` | field | ≤1.733 | да |
-| `Id` | field | ≤1.733 | да |
+| `AmmoCount` | поле | ≤1.733 | да |
+| `GetItemType` | поле | ≤1.733 | да |
+| `Id` | поле | ≤1.733 | да |
 
 ## HumanBotSpawnData
 
@@ -403,11 +424,11 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `LookAt` | field | ≤1.733 | да |
-| `Position` | field | ≤1.733 | да |
-| `Rotation` | field | ≤1.733 | да |
-| `SkinId` | field | ≤1.733 | да |
-| `WeaponId` | field | ≤1.733 | да |
+| `LookAt` | поле | ≤1.733 | да |
+| `Position` | поле | ≤1.733 | да |
+| `Rotation` | поле | ≤1.733 | да |
+| `SkinId` | поле | ≤1.733 | да |
+| `WeaponId` | поле | ≤1.733 | да |
 
 ## IApiProp
 
@@ -519,7 +540,6 @@
 | `BalkLen` | свойство | ≤1.733 | да |
 | `BalkLenChange` | свойство | ≤1.733 | да |
 | `BlocksSet` | свойство | ≤1.733 | да |
-| `BuildBlockId` | свойство | ≤1.733 | да |
 | `BuildModeEnable` | свойство | ≤1.733 | да |
 | `BuildRangeEnable` | свойство | ≤1.733 | да |
 | `ChangeCameraPointsEnable` | свойство | ≤1.733 | да |
@@ -537,7 +557,25 @@
 | `RenameMapEnable` | свойство | ≤1.733 | да |
 | `SetSkyEnable` | свойство | ≤1.733 | да |
 
+## IContextedPropertiesContext
+
+Страница в справочнике: [IContextedPropertiesContext](api/contexted-properties.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `BuildSpeed` | свойство | ≤1.733 | да |
+| `InventoryType` | свойство | ≤1.733 | да |
+| `MaxHp` | свойство | ≤1.733 | да |
+| `SeeThroughWalls` | свойство | 1.800 | нет |
+| `SeeThroughWallsArrows` | свойство | 1.800 | нет |
+| `SeeThroughWallsDistance` | свойство | 1.800 | нет |
+| `SeeThroughWallsOutline` | свойство | 1.800 | нет |
+| `SkinType` | свойство | ≤1.733 | да |
+| `StartBlocksCount` | свойство | ≤1.733 | да |
+
 ## IContextedProperty
+
+Страница в справочнике: [IContextedProperty](api/contexted-properties.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
@@ -548,7 +586,20 @@
 | `ResetUp` | метод | ≤1.733 | да |
 | `Value` | свойство | ≤1.733 | да |
 
+## IDamageContext
+
+Страница в справочнике: [IDamageContext](api/damage.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `DamageIn` | свойство | ≤1.733 | да |
+| `DamageOut` | свойство | ≤1.733 | да |
+| `FriendlyFire` | свойство | ≤1.733 | да |
+| `GranadeTouchExplosion` | свойство | ≤1.733 | да |
+
 ## IHitData
+
+Страница в справочнике: [IHitData](api/damage.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
@@ -559,7 +610,30 @@
 | `ShootPoint` | свойство | ≤1.733 | да |
 | `WeaponID` | свойство | ≤1.733 | да |
 
+## IInventoryContext
+
+Страница в справочнике: [IInventoryContext](api/inventory.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `Build` | свойство | ≤1.733 | да |
+| `BuildInfinity` | свойство | ≤1.733 | да |
+| `Explosive` | свойство | ≤1.733 | да |
+| `ExplosiveInfinity` | свойство | ≤1.733 | да |
+| `Main` | свойство | ≤1.733 | да |
+| `MainInfinity` | свойство | ≤1.733 | да |
+| `Melee` | свойство | ≤1.733 | да |
+| `Restore` | метод | ≤1.733 | да |
+| `RestoreHealth` | метод | 1.800 | нет |
+| `RestoreMagazine` | метод | ≤1.733 | да |
+| `Secondary` | свойство | ≤1.733 | да |
+| `SecondaryInfinity` | свойство | ≤1.733 | да |
+| `SelectSlot` | метод | 1.742 | нет |
+| `TrySetFirstItem` | метод | ≤1.733 | да |
+
 ## IKillContributionItem
+
+Страница в справочнике: [IKillContributionItem](api/damage.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
@@ -570,6 +644,8 @@
 
 ## IKillReport
 
+Страница в справочнике: [IKillReport](api/damage.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `Items` | свойство | ≤1.733 | да |
@@ -578,6 +654,8 @@
 | `Victim` | свойство | ≤1.733 | да |
 
 ## IMapChange
+
+Страница в справочнике: [IMapChange](api/map-editor.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
@@ -596,6 +674,8 @@
 
 ## IMenuItemsService
 
+Страница в справочнике: [IMenuItemsService](main-menu.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `CristmasTree` | свойство | ≤1.733 | да |
@@ -607,26 +687,30 @@
 
 ## Index
 
+Страница в справочнике: [Index](api/basic-types.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `CompareTo` | метод | ≤1.733 | да |
-| `Index` | ctor | ≤1.733 | да |
+| `Index` | конструктор | ≤1.733 | да |
 | `ToVector` | метод | ≤1.733 | да |
-| `x` | field | ≤1.733 | да |
-| `y` | field | ≤1.733 | да |
-| `z` | field | ≤1.733 | да |
+| `x` | поле | ≤1.733 | да |
+| `y` | поле | ≤1.733 | да |
+| `z` | поле | ≤1.733 | да |
 
 ## IndexRange
 
+Страница в справочнике: [IndexRange](api/basic-types.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `BlocksCount` | field | ≤1.733 | да |
-| `Center` | field | ≤1.733 | да |
-| `End` | field | ≤1.733 | да |
-| `IndexRange` | ctor | ≤1.733 | да |
-| `IsCorrect` | field | ≤1.733 | да |
-| `Size` | field | ≤1.733 | да |
-| `Start` | field | ≤1.733 | да |
+| `BlocksCount` | поле | ≤1.733 | да |
+| `Center` | поле | ≤1.733 | да |
+| `End` | поле | ≤1.733 | да |
+| `IndexRange` | конструктор | ≤1.733 | да |
+| `IsCorrect` | поле | ≤1.733 | да |
+| `Size` | поле | ≤1.733 | да |
+| `Start` | поле | ≤1.733 | да |
 
 ## Inventory
 
@@ -634,36 +718,95 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `Build` | свойство | ≤1.733 | да |
-| `BuildInfinity` | свойство | ≤1.733 | да |
-| `Explosive` | свойство | ≤1.733 | да |
-| `ExplosiveInfinity` | свойство | ≤1.733 | да |
 | `GetContext` | метод | ≤1.733 | да |
 | `GetInventoryItemParams` | тип | ≤1.733 | да |
-| `Main` | свойство | ≤1.733 | да |
-| `MainInfinity` | свойство | ≤1.733 | да |
-| `Melee` | свойство | ≤1.733 | да |
-| `Restore` | метод | ≤1.733 | да |
-| `RestoreHealth` | метод | 1.800 | нет |
-| `RestoreMagazine` | метод | ≤1.733 | да |
-| `Secondary` | свойство | ≤1.733 | да |
-| `SecondaryInfinity` | свойство | ≤1.733 | да |
-| `SelectSlot` | метод | 1.742 | нет |
-| `TrySetFirstItem` | метод | ≤1.733 | да |
+| `GetInventoryItemTypes` | перечисление | ≤1.733 | да |
+
+## IPlayerApi
+
+Страница в справочнике: [IPlayerApi](api/players.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `Build` | свойство | ≤1.733 | да |
+| `ContextedProperties` | свойство | ≤1.733 | да |
+| `Damage` | свойство | ≤1.733 | да |
+| `Id` | свойство | ≤1.733 | да |
+| `IdInRoom` | свойство | ≤1.733 | да |
+| `Inventory` | свойство | ≤1.733 | да |
+| `IsAlive` | свойство | ≤1.733 | да |
+| `IsOnline` | свойство | ≤1.733 | да |
+| `NickName` | свойство | ≤1.733 | да |
+| `OnIsAlive` | событие | ≤1.733 | да |
+| `OnIsOnline` | событие | ≤1.733 | да |
+| `OnNickName` | событие | ≤1.733 | да |
+| `OnTeam` | событие | ≤1.733 | да |
+| `PopUp` | метод | ≤1.733 | да |
+| `Position` | свойство | ≤1.733 | да |
+| `PositionIndex` | свойство | ≤1.733 | да |
+| `Properties` | свойство | ≤1.733 | да |
+| `Rotation` | свойство | ≤1.733 | да |
+| `SetPositionAndRotation` | метод | ≤1.733 | да |
+| `Spawns` | свойство | ≤1.733 | да |
+| `Team` | свойство | ≤1.733 | да |
+| `Timers` | свойство | ≤1.733 | да |
+| `Ui` | свойство | ≤1.733 | да |
+
+## IPlayerBuildContext
+
+Страница в справочнике: [IPlayerBuildContext](api/build.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `BuildBlockId` | свойство | ≤1.733 | да |
 
 ## IPlayerContext
+
+Страница в справочнике: [IPlayerContext](api/properties.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `Player` | свойство | ≤1.733 | да |
 
+## IPlayerPropertiesContext
+
+Страница в справочнике: [IPlayerPropertiesContext](api/properties.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `Deaths` | свойство | ≤1.733 | да |
+| `Id` | свойство | ≤1.733 | да |
+| `Immortality` | свойство | ≤1.733 | да |
+| `Kills` | свойство | ≤1.733 | да |
+| `Lvl` | свойство | ≤1.733 | да |
+| `OnProperty` | событие | ≤1.733 | да |
+| `Scores` | свойство | ≤1.733 | да |
+| `Spawns` | свойство | ≤1.733 | да |
+| `TesterLvl` | свойство | ≤1.733 | да |
+
+## IPlayerSpawnContext
+
+Страница в справочнике: [IPlayerSpawnContext](api/spawns.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `IsSpawned` | свойство | ≤1.733 | да |
+| `OnDespawn` | событие | ≤1.733 | да |
+| `OnSpawn` | событие | ≤1.733 | да |
+| `Spawn` | метод | ≤1.733 | да |
+| `TimeToSpawn` | свойство | ≤1.733 | да |
+
 ## IPlayerTimerApi
+
+Страница в справочнике: [IPlayerTimerApi](api/timers.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `Player` | свойство | ≤1.733 | да |
 
 ## IPlayerTimersContext
+
+Страница в справочнике: [IPlayerTimersContext](api/timers.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
@@ -688,11 +831,42 @@
 | `OnExit` | событие | ≤1.733 | да |
 | `Tags` | свойство | ≤1.733 | да |
 
+## IPopups
+
+Страница в справочнике: [IPopups](api/popups.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `PopUp` | метод | ≤1.733 | да |
+
+## IPropertiesContext
+
+Страница в справочнике: [IPropertiesContext](api/properties.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `Get` | метод | ≤1.733 | да |
+| `GetAllProperties` | метод | ≤1.733 | да |
+| `GetProperties` | метод | ≤1.733 | да |
+| `GetReadOnly` | метод | ≤1.733 | да |
+| `TryGetProperty` | метод | ≤1.733 | да |
+
 ## IPropertiesContextedService
+
+Страница в справочнике: [IPropertiesContextedService](api/contexted-properties.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `GetProperty` | метод | ≤1.733 | да |
+
+## IProperty
+
+Страница в справочнике: [IProperty](api/properties.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `OnValue` | событие | ≤1.733 | да |
+| `Value` | свойство | ≤1.733 | да |
 
 ## IRangesSet
 
@@ -717,7 +891,19 @@
 |---|---|---|---|
 | `OnValue` | событие | ≤1.733 | да |
 
+## IReadOnlyProperty
+
+Страница в справочнике: [IReadOnlyProperty](api/properties.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `Context` | свойство | ≤1.733 | да |
+| `Name` | свойство | ≤1.733 | да |
+| `ValueType` | свойство | ≤1.733 | да |
+
 ## IRoomHandler
+
+Страница в справочнике: [IRoomHandler](main-menu.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
@@ -737,11 +923,99 @@
 | `PlayersCount` | свойство | ≤1.733 | да |
 | `PlayersMax` | свойство | ≤1.733 | да |
 
+## IRoomPropertiesContext
+
+Страница в справочнике: [IRoomPropertiesContext](api/properties.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `GameModeName` | свойство | ≤1.733 | да |
+| `IsOpen` | свойство | ≤1.733 | да |
+| `OnProperty` | событие | ≤1.733 | да |
+
 ## IRoomsFilter
+
+Страница в справочнике: [IRoomsFilter](main-menu.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `FilterRoom` | метод | ≤1.733 | да |
+
+## IRoomSpawnContext
+
+Страница в справочнике: [IRoomSpawnContext](api/spawns.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `DefaultSpawnArgs` | свойство | ≤1.733 | да |
+| `OnDespawn` | событие | ≤1.733 | да |
+| `OnSpawn` | событие | ≤1.733 | да |
+
+## IRoomTimersContext
+
+Страница в справочнике: [IRoomTimersContext](api/timers.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `OnIsStarted` | событие | ≤1.733 | да |
+| `OnRestart` | событие | ≤1.733 | да |
+| `OnTimer` | событие | ≤1.733 | да |
+
+## ISpawnContext
+
+Страница в справочнике: [ISpawnContext](api/spawns.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `CustomSpawnPoints` | свойство | ≤1.733 | да |
+| `Despawn` | метод | ≤1.733 | да |
+| `Enable` | свойство | ≤1.733 | да |
+| `RespawnEnable` | свойство | ≤1.733 | да |
+| `RespawnTime` | свойство | ≤1.733 | да |
+| `SpawnArgs` | тип | ≤1.733 | да |
+| `SpawnPointsGroups` | свойство | ≤1.733 | да |
+
+## ISpawnPointsData
+
+Страница в справочнике: [ISpawnPointsData](api/spawns.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `All` | свойство | ≤1.733 | да |
+| `GetAllSpawnPointsGroups` | метод | ≤1.733 | да |
+| `GetGroup` | метод | ≤1.733 | да |
+
+## ISpawnPointsGroup
+
+Страница в справочнике: [ISpawnPointsGroup](api/spawns.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `Add` | метод | ≤1.733 | да |
+| `All` | свойство | ≤1.733 | да |
+| `Clear` | метод | ≤1.733 | да |
+| `Count` | свойство | ≤1.733 | да |
+| `GetRandomSpawnpoint` | метод | ≤1.733 | да |
+| `Id` | свойство | ≤1.733 | да |
+| `OnAdd` | событие | ≤1.733 | да |
+| `OnRemove` | событие | ≤1.733 | да |
+| `Remove` | метод | ≤1.733 | да |
+
+## ISpawnPointsGroupIndexSet
+
+Страница в справочнике: [ISpawnPointsGroupIndexSet](api/spawns.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `Add` | метод | ≤1.733 | да |
+| `All` | свойство | ≤1.733 | да |
+| `Clear` | метод | ≤1.733 | да |
+| `Contains` | метод | ≤1.733 | да |
+| `Count` | свойство | ≤1.733 | да |
+| `OnAdd` | событие | ≤1.733 | да |
+| `OnRemove` | событие | ≤1.733 | да |
+| `Random` | метод | ≤1.733 | да |
+| `Remove` | метод | ≤1.733 | да |
 
 ## ITagsSet
 
@@ -756,13 +1030,64 @@
 | `Count` | свойство | ≤1.733 | да |
 | `Remove` | метод | ≤1.733 | да |
 
+## ITeamApi
+
+Страница в справочнике: [ITeamApi](api/teams.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `Add` | метод | ≤1.733 | да |
+| `Build` | свойство | ≤1.733 | да |
+| `Clear` | метод | ≤1.733 | да |
+| `Color` | свойство | ≤1.733 | да |
+| `Contains` | метод | ≤1.733 | да |
+| `ContextedProperties` | свойство | ≤1.733 | да |
+| `Count` | свойство | ≤1.733 | да |
+| `Damage` | свойство | ≤1.733 | да |
+| `GetAlivePlayersCount` | метод | ≤1.733 | да |
+| `Id` | свойство | ≤1.733 | да |
+| `Inventory` | свойство | ≤1.733 | да |
+| `IsActive` | свойство | ≤1.733 | да |
+| `Name` | свойство | ≤1.733 | да |
+| `OnAddPlayer` | событие | ≤1.733 | да |
+| `OnRemove` | событие | ≤1.733 | да |
+| `Players` | свойство | ≤1.733 | да |
+| `PopUp` | метод | ≤1.733 | да |
+| `Properties` | свойство | ≤1.733 | да |
+| `Remove` | метод | ≤1.733 | да |
+| `Spawns` | свойство | ≤1.733 | да |
+| `Timers` | свойство | ≤1.733 | да |
+| `Ui` | свойство | ≤1.733 | да |
+
 ## ITeamContext
+
+Страница в справочнике: [ITeamContext](api/properties.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `Team` | свойство | ≤1.733 | да |
 
+## ITeamPropertiesContext
+
+Страница в справочнике: [ITeamPropertiesContext](api/properties.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `OnProperty` | событие | ≤1.733 | да |
+
+## ITeamSpawnContext
+
+Страница в справочнике: [ITeamSpawnContext](api/spawns.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `DefaultSpawnArgs` | свойство | ≤1.733 | да |
+| `OnDespawn` | событие | ≤1.733 | да |
+| `OnSpawn` | событие | ≤1.733 | да |
+
 ## ITeamTimerApi
+
+Страница в справочнике: [ITeamTimerApi](api/timers.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
@@ -770,9 +1095,38 @@
 
 ## ITeamTimersContext
 
+Страница в справочнике: [ITeamTimersContext](api/timers.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `Team` | свойство | ≤1.733 | да |
+
+## ITimerApi
+
+Страница в справочнике: [ITimerApi](api/timers.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `Id` | свойство | ≤1.733 | да |
+| `Interval` | свойство | ≤1.733 | да |
+| `IsLoop` | свойство | ≤1.733 | да |
+| `IsStarted` | свойство | ≤1.733 | да |
+| `LapsedTime` | свойство | ≤1.733 | да |
+| `OnIsStarted` | событие | ≤1.733 | да |
+| `OnRestart` | событие | ≤1.733 | да |
+| `OnTimer` | событие | ≤1.733 | да |
+| `Restart` | метод | ≤1.733 | да |
+| `RestartLoop` | метод | ≤1.733 | да |
+| `Stop` | метод | ≤1.733 | да |
+
+## ITimersContext
+
+Страница в справочнике: [ITimersContext](api/timers.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `All` | свойство | ≤1.733 | да |
+| `Get` | метод | ≤1.733 | да |
 
 ## IUIContext
 
@@ -802,6 +1156,8 @@
 
 ## LeaderBoardTeamItem
 
+Страница в справочнике: [LeaderBoardTeamItem](api/leaderboard.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `Team` | свойство | ≤1.733 | да |
@@ -817,6 +1173,8 @@
 | `T` | метод | ≤1.733 | да |
 
 ## log
+
+Страница в справочнике: [log](api/basic-types.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
@@ -852,11 +1210,15 @@
 
 ## menu
 
+Страница в справочнике: [menu](main-menu.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `ItemsService` | свойство | ≤1.733 | да |
 
 ## msg
+
+Страница в справочнике: [msg](api/basic-types.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
@@ -874,10 +1236,12 @@
 
 ## NewGameData
 
+Страница в справочнике: [NewGameData](api/new-game.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `MapId` | field | ≤1.733 | да |
-| `MapListId` | field | ≤1.733 | да |
+| `MapId` | поле | ≤1.733 | да |
+| `MapListId` | поле | ≤1.733 | да |
 
 ## NewGameVote
 
@@ -903,24 +1267,31 @@
 
 ## NewGameVoteDTO
 
+Страница в справочнике: [NewGameVoteDTO](api/new-game-vote.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `EndTime` | field | ≤1.733 | да |
-| `Variants` | field | ≤1.733 | да |
+| `EndTime` | поле | ≤1.733 | да |
+| `Variants` | поле | ≤1.733 | да |
 
 ## NewGameVoteStartParameters
 
+Страница в справочнике: [NewGameVoteStartParameters](api/new-game-vote.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `Timer` | field | ≤1.733 | да |
-| `Variants` | field | ≤1.733 | да |
+| `Timer` | поле | ≤1.733 | да |
+| `Variants` | поле | ≤1.733 | да |
 
 ## OnlyUniqueVariants
+
+Страница в справочнике: [OnlyUniqueVariants](api/new-game-vote.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `MapListUnique` | свойство | ≤1.733 | да |
 | `MapUnique` | свойство | ≤1.733 | да |
+| `OnlyUniqueVariants` | конструктор | ≤1.733 | да |
 
 ## Permissions
 
@@ -929,36 +1300,6 @@
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `Value` | свойство | ≤1.733 | да |
-
-## Player
-
-Страница в справочнике: [Player](api/players.md).
-
-| Член | Вид | С версии | Есть в 1.740/1.741 |
-|---|---|---|---|
-| `Build` | свойство | ≤1.733 | да |
-| `ContextedProperties` | свойство | ≤1.733 | да |
-| `Damage` | свойство | ≤1.733 | да |
-| `Id` | свойство | ≤1.733 | да |
-| `IdInRoom` | свойство | ≤1.733 | да |
-| `Inventory` | свойство | ≤1.733 | да |
-| `IsAlive` | свойство | ≤1.733 | да |
-| `IsOnline` | свойство | ≤1.733 | да |
-| `NickName` | свойство | ≤1.733 | да |
-| `OnIsAlive` | событие | ≤1.733 | да |
-| `OnIsOnline` | событие | ≤1.733 | да |
-| `OnNickName` | событие | ≤1.733 | да |
-| `OnTeam` | событие | ≤1.733 | да |
-| `PopUp` | метод | ≤1.733 | да |
-| `Position` | свойство | ≤1.733 | да |
-| `PositionIndex` | свойство | ≤1.733 | да |
-| `Properties` | свойство | ≤1.733 | да |
-| `Rotation` | свойство | ≤1.733 | да |
-| `SetPositionAndRotation` | метод | ≤1.733 | да |
-| `Spawns` | свойство | ≤1.733 | да |
-| `Team` | свойство | ≤1.733 | да |
-| `Timers` | свойство | ≤1.733 | да |
-| `Ui` | свойство | ≤1.733 | да |
 
 ## Players
 
@@ -975,14 +1316,6 @@
 | `OnPlayerConnected` | событие | ≤1.733 | да |
 | `OnPlayerDisconnected` | событие | ≤1.733 | да |
 
-## Popups
-
-Страница в справочнике: [Popups](api/popups.md).
-
-| Член | Вид | С версии | Есть в 1.740/1.741 |
-|---|---|---|---|
-| `PopUp` | метод | ≤1.733 | да |
-
 ## Properties
 
 Страница в справочнике: [Properties](api/properties.md).
@@ -994,62 +1327,6 @@
 | `OnRoomProperty` | событие | ≤1.733 | да |
 | `OnTeamProperty` | событие | ≤1.733 | да |
 
-## Properties.Context
-
-Страница в справочнике: [Properties.Context](api/properties.md).
-
-| Член | Вид | С версии | Есть в 1.740/1.741 |
-|---|---|---|---|
-| `Get` | метод | ≤1.733 | да |
-| `GetAllProperties` | метод | ≤1.733 | да |
-| `GetProperties` | метод | ≤1.733 | да |
-| `GetReadOnly` | метод | ≤1.733 | да |
-| `TryGetProperty` | метод | ≤1.733 | да |
-
-## Properties.Player
-
-Страница в справочнике: [Properties.Player](api/properties.md).
-
-| Член | Вид | С версии | Есть в 1.740/1.741 |
-|---|---|---|---|
-| `Deaths` | свойство | ≤1.733 | да |
-| `Id` | свойство | ≤1.733 | да |
-| `Immortality` | свойство | ≤1.733 | да |
-| `Kills` | свойство | ≤1.733 | да |
-| `Lvl` | свойство | ≤1.733 | да |
-| `Scores` | свойство | ≤1.733 | да |
-| `Spawns` | свойство | ≤1.733 | да |
-| `TesterLvl` | свойство | ≤1.733 | да |
-
-## Properties.Property
-
-Страница в справочнике: [Properties.Property](api/properties.md).
-
-| Член | Вид | С версии | Есть в 1.740/1.741 |
-|---|---|---|---|
-| `Context` | свойство | ≤1.733 | да |
-| `Name` | свойство | ≤1.733 | да |
-| `OnValue` | событие | ≤1.733 | да |
-| `Value` | свойство | ≤1.733 | да |
-| `ValueType` | свойство | ≤1.733 | да |
-
-## Properties.Room
-
-Страница в справочнике: [Properties.Room](api/properties.md).
-
-| Член | Вид | С версии | Есть в 1.740/1.741 |
-|---|---|---|---|
-| `GameModeName` | свойство | ≤1.733 | да |
-| `IsOpen` | свойство | ≤1.733 | да |
-
-## Properties.Room/Team/Player
-
-Страница в справочнике: [Properties.Room/Team/Player](api/properties.md).
-
-| Член | Вид | С версии | Есть в 1.740/1.741 |
-|---|---|---|---|
-| `OnProperty` | событие | ≤1.733 | да |
-
 ## Room
 
 Страница в справочнике: [Room](api/room.md).
@@ -1059,6 +1336,8 @@
 | `Close` | метод | ≤1.733 | да |
 
 ## room
+
+Страница в справочнике: [room](api/room.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
@@ -1077,6 +1356,8 @@
 
 ## RoomConstructor
 
+Страница в справочнике: [RoomConstructor](main-menu.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `OnRoomCreated` | событие | ≤1.733 | да |
@@ -1084,14 +1365,18 @@
 
 ## RoomMessageData
 
+Страница в справочнике: [RoomMessageData](api/chat.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `NickName` | field | ≤1.733 | да |
-| `Sender` | field | ≤1.733 | да |
-| `TeamId` | field | ≤1.733 | да |
-| `Text` | field | ≤1.733 | да |
+| `NickName` | поле | ≤1.733 | да |
+| `Sender` | поле | ≤1.733 | да |
+| `TeamId` | поле | ≤1.733 | да |
+| `Text` | поле | ≤1.733 | да |
 
 ## Rooms
+
+Страница в справочнике: [Rooms](main-menu.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
@@ -1099,6 +1384,14 @@
 | `MakeRequestAsync` | метод | ≤1.733 | да |
 | `OnRoomDetailsRequest` | событие | ≤1.733 | да |
 | `ShowDetails` | метод | ≤1.733 | да |
+
+## SameVariant
+
+Страница в справочнике: [SameVariant](api/new-game-vote.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `SameVariant` | конструктор | ≤1.733 | да |
 
 ## ScoreInfo
 
@@ -1114,30 +1407,11 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `IsHeadshot` | field | ≤1.733 | да |
-| `Scores` | field | ≤1.733 | да |
-| `Type` | field | ≤1.733 | да |
-| `WeaponId` | field | ≤1.733 | да |
-
-## SpawnContext
-
-Страница в справочнике: [SpawnContext](api/spawns.md).
-
-| Член | Вид | С версии | Есть в 1.740/1.741 |
-|---|---|---|---|
-| `CustomSpawnPoints` | свойство | ≤1.733 | да |
-| `DefaultSpawnArgs` | свойство | ≤1.733 | да |
-| `Despawn` | метод | ≤1.733 | да |
-| `Enable` | свойство | ≤1.733 | да |
-| `IsSpawned` | свойство | ≤1.733 | да |
-| `OnDespawn` | событие | ≤1.733 | да |
-| `OnSpawn` | событие | ≤1.733 | да |
-| `RespawnEnable` | свойство | ≤1.733 | да |
-| `RespawnTime` | свойство | ≤1.733 | да |
-| `Spawn` | метод | ≤1.733 | да |
-| `SpawnArgs` | тип | ≤1.733 | да |
-| `SpawnPointsGroups` | свойство | ≤1.733 | да |
-| `TimeToSpawn` | свойство | ≤1.733 | да |
+| `IsHeadshot` | поле | ≤1.733 | да |
+| `ScoreInformType` | перечисление | ≤1.733 | да |
+| `Scores` | поле | ≤1.733 | да |
+| `Type` | поле | ≤1.733 | да |
+| `WeaponId` | поле | ≤1.733 | да |
 
 ## Spawns
 
@@ -1154,85 +1428,14 @@
 | `OnSpawn` | событие | ≤1.733 | да |
 | `SpawnPoints` | свойство | ≤1.733 | да |
 
-## Spawns.SpawnPointsData
-
-Страница в справочнике: [Spawns.SpawnPointsData](api/spawns.md).
-
-| Член | Вид | С версии | Есть в 1.740/1.741 |
-|---|---|---|---|
-| `All` | свойство | ≤1.733 | да |
-| `GetAllSpawnPointsGroups` | метод | ≤1.733 | да |
-| `GetGroup` | метод | ≤1.733 | да |
-
-## Spawns.SpawnPointsGroup
-
-Страница в справочнике: [Spawns.SpawnPointsGroup](api/spawns.md).
-
-| Член | Вид | С версии | Есть в 1.740/1.741 |
-|---|---|---|---|
-| `Add` | метод | ≤1.733 | да |
-| `All` | свойство | ≤1.733 | да |
-| `Clear` | метод | ≤1.733 | да |
-| `Count` | свойство | ≤1.733 | да |
-| `GetRandomSpawnpoint` | метод | ≤1.733 | да |
-| `Id` | свойство | ≤1.733 | да |
-| `OnAdd` | событие | ≤1.733 | да |
-| `OnRemove` | событие | ≤1.733 | да |
-| `Remove` | метод | ≤1.733 | да |
-
-## Spawns.SpawnPointsGroupIndexSet
-
-Страница в справочнике: [Spawns.SpawnPointsGroupIndexSet](api/spawns.md).
-
-| Член | Вид | С версии | Есть в 1.740/1.741 |
-|---|---|---|---|
-| `Add` | метод | ≤1.733 | да |
-| `All` | свойство | ≤1.733 | да |
-| `Clear` | метод | ≤1.733 | да |
-| `Contains` | метод | ≤1.733 | да |
-| `Count` | свойство | ≤1.733 | да |
-| `OnAdd` | событие | ≤1.733 | да |
-| `OnRemove` | событие | ≤1.733 | да |
-| `Random` | метод | ≤1.733 | да |
-| `Remove` | метод | ≤1.733 | да |
-
-## Team
-
-Страница в справочнике: [Team](api/teams.md).
-
-| Член | Вид | С версии | Есть в 1.740/1.741 |
-|---|---|---|---|
-| `Add` | метод | ≤1.733 | да |
-| `Build` | свойство | ≤1.733 | да |
-| `Clear` | метод | ≤1.733 | да |
-| `Color` | свойство | ≤1.733 | да |
-| `Contains` | метод | ≤1.733 | да |
-| `ContextedProperties` | свойство | ≤1.733 | да |
-| `Count` | свойство | ≤1.733 | да |
-| `Damage` | свойство | ≤1.733 | да |
-| `GetAlivePlayersCount` | метод | ≤1.733 | да |
-| `Id` | свойство | ≤1.733 | да |
-| `Inventory` | свойство | ≤1.733 | да |
-| `IsActive` | свойство | ≤1.733 | да |
-| `Name` | свойство | ≤1.733 | да |
-| `OnAddPlayer` | событие | ≤1.733 | да |
-| `OnRemove` | событие | ≤1.733 | да |
-| `Players` | свойство | ≤1.733 | да |
-| `PopUp` | метод | ≤1.733 | да |
-| `Properties` | свойство | ≤1.733 | да |
-| `Remove` | метод | ≤1.733 | да |
-| `Spawns` | свойство | ≤1.733 | да |
-| `Timers` | свойство | ≤1.733 | да |
-| `Ui` | свойство | ≤1.733 | да |
-
 ## TeamPropertyBinding
 
 Страница в справочнике: [TeamPropertyBinding](api/basic-types.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `Prop` | field | ≤1.733 | да |
-| `Team` | field | ≤1.733 | да |
+| `Prop` | поле | ≤1.733 | да |
+| `Team` | поле | ≤1.733 | да |
 
 ## Teams
 
@@ -1264,24 +1467,6 @@
 | `OnIsAutoBalance` | событие | ≤1.733 | да |
 | `OnMaxPlayerDifference` | событие | ≤1.733 | да |
 
-## Timer
-
-Страница в справочнике: [Timer](api/timers.md).
-
-| Член | Вид | С версии | Есть в 1.740/1.741 |
-|---|---|---|---|
-| `Id` | свойство | ≤1.733 | да |
-| `Interval` | свойство | ≤1.733 | да |
-| `IsLoop` | свойство | ≤1.733 | да |
-| `IsStarted` | свойство | ≤1.733 | да |
-| `LapsedTime` | свойство | ≤1.733 | да |
-| `OnIsStarted` | событие | ≤1.733 | да |
-| `OnRestart` | событие | ≤1.733 | да |
-| `OnTimer` | событие | ≤1.733 | да |
-| `Restart` | метод | ≤1.733 | да |
-| `RestartLoop` | метод | ≤1.733 | да |
-| `Stop` | метод | ≤1.733 | да |
-
 ## Timers
 
 Страница в справочнике: [Timers](api/timers.md).
@@ -1291,18 +1476,6 @@
 | `GetContext` | метод | ≤1.733 | да |
 | `OnPlayerTimer` | событие | ≤1.733 | да |
 | `OnTeamTimer` | событие | ≤1.733 | да |
-
-## TimersContext
-
-Страница в справочнике: [TimersContext](api/timers.md).
-
-| Член | Вид | С версии | Есть в 1.740/1.741 |
-|---|---|---|---|
-| `All` | свойство | ≤1.733 | да |
-| `Get` | метод | ≤1.733 | да |
-| `OnIsStarted` | событие | ≤1.733 | да |
-| `OnRestart` | событие | ≤1.733 | да |
-| `OnTimer` | событие | ≤1.733 | да |
 
 ## Ui
 
@@ -1327,25 +1500,32 @@
 
 ## Variant
 
+Страница в справочнике: [Variant](api/new-game-vote.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `MapId` | свойство | ≤1.733 | да |
 | `MapListId` | свойство | ≤1.733 | да |
+| `Variant` | конструктор | ≤1.733 | да |
 
 ## Vector2
 
+Страница в справочнике: [Vector2](api/basic-types.md).
+
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `Vector2` | ctor | ≤1.733 | да |
-| `x` | field | ≤1.733 | да |
-| `y` | field | ≤1.733 | да |
+| `Vector2` | конструктор | ≤1.733 | да |
+| `x` | поле | ≤1.733 | да |
+| `y` | поле | ≤1.733 | да |
 
 ## Vector3
+
+Страница в справочнике: [Vector3](api/basic-types.md).
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `ToIndex` | метод | ≤1.733 | да |
-| `Vector3` | ctor | ≤1.733 | да |
-| `x` | field | ≤1.733 | да |
-| `y` | field | ≤1.733 | да |
-| `z` | field | ≤1.733 | да |
+| `Vector3` | конструктор | ≤1.733 | да |
+| `x` | поле | ≤1.733 | да |
+| `y` | поле | ≤1.733 | да |
+| `z` | поле | ≤1.733 | да |

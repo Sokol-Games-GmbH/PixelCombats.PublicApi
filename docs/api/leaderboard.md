@@ -7,7 +7,7 @@
 | **Импорт** | `import { LeaderBoard } from 'pixel_combats/room';` |
 | **Что это** | служба комнаты |
 | **Запись** | столбцы — только у хозяина комнаты, у остальных молча ничего не делает; функции веса задаются у каждого игрока |
-| **C#-интерфейс** | [`ILeaderBoardService.cs`](../../Api/RoomServer/Services/LeaderBoard/ILeaderBoardService.cs), [`DisplayValueHeader.cs`](../../Api/RoomServer/Services/LeaderBoard/DisplayValueHeader.cs), [`LeaderBoardPlayerItem.cs`](../../Api/RoomServer/Services/LeaderBoard/LeaderBoardPlayerItem.cs), [`LeaderBoardTeamItem.cs`](../../Api/RoomServer/Services/LeaderBoard/LeaderBoardTeamItem.cs) |
+| **C#-интерфейс** | [`ILeaderBoardService.cs`](../../Api/RoomServer/Services/LeaderBoard/ILeaderBoardService.cs), [`DisplayValueHeader.cs`](../../Api/RoomServer/Services/LeaderBoard/DisplayValueHeader.cs), [`LeaderBoardPlayerItem.cs`](../../Api/RoomServer/Services/LeaderBoard/LeaderBoardPlayerItem.cs), [`LeaderBoardTeamItem.cs`](../../Api/RoomServer/Services/LeaderBoard/LeaderBoardTeamItem.cs), [`ApiFunc.cs`](../../Api/RoomServer/Basic/ApiFunc.cs) |
 
 ## Коротко
 
@@ -19,6 +19,7 @@
 ## Содержание
 
 - [Служба `LeaderBoard`](#служба-leaderboard): [`PlayerLeaderBoardValues`](#playerleaderboardvalues) · [`TeamLeaderBoardValue`](#teamleaderboardvalue) · [`PlayersWeightGetter`](#playersweightgetter) · [`TeamWeightGetter`](#teamweightgetter) · [`GetPlayers()`](#getplayers) · [`GetPlayers(team)`](#getplayersteam) · [`GetTeams()`](#getteams) · [`Compare(x, y)`](#comparex-y)
+- [Функция веса `ApiFunc`](#функция-веса-apifunc): [`Set(action)`](#setaction) · [`Remove()`](#remove)
 - [Столбец `DisplayValueHeader`](#столбец-displayvalueheader): [`Value`](#value) · [`DisplayName`](#displayname) · [`ShortDisplayName`](#shortdisplayname)
 - [Строки результата `LeaderBoardPlayerItem` и `LeaderBoardTeamItem`](#строки-результата-leaderboardplayeritem-и-leaderboardteamitem): [`Team`](#team) · [`Weight`](#weight)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
@@ -140,6 +141,38 @@ Compare(x: IPlayerApi, y: IPlayerApi): number
 
 > [!NOTE]
 > Не используйте в режиме: для порядка игроков есть `GetPlayers(team)`.
+
+## Функция веса `ApiFunc`
+
+Тип свойств [`PlayersWeightGetter`](#playersweightgetter) и [`TeamWeightGetter`](#teamweightgetter): функция, которую задаёт режим, а вызывает клиент. C#: [`ApiFunc.cs`](../../Api/RoomServer/Basic/ApiFunc.cs).
+
+### Методы
+
+#### `Set(action)`
+
+```ts
+Set(action: (arg) => any): void
+```
+
+Задаёт функцию. Новый вызов `Set` заменяет прежнюю функцию: функция одна.
+
+| Параметр | Тип | Что это |
+|---|---|---|
+| `action` | `(arg) => any` | функция от одного аргумента (игрок или команда), возвращает значение |
+
+**С версии:** ≤1.733 · **Где работает:** у всех (на устройстве, где выполняется код)
+
+- Число из JS клиент приводит к типу результата: для целого — к ближайшему целому. Значение другого типа превращается в значение по умолчанию (`0`).
+
+#### `Remove()`
+
+```ts
+Remove(): void
+```
+
+Снимает функцию, заданную через `Set`. Дальше клиент берёт свою функцию C#, если она задана, иначе значение по умолчанию (`0`).
+
+**С версии:** ≤1.733 · **Где работает:** у всех (на устройстве, где выполняется код)
 
 ## Столбец `DisplayValueHeader`
 

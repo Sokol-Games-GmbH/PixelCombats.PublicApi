@@ -22,7 +22,7 @@
 - [Контекст интерфейса `IUIContext`](#контекст-интерфейса-iuicontext): [`Hint`](#hint) · [`MainTimerId`](#maintimerid) · [`TeamProp1`](#teamprop1) · [`TeamProp2`](#teamprop2) · [`QuadsCount`](#quadscount) · [`Team`](#team) · [`Player`](#player)
 - [Свойство-значение](#свойство-значение): [`Value`](#value) · [`IsChanged`](#ischanged) · [`Reset()`](#reset) · [`OnValue`](#onvalue)
 - [Служба `ScoreInfo`](#служба-scoreinfo): [`Show(player, message)`](#showplayer-message)
-- [Тип `ScoreInformMessage`](#тип-scoreinformmessage): [`Type`](#type) · [`WeaponId`](#weaponid) · [`Scores`](#scores) · [`IsHeadshot`](#isheadshot)
+- [Тип `ScoreInformMessage`](#тип-scoreinformmessage): [`Type`](#type) · [`WeaponId`](#weaponid) · [`Scores`](#scores) · [`IsHeadshot`](#isheadshot) · [`ScoreInformType`](#scoreinformtype)
 - [Тип `TeamPropertyBinding`](#тип-teampropertybinding): [`Team`](#team-1) · [`Prop`](#prop)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
@@ -318,6 +318,18 @@ IsHeadshot: boolean
 ```
 
 Убийство в голову — меняет текст и оформление уведомления.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+### Перечисление
+
+#### `ScoreInformType`
+
+```ts
+enum ScoreInformType { Assist = 1, Kill = 2, Build = 3, NeutralBlockDestroy = 4, EnemyBlockDestroy = 5 }
+```
+
+Тип уведомления — значения поля [`Type`](#type): помощь в убийстве, убийство, постройка, сломан нейтральный блок, сломан блок врага. В режиме пишите число.
 
 **С версии:** ≤1.733 · **Где работает:** у всех
 
