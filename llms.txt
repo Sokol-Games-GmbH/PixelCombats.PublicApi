@@ -23,6 +23,7 @@
 
 - [Analytics](docs/api/analytics.md): аналитические события режима.
 - [AreaPlayerTriggerService](docs/api/area-triggers.md): события входа и выхода игроков из зон.
+- [AreaEffectService](docs/api/area-effects.md): эффекты зон: ранит, убивает, замедляет, не пускает; готовится, клиент после 1.802.
 - [AreaViewService](docs/api/area-view.md): подсветка зон цветом для всех, команды или игрока.
 - [AreaService](docs/api/areas.md): зоны на карте: наборы ящиков и тэгов.
 - [Базовые типы](docs/api/basic-types.md): `Vector3`, `Index`, `IndexRange`, `Color`, заголовки таблицы и другие типы из `pixel_combats/basic`.

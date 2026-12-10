@@ -5,7 +5,7 @@
 Здесь видно, с какой версии клиента Pixel Combats работает каждый член API режимов
 и есть ли он у игроков на старых версиях 1.740/1.741.
 
-Всего строк: 581. Новых (нет в 1.740/1.741): 18.
+Всего строк: 605. Новых (нет в 1.740/1.741): 42.
 
 ## Как читать
 
@@ -22,24 +22,48 @@
 
 | Член | Служба | Вид | С версии |
 |---|---|---|---|
+| `All` | [AreaEffectService](#areaeffectservice) | свойство | после 1.802 |
+| `Get` | [AreaEffectService](#areaeffectservice) | метод | после 1.802 |
+| `OnEffect` | [AreaEffectService](#areaeffectservice) | событие | после 1.802 |
+| `Green` | [BuildBlocksSet](#buildblocksset) | свойство | после 1.802 |
 | `SeeThroughWallsTypes` | [contextedProperties](#contextedproperties) | перечисление | 1.800 |
+| `ClientApiLevel` | [GameMode](#gamemode) | свойство | после 1.802 |
+| `Area` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
+| `DamagePerTick` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
+| `Enable` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
+| `Kill` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
+| `Name` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
+| `OnData` | [IAreaEffect](#iareaeffect) | событие | после 1.802 |
+| `Owner` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
+| `SlowMul` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
+| `Solid` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
+| `Teams` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
+| `TickSec` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
+| `JumpHeightMul` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
+| `MoveSpeedMul` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
+| `PumpLevel` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
 | `SeeThroughWalls` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
 | `SeeThroughWallsArrows` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
 | `SeeThroughWallsDistance` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
 | `SeeThroughWallsOutline` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
+| `ZombieLook` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
+| `ZombieSounds` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
 | `Area` | [IInteractable](#iinteractable) | свойство | после 1.802 |
 | `Enable` | [IInteractable](#iinteractable) | свойство | после 1.802 |
 | `Hint` | [IInteractable](#iinteractable) | свойство | после 1.802 |
 | `Name` | [IInteractable](#iinteractable) | свойство | после 1.802 |
 | `OnUse` | [IInteractable](#iinteractable) | событие | после 1.802 |
+| `Hurt` | [IInventoryContext](#iinventorycontext) | метод | после 1.802 |
 | `RestoreHealth` | [IInventoryContext](#iinventorycontext) | метод | 1.800 |
 | `SelectSlot` | [IInventoryContext](#iinventorycontext) | метод | 1.742 |
 | `Get` | [Interact](#interact) | метод | после 1.802 |
 | `OnUse` | [Interact](#interact) | событие | после 1.802 |
 | `ClientVersion` | [IPlayerPropertiesContext](#iplayerpropertiescontext) | свойство | после 1.802 |
+| `AutoRespawn` | [ISpawnContext](#ispawncontext) | свойство | после 1.802 |
 | `Weight` | [LeaderBoardPlayerItem](#leaderboardplayeritem) | поле | после 1.802 |
 | `MinClientVersion` | [Players](#players) | свойство | после 1.802 |
 | `IsHost` | [Room](#room) | свойство | после 1.802 |
+| `IsMasterClient` | [Room](#room) | свойство | после 1.802 |
 
 ## Содержание
 
@@ -47,6 +71,7 @@
 - [AnalyticsParameter](#analyticsparameter)
 - [ApiEvent](#apievent)
 - [ApiFunc](#apifunc)
+- [AreaEffectService](#areaeffectservice)
 - [AreaPlayerTriggerService](#areaplayertriggerservice)
 - [AreaService](#areaservice)
 - [AreaViewService](#areaviewservice)
@@ -70,6 +95,7 @@
 - [HumanBotSpawnData](#humanbotspawndata)
 - [IApiProp](#iapiprop)
 - [IArea](#iarea)
+- [IAreaEffect](#iareaeffect)
 - [IAreaView](#iareaview)
 - [IAreaViewContext](#iareaviewcontext)
 - [IBlockEditData](#iblockeditdata)
@@ -202,6 +228,16 @@
 | `Remove` | метод | ≤1.733 | да |
 | `Set` | метод | ≤1.733 | да |
 
+## AreaEffectService
+
+Страница в справочнике: [AreaEffectService](api/area-effects.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `All` | свойство | после 1.802 | нет |
+| `Get` | метод | после 1.802 | нет |
+| `OnEffect` | событие | после 1.802 | нет |
+
 ## AreaPlayerTriggerService
 
 Страница в справочнике: [AreaPlayerTriggerService](api/area-triggers.md).
@@ -300,6 +336,7 @@
 | `AllClear` | свойство | ≤1.733 | да |
 | `Blue` | свойство | ≤1.733 | да |
 | `Get` | метод | ≤1.733 | да |
+| `Green` | свойство | после 1.802 | нет |
 | `NullSet` | свойство | ≤1.733 | да |
 | `Red` | свойство | ≤1.733 | да |
 
@@ -414,6 +451,7 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
+| `ClientApiLevel` | свойство | после 1.802 | нет |
 | `GameLength` | свойство | ≤1.733 | да |
 | `GetBool` | метод | ≤1.733 | да |
 | `GetFloat` | метод | ≤1.733 | да |
@@ -470,6 +508,24 @@
 | `OnEmpty` | событие | ≤1.733 | да |
 | `Ranges` | свойство | ≤1.733 | да |
 | `Tags` | свойство | ≤1.733 | да |
+
+## IAreaEffect
+
+Страница в справочнике: [IAreaEffect](api/area-effects.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `Area` | свойство | после 1.802 | нет |
+| `DamagePerTick` | свойство | после 1.802 | нет |
+| `Enable` | свойство | после 1.802 | нет |
+| `Kill` | свойство | после 1.802 | нет |
+| `Name` | свойство | после 1.802 | нет |
+| `OnData` | событие | после 1.802 | нет |
+| `Owner` | свойство | после 1.802 | нет |
+| `SlowMul` | свойство | после 1.802 | нет |
+| `Solid` | свойство | после 1.802 | нет |
+| `Teams` | свойство | после 1.802 | нет |
+| `TickSec` | свойство | после 1.802 | нет |
 
 ## IAreaView
 
@@ -579,13 +635,18 @@
 |---|---|---|---|
 | `BuildSpeed` | свойство | ≤1.733 | да |
 | `InventoryType` | свойство | ≤1.733 | да |
+| `JumpHeightMul` | свойство | после 1.802 | нет |
 | `MaxHp` | свойство | ≤1.733 | да |
+| `MoveSpeedMul` | свойство | после 1.802 | нет |
+| `PumpLevel` | свойство | после 1.802 | нет |
 | `SeeThroughWalls` | свойство | 1.800 | нет |
 | `SeeThroughWallsArrows` | свойство | 1.800 | нет |
 | `SeeThroughWallsDistance` | свойство | 1.800 | нет |
 | `SeeThroughWallsOutline` | свойство | 1.800 | нет |
 | `SkinType` | свойство | ≤1.733 | да |
 | `StartBlocksCount` | свойство | ≤1.733 | да |
+| `ZombieLook` | свойство | после 1.802 | нет |
+| `ZombieSounds` | свойство | после 1.802 | нет |
 
 ## IContextedProperty
 
@@ -646,6 +707,7 @@
 | `BuildInfinity` | свойство | ≤1.733 | да |
 | `Explosive` | свойство | ≤1.733 | да |
 | `ExplosiveInfinity` | свойство | ≤1.733 | да |
+| `Hurt` | метод | после 1.802 | нет |
 | `Main` | свойство | ≤1.733 | да |
 | `MainInfinity` | свойство | ≤1.733 | да |
 | `Melee` | свойство | ≤1.733 | да |
@@ -1003,6 +1065,7 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
+| `AutoRespawn` | свойство | после 1.802 | нет |
 | `CustomSpawnPoints` | свойство | ≤1.733 | да |
 | `Despawn` | метод | ≤1.733 | да |
 | `Enable` | свойство | ≤1.733 | да |
@@ -1381,6 +1444,7 @@
 |---|---|---|---|
 | `Close` | метод | ≤1.733 | да |
 | `IsHost` | свойство | после 1.802 | нет |
+| `IsMasterClient` | свойство | после 1.802 | нет |
 
 ## room
 

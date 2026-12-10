@@ -20,7 +20,7 @@
 ## Содержание
 
 - [Служба `Spawns`](#служба-spawns): [`DefaultNoTeamSpawnPointsGroupId`](#defaultnoteamspawnpointsgroupid) · [`DefaultRedTeamSpawnPointsGroupId`](#defaultredteamspawnpointsgroupid--имя-перепутано) · [`DefaultBlueTeamSpawnPointsGroupId`](#defaultblueteamspawnpointsgroupid--имя-перепутано) · [`SpawnPoints`](#spawnpoints) · [`GetContext()`](#getcontext) · [`GetContext(team)`](#getcontextteam) · [`GetContext(player)`](#getcontextplayer) · [`GetSpawnRotation(x, z, lookX, lookZ)`](#getspawnrotationx-z-lookx-lookz) · [`OnSpawn`](#onspawn) · [`OnDespawn`](#ondespawn)
-- [Контекст спавна `ISpawnContext`](#контекст-спавна-ispawncontext): [`Enable`](#enable) · [`RespawnEnable`](#respawnenable) · [`RespawnTime`](#respawntime) · [`SpawnPointsGroups`](#spawnpointsgroups) · [`CustomSpawnPoints`](#customspawnpoints) · [`DefaultSpawnArgs`](#defaultspawnargs--не-работает) · [`Spawn()`](#spawn) · [`Spawn(spawnPoint)`](#spawnspawnpoint) · [`Spawn(args)`](#spawnargs) · [`Spawn(spawnPoint, args)`](#spawnspawnpoint-args) · [`Despawn()`](#despawn) · [`OnSpawn`](#onspawn-1) · [`OnDespawn`](#ondespawn-1)
+- [Контекст спавна `ISpawnContext`](#контекст-спавна-ispawncontext): [`Enable`](#enable) · [`RespawnEnable`](#respawnenable) · [`RespawnTime`](#respawntime) · [`AutoRespawn`](#autorespawn) · [`SpawnPointsGroups`](#spawnpointsgroups) · [`CustomSpawnPoints`](#customspawnpoints) · [`DefaultSpawnArgs`](#defaultspawnargs--не-работает) · [`Spawn()`](#spawn) · [`Spawn(spawnPoint)`](#spawnspawnpoint) · [`Spawn(args)`](#spawnargs) · [`Spawn(spawnPoint, args)`](#spawnspawnpoint-args) · [`Despawn()`](#despawn) · [`OnSpawn`](#onspawn-1) · [`OnDespawn`](#ondespawn-1)
 - [Контекст игрока `IPlayerSpawnContext`](#контекст-игрока-iplayerspawncontext): [`IsSpawned`](#isspawned) · [`TimeToSpawn`](#timetospawn)
 - [Набор номеров групп `ISpawnPointsGroupIndexSet`](#набор-номеров-групп-ispawnpointsgroupindexset): [`Count`](#count) · [`All`](#all) · [`Add(index)`](#addindex) · [`Remove(index)`](#removeindex) · [`Clear()`](#clear) · [`Contains(index)`](#containsindex) · [`Random()`](#random) · [`OnAdd`](#onadd) · [`OnRemove`](#onremove--не-работает)
 - [База групп `ISpawnPointsData`](#база-групп-ispawnpointsdata): [`All`](#all-1) · [`GetAllSpawnPointsGroups()`](#getallspawnpointsgroups) · [`GetGroup(id)`](#getgroupid)
@@ -214,6 +214,24 @@ readonly RespawnTime: IApiProp<number>  // .Value
 
 - Пишите `.Value`: `Spawns.GetContext().RespawnTime.Value = 10`.
 - Работает на всех трёх уровнях.
+
+#### `AutoRespawn`
+
+```ts
+readonly AutoRespawn: IApiProp<boolean>  // .Value
+```
+
+Автовозрождение: после смерти, когда истёк `RespawnTime`, клиент игрока сам шлёт запрос возрождения, без кнопки. По умолчанию `false`.
+
+**С версии:** после 1.802 (готовится, ещё не в клиенте) · **Где работает:** у всех (запись — только у хозяина)
+
+- Работает на всех трёх уровнях. Значение читается в момент, когда истёк таймер, из текущего контекста: игрок → его команда → комната. Переход мёртвого в другую команду учитывается.
+- Запрос идёт тем же путём, что нажатие кнопки возрождения. При выключенном `RespawnEnable` запроса нет. Повтор — не чаще раза в 1,5 с.
+- `RespawnTime` берётся в момент смерти: смена команды мёртвым таймер не сбрасывает.
+- Первое появление при входе в комнату свойство не трогает: только возрождение после смерти.
+
+> [!WARNING]
+> У старых клиентов свойства нет. Проверяйте `ctx.AutoRespawn !== undefined` перед записью. Игрок со старым клиентом возрождается кнопкой, как раньше.
 
 #### `SpawnPointsGroups`
 

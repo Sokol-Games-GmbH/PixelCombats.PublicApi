@@ -31,6 +31,8 @@
     "ApiEvent": "basic-types.md",
     "AreaPlayerTriggerService": "area-triggers.md",
     "IPlayerTrigger": "area-triggers.md",
+    "AreaEffectService": "area-effects.md",
+    "IAreaEffect": "area-effects.md",
     "AreaService": "areas.md",
     "IArea": "areas.md",
     "IRangesSet": "areas.md",

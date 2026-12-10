@@ -29,6 +29,13 @@ namespace PixelCombats.Api.RoomServer.Services.Spawn
 		/// </summary>
 		IApiProp<float, ISpawnContext> RespawnTime { get; }
 		/// <summary>
+		/// автовозрождение: после смерти, когда истёк RespawnTime, клиент сам шлёт запрос возрождения (без кнопки)
+		/// <para>по умолчанию false; читается в момент истечения таймера из текущего контекста (игрок → команда → комната)</para>
+		/// <para>пример: infected.Spawns.AutoRespawn.Value = true; infected.Spawns.RespawnTime.Value = 1;</para>
+		/// <para>клиенты до уровня API 2 свойства не знают: проверяйте, что свойство есть, перед записью</para>
+		/// </summary>
+		IApiProp<bool, ISpawnContext> AutoRespawn { get; }
+		/// <summary>
 		/// какие группы спавнпоинтов используются для спавна
 		/// </summary>
 		ISpawnPointsGroupIndexSet SpawnPointsGroups { get; }
