@@ -18,7 +18,8 @@ namespace PixelCombats.Api.RoomServer.Basic
 		}
 		public void Invoke()
 		{
-			Event?.Invoke();
+			// каждый обработчик отдельно: упавший не глушит соседних (ScriptCallGuard)
+			ScriptCallGuard.InvokeEach(Event, true, "ApiEvent");
 		}
 	}
 	[ScriptAllowed]
@@ -37,8 +38,8 @@ namespace PixelCombats.Api.RoomServer.Basic
 		}
 		public void Invoke(T param)
 		{
-			Event?.Invoke(param);
-			EventObj?.Invoke(param);
+			ScriptCallGuard.InvokeEach(Event, param, false, "ApiEvent<T>");
+			ScriptCallGuard.InvokeEach<object>(EventObj, param, true, "ApiEvent<T>");
 		}
 	}
 	[ScriptAllowed]
@@ -57,8 +58,8 @@ namespace PixelCombats.Api.RoomServer.Basic
 		}
 		public void Invoke(T1 param1, T2 param2)
 		{
-			Event?.Invoke(param1, param2);
-			EventObj?.Invoke(param1, param2);
+			ScriptCallGuard.InvokeEach(Event, param1, param2, false, "ApiEvent<T1,T2>");
+			ScriptCallGuard.InvokeEach<object, object>(EventObj, param1, param2, true, "ApiEvent<T1,T2>");
 		}
 	}
 	[ScriptAllowed]
@@ -77,8 +78,8 @@ namespace PixelCombats.Api.RoomServer.Basic
 		}
 		public void Invoke(T1 param1, T2 param2, T3 param3)
 		{
-			Event?.Invoke(param1, param2, param3);
-			EventObj?.Invoke(param1, param2, param3);
+			ScriptCallGuard.InvokeEach(Event, param1, param2, param3, false, "ApiEvent<T1,T2,T3>");
+			ScriptCallGuard.InvokeEach<object, object, object>(EventObj, param1, param2, param3, true, "ApiEvent<T1,T2,T3>");
 		}
 	}
 }

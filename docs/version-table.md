@@ -5,7 +5,7 @@
 Здесь видно, с какой версии клиента Pixel Combats работает каждый член API режимов
 и есть ли он у игроков на старых версиях 1.740/1.741.
 
-Всего строк: 572. Новых (нет в 1.740/1.741): 10.
+Всего строк: 579. Новых (нет в 1.740/1.741): 17.
 
 ## Как читать
 
@@ -27,8 +27,15 @@
 | `SeeThroughWallsArrows` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
 | `SeeThroughWallsDistance` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
 | `SeeThroughWallsOutline` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
+| `Area` | [IInteractable](#iinteractable) | свойство | после 1.802 |
+| `Enable` | [IInteractable](#iinteractable) | свойство | после 1.802 |
+| `Hint` | [IInteractable](#iinteractable) | свойство | после 1.802 |
+| `Name` | [IInteractable](#iinteractable) | свойство | после 1.802 |
+| `OnUse` | [IInteractable](#iinteractable) | событие | после 1.802 |
 | `RestoreHealth` | [IInventoryContext](#iinventorycontext) | метод | 1.800 |
 | `SelectSlot` | [IInventoryContext](#iinventorycontext) | метод | 1.742 |
+| `Get` | [Interact](#interact) | метод | после 1.802 |
+| `OnUse` | [Interact](#interact) | событие | после 1.802 |
 | `ClientVersion` | [IPlayerPropertiesContext](#iplayerpropertiescontext) | свойство | после 1.802 |
 | `MinClientVersion` | [Players](#players) | свойство | после 1.802 |
 | `IsHost` | [Room](#room) | свойство | после 1.802 |
@@ -73,6 +80,7 @@
 - [IContextedProperty](#icontextedproperty)
 - [IDamageContext](#idamagecontext)
 - [IHitData](#ihitdata)
+- [IInteractable](#iinteractable)
 - [IInventoryContext](#iinventorycontext)
 - [IKillContributionItem](#ikillcontributionitem)
 - [IKillReport](#ikillreport)
@@ -81,6 +89,7 @@
 - [IMenuItemsService](#imenuitemsservice)
 - [Index](#index)
 - [IndexRange](#indexrange)
+- [Interact](#interact)
 - [Inventory](#inventory)
 - [IPlayerApi](#iplayerapi)
 - [IPlayerBuildContext](#iplayerbuildcontext)
@@ -613,6 +622,18 @@
 | `ShootPoint` | свойство | ≤1.733 | да |
 | `WeaponID` | свойство | ≤1.733 | да |
 
+## IInteractable
+
+Страница в справочнике: [IInteractable](api/interact.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `Area` | свойство | после 1.802 | нет |
+| `Enable` | свойство | после 1.802 | нет |
+| `Hint` | свойство | после 1.802 | нет |
+| `Name` | свойство | после 1.802 | нет |
+| `OnUse` | событие | после 1.802 | нет |
+
 ## IInventoryContext
 
 Страница в справочнике: [IInventoryContext](api/inventory.md).
@@ -714,6 +735,15 @@
 | `IsCorrect` | поле | ≤1.733 | да |
 | `Size` | поле | ≤1.733 | да |
 | `Start` | поле | ≤1.733 | да |
+
+## Interact
+
+Страница в справочнике: [Interact](api/interact.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `Get` | метод | после 1.802 | нет |
+| `OnUse` | событие | после 1.802 | нет |
 
 ## Inventory
 
