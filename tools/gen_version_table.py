@@ -325,6 +325,18 @@ def main():
         for item in missing:
             print("    " + item, file=sys.stderr)
 
+    # Без записи в service_pages строка службы потеряла бы ссылку на страницу: это ошибка данных.
+    unmapped = sorted({r["service"] for r in rows if r["service"] not in SERVICE_PAGES})
+    if unmapped:
+        print("ошибка: в tools/versions.json (service_pages) нет страницы для служб или типов: %s. "
+              "Добавьте запись «имя -> страница от docs/api/»." % ", ".join(unmapped), file=sys.stderr)
+        return 1
+    oldest = _V.get("oldest_supported")
+    if oldest not in _V["released"]:
+        print("ошибка: oldest_supported в tools/versions.json (%r) должна быть одной из released." % (oldest,),
+              file=sys.stderr)
+        return 1
+
     text = render(rows)
     if args.check:
         with open(OUT, encoding="utf-8", newline="") as f:

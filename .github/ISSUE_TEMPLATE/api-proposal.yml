@@ -26,12 +26,12 @@ body:
   - type: textarea
     id: functions
     attributes:
-      label: Предлагаемые функции и сигнатуры
+      label: Предлагаемые функции
       description: Служба или тип и имя члена, как они будут в C#, и сигнатура так, как её видит JS.
       render: ts
       placeholder: |
-        // IInventoryApi
-        RestoreHealth(hp: number): void
+        // IInventoryContext (контекст инвентаря: Inventory.GetContext(player))
+        SelectSlot(slot: number): void
     validations:
       required: true
   - type: dropdown
@@ -51,6 +51,13 @@ body:
     attributes:
       label: Совместимость
       description: Что будет на старом клиенте без этой функции. Если это замена старой функции — какую и как перейти.
+    validations:
+      required: false
+  - type: textarea
+    id: modes
+    attributes:
+      label: Каким режимам поможет
+      description: Какие режимы (ваши или официальные) станут лучше с этой функцией. Необязательно.
     validations:
       required: false
   - type: textarea

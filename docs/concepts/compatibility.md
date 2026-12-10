@@ -96,6 +96,18 @@ function heal(player, hp) {
 }
 ```
 
+### Какой член как проверять
+
+Проверка нужна для члена, которого нет в самой старой версии клиента, которая ещё в игре, — сейчас 1.740
+(в [таблице версий](../version-table.md) «Есть в 1.740/1.741» — «нет»).
+
+| Член | Проверка |
+|---|---|
+| функция | `typeof x.F === "function"` |
+| свойство | `x.P !== undefined` |
+| событие | `x.OnE !== undefined` перед `x.OnE.Add(...)` |
+| значение перечисления | сравнивать с известным числом, а не с новым именем |
+
 ### Проверка свойства
 
 Проверяйте свойство перед записью:
@@ -104,7 +116,7 @@ function heal(player, hp) {
 import { Teams } from 'pixel_combats/room';
 
 const zombies = Teams.Get("Red");
-if (zombies.ContextedProperties.SeeThroughWalls) {
+if (zombies.ContextedProperties.SeeThroughWalls !== undefined) {
   // свойство есть у хозяина; старые игроки всё равно не увидят подсветку
   zombies.ContextedProperties.SeeThroughWalls.Value = 1;
 }
