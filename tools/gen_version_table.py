@@ -153,8 +153,128 @@ def load_members(path):
     return sort_rows(result)
 
 
+# Служба или тип из api-members.json -> страница справочника (docs/api/<файл>.md).
+# Нет в словаре — раздел без ссылки. Новую страницу добавьте и сюда.
+SERVICE_PAGES = {
+    "Analytics": "analytics.md",
+    "ApiEvent": "basic-types.md",
+    "AreaPlayerTriggerService": "area-triggers.md",
+    "IPlayerTrigger": "area-triggers.md",
+    "AreaService": "areas.md",
+    "IArea": "areas.md",
+    "IRangesSet": "areas.md",
+    "ITagsSet": "areas.md",
+    "AreaViewService": "area-view.md",
+    "IAreaView": "area-view.md",
+    "IAreaViewContext": "area-view.md",
+    "basic": "basic-types.md",
+    "DisplayValueHeader": "basic-types.md",
+    "ScoreInformMessage": "basic-types.md",
+    "TeamPropertyBinding": "basic-types.md",
+    "Bots": "bots.md",
+    "IBot": "bots.md",
+    "IBotDeathData": "bots.md",
+    "HumanBotSpawnData": "bots.md",
+    "BreackGraph": "breack-graph.md",
+    "Build": "build.md",
+    "BuildBlocksSet": "build.md",
+    "IBlocksSet": "build.md",
+    "IBuildContext": "build.md",
+    "Chat": "chat.md",
+    "contextedProperties": "contexted-properties.md",
+    "Damage": "damage.md",
+    "Game": "game.md",
+    "GameMode": "game-mode.md",
+    "Inventory": "inventory.md",
+    "LeaderBoard": "leaderboard.md",
+    "Localization": "localization.md",
+    "Map": "map.md",
+    "MapEditor": "map-editor.md",
+    "IBlockEditData": "map-editor.md",
+    "IMapChangeDetails": "map-editor.md",
+    "NewGame": "new-game.md",
+    "NewGameVote": "new-game-vote.md",
+    "Permissions": "permissions.md",
+    "Players": "players.md",
+    "Player": "players.md",
+    "Popups": "popups.md",
+    "Properties": "properties.md",
+    "Properties.Context": "properties.md",
+    "Properties.Player": "properties.md",
+    "Properties.Property": "properties.md",
+    "Properties.Room": "properties.md",
+    "Properties.Room/Team/Player": "properties.md",
+    "IApiProp": "properties.md",
+    "IReadOnlyApiProp": "properties.md",
+    "Room": "room.md",
+    "Spawns": "spawns.md",
+    "Spawns.SpawnPointsData": "spawns.md",
+    "Spawns.SpawnPointsGroup": "spawns.md",
+    "Spawns.SpawnPointsGroupIndexSet": "spawns.md",
+    "SpawnContext": "spawns.md",
+    "Teams": "teams.md",
+    "Team": "teams.md",
+    "TeamsBalancer": "teams-balancer.md",
+    "Timers": "timers.md",
+    "Timer": "timers.md",
+    "TimersContext": "timers.md",
+    "Ui": "ui.md",
+    "IUIContext": "ui.md",
+    "ScoreInfo": "ui.md",
+    "Validate": "validate.md",
+}
+
+# Вид члена из данных -> слово в таблице (данные не меняются).
+KIND_NAMES = {
+    "method": "метод",
+    "property": "свойство",
+    "prop": "свойство",
+    "event": "событие",
+    "type": "тип",
+    "enum": "перечисление",
+    "interface": "интерфейс",
+}
+
+
+def slug(text, used):
+    """Якорь заголовка так, как его строит GitHub."""
+    base = re.sub(r"[^\w\- ]", "", text.strip().lower()).replace(" ", "-")
+    anchor = base
+    n = used.get(base, 0)
+    if n:
+        anchor = "%s-%d" % (base, n)
+    used[base] = n + 1
+    return anchor
+
+
+def version_text(r):
+    version = r["since"]
+    if version in UNRELEASED:
+        version += " (ещё не вышла)"
+    return version
+
+
+def kind_text(r):
+    kind = clean(r.get("kind", ""))
+    return KIND_NAMES.get(kind, kind)
+
+
+def page_link(service):
+    page = SERVICE_PAGES.get(service)
+    if not page:
+        return ""
+    return "[%s](api/%s)" % (cell(service), page)
+
+
 def render(rows):
-    new_count = sum(1 for r in rows if not r["on_1740"])
+    new_rows = [r for r in rows if not r["on_1740"]]
+    services = sorted({r["service"] for r in rows}, key=lambda s: (s.lower(), s))
+    used = {}
+    for fixed in ("Таблица версий: член API → версия клиента", "Как читать",
+                  "Новые члены (нет в 1.740/1.741)", "Содержание"):
+        slug(fixed, used)
+    anchors = {s: slug(s, used) for s in services}
+
     lines = [
         "# Таблица версий: член API → версия клиента",
         "",
@@ -163,23 +283,49 @@ def render(rows):
         "Здесь видно, с какой версии клиента Pixel Combats работает каждый член API режимов",
         "и есть ли он у игроков на старых версиях 1.740/1.741.",
         "",
+        "Всего строк: %d. Новых (нет в 1.740/1.741): %d." % (len(rows), len(new_rows)),
+        "",
+        "## Как читать",
+        "",
+        "- Сначала идут новые члены — их нет у игроков на 1.740/1.741. Дальше — раздел на каждую службу или тип, по алфавиту.",
+        "- В разделе службы — ссылка на её страницу в справочнике и короткая таблица членов.",
         "- `≤1.733` — член был в клиенте до выпуска 1.733. Его можно использовать без проверок.",
         "- Версия выше 1.741 — член новый. Проверяйте его наличие в коде режима и поднимайте",
         "  `StartClientVersion`. Как это делать, смотрите в [совместимости](concepts/compatibility.md).",
         "- `StartClientVersion` в `gamemode.json` — число после точки: для 1.800 это `800`.",
         "- Версия 1.802 на момент составления таблицы ещё не вышла в магазине.",
+        "- Имена членов пишите точно как здесь: регистр букв важен.",
         "",
-        "Всего строк: %d. Новых (нет в 1.740/1.741): %d." % (len(rows), new_count),
+        "## Новые члены (нет в 1.740/1.741)",
         "",
-        "| Член | Служба | С версии клиента | Есть в 1.740/1.741 |",
-        "|---|---|---|---|",
     ]
-    for r in rows:
-        version = r["since"]
-        if version in UNRELEASED:
-            version += " (ещё не вышла)"
-        lines.append("| `%s` | %s | %s | %s |" % (
-            cell(r["member"]), cell(r["service"]), version, "да" if r["on_1740"] else "нет"))
+    if new_rows:
+        lines += [
+            "| Член | Служба | Вид | С версии |",
+            "|---|---|---|---|",
+        ]
+        for r in new_rows:
+            lines.append("| `%s` | [%s](#%s) | %s | %s |" % (
+                cell(r["member"]), cell(r["service"]), anchors[r["service"]], kind_text(r), version_text(r)))
+    else:
+        lines.append("Новых членов нет.")
+    lines += ["", "## Содержание", ""]
+    for s in services:
+        lines.append("- [%s](#%s)" % (cell(s), anchors[s]))
+    for s in services:
+        lines += ["", "## %s" % clean(s), ""]
+        link = page_link(s)
+        if link:
+            lines += ["Страница в справочнике: %s." % link, ""]
+        lines += [
+            "| Член | Вид | С версии | Есть в 1.740/1.741 |",
+            "|---|---|---|---|",
+        ]
+        for r in rows:
+            if r["service"] != s:
+                continue
+            lines.append("| `%s` | %s | %s | %s |" % (
+                cell(r["member"]), kind_text(r), version_text(r), "да" if r["on_1740"] else "нет"))
     lines.append("")
     return "\n".join(lines)
 

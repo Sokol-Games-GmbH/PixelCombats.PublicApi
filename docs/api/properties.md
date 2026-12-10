@@ -1,85 +1,577 @@
 # Properties
 
-Синхронизируемые свойства комнаты, команды и игрока: счёт, состояние режима, свои данные. Значение, записанное хозяином комнаты, видят все игроки. Импорт: `import { Properties } from 'pixel_combats/room';`
+Синхронизируемые свойства комнаты, команды и игрока: счёт, стадия режима, свои данные. Значение, которое записал хозяин комнаты, видят все игроки. Здесь же описан тип `IApiProp` — свойство с наследованием, из которого сделаны настройки других служб.
+
+| | |
+|---|---|
+| **Импорт** | `import { Properties } from 'pixel_combats/room';` |
+| **Что это** | служба комнаты; контексты комнаты, команды и игрока |
+| **Запись** | только у хозяина комнаты, у остальных молча ничего не делает |
+| **C#-интерфейс** | [`IPropertiesService.cs`](../../Api/RoomServer/Services/Properties/IPropertiesService.cs) (там же контексты и `IProperty`), [`IContextedService.cs`](../../Api/RoomServer/Interfaces/IContextedService.cs), [`IApiProp.cs`](../../Api/RoomServer/Basic/IApiProp.cs), [`IReadOnlyApiProp.cs`](../../Api/RoomServer/Basic/IReadOnlyApiProp.cs) |
 
 ## Коротко
-- Три контекста: комната `Properties.GetContext()`, команда `team.Properties`, игрок `player.Properties`. В отличие от других служб, значения здесь **не наследуются**: свойство команды и свойство комнаты с тем же именем — разные свойства.
-- `ctx.Get('Имя')` возвращает свойство; если его ещё нет, создаёт. Читайте и пишите `.Value`.
-- Записывать может только хозяин комнаты. На других устройствах запись молча ничего не делает.
-- Храните числа, строки и логические значения. Объект JS так не сохранится — превратите его в строку через `JSON.stringify` и обратно через `JSON.parse`.
+
+- Три контекста: комната `Properties.GetContext()`, команда `team.Properties`, игрок `player.Properties`. Значения здесь **не наследуются**: свойство команды и свойство комнаты с тем же именем — разные свойства.
+- `ctx.Get('Имя')` возвращает свойство, а если его ещё нет — создаёт. Читайте и пишите `.Value`.
+- Храните числа, строки и логические значения. Объект JS превратите в строку через `JSON.stringify` и обратно через `JSON.parse`.
 - У игрока есть готовые свойства: `Kills`, `Deaths`, `Spawns`, `Scores`, `Immortality` и только для чтения `Id`, `Lvl`, `TesterLvl`.
+- Настройки [contextedProperties](contexted-properties.md), [Damage](damage.md), [Inventory](inventory.md), [Spawns](spawns.md) и [Build](build.md) — другой тип, [`IApiProp`](#свойство-с-наследованием-iapiprop): он наследует значение «игрок → команда → комната».
 
-## Члены
+## Содержание
 
-### Служба `Properties`
-| Член | Тип | Что делает | С версии | Заметки |
-|---|---|---|---|---|
-| `GetContext()` | метод → контекст комнаты | Свойства комнаты. | ≤1.733 | |
-| `GetContext(team)` | метод → контекст команды | То же, что `team.Properties`. | ≤1.733 | |
-| `GetContext(player)` | метод → контекст игрока | То же, что `player.Properties`. | ≤1.733 | |
-| `OnRoomProperty` | событие `(context, property)` | Изменилось любое свойство комнаты. | ≤1.733 | |
-| `OnTeamProperty` | событие `(context, property)` | Изменилось свойство любой команды. | ≤1.733 | Может срабатывать не на каждое изменение. Надёжнее `property.OnValue`. |
-| `OnPlayerProperty` | событие `(context, property)` | Изменилось свойство любого игрока. | ≤1.733 | Надёжно срабатывает у хозяина; на остальных устройствах может не приходить. |
+- [Служба `Properties`](#служба-properties): [`GetContext()`](#getcontext) · [`GetContext(team)`](#getcontextteam) · [`GetContext(player)`](#getcontextplayer) · [`OnRoomProperty`](#onroomproperty) · [`OnTeamProperty`](#onteamproperty) · [`OnPlayerProperty`](#onplayerproperty)
+- [Контекст свойств `IPropertiesContext`](#контекст-свойств-ipropertiescontext): [`Team`](#team) · [`Player`](#player) · [`Get(name)`](#getname) · [`GetReadOnly(name)`](#getreadonlyname) · [`TryGetProperty(name, property)`](#trygetpropertyname-property) · [`GetAllProperties()`](#getallproperties) · [`GetProperties()`](#getproperties) · [`OnProperty`](#onproperty)
+- [Контекст комнаты `IRoomPropertiesContext`](#контекст-комнаты-iroompropertiescontext): [`GameModeName`](#gamemodename) · [`IsOpen`](#isopen--не-работает)
+- [Контекст игрока `IPlayerPropertiesContext`](#контекст-игрока-iplayerpropertiescontext): [`Id`](#id) · [`Lvl`](#lvl) · [`TesterLvl`](#testerlvl) · [`Immortality`](#immortality) · [`Kills`](#kills) · [`Deaths`](#deaths) · [`Spawns`](#spawns) · [`Scores`](#scores)
+- [Свойство `IProperty`](#свойство-iproperty): [`Value`](#value) · [`Name`](#name) · [`Context`](#context) · [`ValueType`](#valuetype) · [`OnValue`](#onvalue)
+- [Свойство с наследованием `IApiProp`](#свойство-с-наследованием-iapiprop): [`Value`](#value-1) · [`IsChanged`](#ischanged) · [`ValueType`](#valuetype-1) · [`Reset()`](#reset) · [`AddListener(action)`](#addlisteneraction) · [`RemoveListener(action)`](#removelisteneraction)
+- [Только для чтения `IReadOnlyApiProp`](#только-для-чтения-ireadonlyapiprop): [`OnValue`](#onvalue-1)
+- [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
-### Контекст свойств (комната, команда, игрок)
-| Член | Тип | Что делает | С версии | Заметки |
-|---|---|---|---|---|
-| `Get(name)` | метод → свойство | Свойство по имени. Нет — создаёт. | ≤1.733 | Для имён свойств только для чтения (`Id`, `Lvl`, `TesterLvl` у игрока) и для пустого имени вернёт `null`. |
-| `GetReadOnly(name)` | метод → свойство (чтение) | Свойство для чтения. | ≤1.733 | Если свойства нет, создаёт обычное, записываемое. |
-| `TryGetProperty(name, out property)` | метод → `bool` | Есть ли свойство. | ≤1.733 | Из JS неудобен из-за `out`. Свойства только для чтения не находит. |
-| `GetAllProperties()` | метод → массив | Все свойства контекста, включая только для чтения. | ≤1.733 | Только те, что уже созданы или пришли по сети. |
-| `GetProperties()` | метод → массив | Все записываемые свойства. | ≤1.733 | То же ограничение. |
-| `OnProperty` | событие `(context, property)` | Изменилось любое свойство этого контекста. | ≤1.733 | У команды может срабатывать не на каждое изменение, у игрока — надёжно только у хозяина. |
-| `Team` | свойство (чтение) | Команда контекста. | ≤1.733 | Только у контекста команды. |
-| `Player` | свойство (чтение) | Игрок контекста. | ≤1.733 | Только у контекста игрока. |
+## Служба `Properties`
 
-### Только у комнаты
-| Член | Тип | Что делает | С версии | Заметки |
-|---|---|---|---|---|
-| `GameModeName` | `IProperty<string>` | Название режима как метка. | ≤1.733 | Сам клиент это свойство не показывает. |
-| `IsOpen` | `IProperty<bool>` | **Не работает** как задумано: комнату не открывает и не закрывает. | ≤1.733 | Обычное свойство с таким именем. |
+### Методы
 
-### Только у игрока
-| Член | Тип | Что делает | С версии | Заметки |
-|---|---|---|---|---|
-| `Id` | свойство (чтение) → `string` | ID игрока. | ≤1.733 | |
-| `Lvl` | свойство (чтение) → `int` | Уровень игрока. | ≤1.733 | |
-| `TesterLvl` | свойство (чтение) → `int` | Уровень тестировщика. | ≤1.733 | |
-| `Immortality` | `IProperty<bool>` | Игрок неуязвим. | ≤1.733 | Только у хозяина. Часто включают на несколько секунд после спавна. |
-| `Kills` | `IProperty<int>` | Убийства. | ≤1.733 | Режим ведёт сам, игра не прибавляет. |
-| `Deaths` | `IProperty<int>` | Смерти. | ≤1.733 | Режим ведёт сам. |
-| `Spawns` | `IProperty<int>` | Спавны. | ≤1.733 | Режим ведёт сам. |
-| `Scores` | `IProperty<int>` | Очки. | ≤1.733 | Режим ведёт сам. |
+#### `GetContext()`
 
-### Свойство
-| Член | Тип | Что делает | С версии | Заметки |
-|---|---|---|---|---|
-| `Value` | свойство | Значение. | ≤1.733 | Запись — только у хозяина. |
-| `OnValue` | событие `(property)` | Значение изменилось. | ≤1.733 | Только при настоящей смене значения. |
-| `Name` | свойство (чтение) → `string` | Имя. | ≤1.733 | |
-| `Context` | свойство (чтение) | Контекст, в котором лежит свойство. | ≤1.733 | |
-| `ValueType` | свойство (чтение) | Тип значения или `null`, если тип любой. | ≤1.733 | |
+```ts
+GetContext(): IRoomPropertiesContext
+```
+
+Свойства комнаты.
+
+**Возвращает:** [`IRoomPropertiesContext`](#контекст-комнаты-iroompropertiescontext) — контекст комнаты.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `GetContext(team)`
+
+```ts
+GetContext(team: ITeamApi): ITeamPropertiesContext
+```
+
+Свойства команды. То же, что `team.Properties`.
+
+| Параметр | Тип | Что это |
+|---|---|---|
+| `team` | `ITeamApi` | команда |
+
+**Возвращает:** `ITeamPropertiesContext` — [контекст](#контекст-свойств-ipropertiescontext) команды.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `GetContext(player)`
+
+```ts
+GetContext(player: IPlayerApi): IPlayerPropertiesContext
+```
+
+Свойства игрока. То же, что `player.Properties`.
+
+| Параметр | Тип | Что это |
+|---|---|---|
+| `player` | `IPlayerApi` | игрок |
+
+**Возвращает:** [`IPlayerPropertiesContext`](#контекст-игрока-iplayerpropertiescontext) — контекст игрока.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+### События
+
+#### `OnRoomProperty`
+
+```ts
+OnRoomProperty.Add((context: IPropertiesContext, property: IReadOnlyProperty) => void)
+```
+
+Изменилось любое свойство комнаты.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `OnTeamProperty`
+
+```ts
+OnTeamProperty.Add((context: ITeamPropertiesContext, property: IReadOnlyProperty) => void)
+```
+
+Изменилось свойство любой команды.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+> [!WARNING]
+> Может срабатывать не на каждое изменение. Надёжнее подписаться на [`OnValue`](#onvalue) нужного свойства.
+
+#### `OnPlayerProperty`
+
+```ts
+OnPlayerProperty.Add((context: IPlayerPropertiesContext, property: IReadOnlyProperty) => void)
+```
+
+Изменилось свойство любого игрока.
+
+**С версии:** ≤1.733 · **Где работает:** только у хозяина (надёжно)
+
+> [!WARNING]
+> Надёжно срабатывает у хозяина комнаты. На остальных устройствах может не приходить.
+
+## Контекст свойств `IPropertiesContext`
+
+Общие члены контекстов комнаты, команды и игрока. Доступ: `Properties.GetContext()`, `team.Properties`, `player.Properties`.
+
+### Свойства
+
+#### `Team`
+
+```ts
+readonly Team: ITeamApi
+```
+
+Команда, которой принадлежит контекст.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+- Есть только у контекста команды.
+
+#### `Player`
+
+```ts
+readonly Player: IPlayerApi
+```
+
+Игрок, которому принадлежит контекст.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+- Есть только у контекста игрока.
+
+### Методы
+
+#### `Get(name)`
+
+```ts
+Get(name: string): IProperty | null
+```
+
+Свойство по имени. Если его нет, создаёт.
+
+| Параметр | Тип | Что это |
+|---|---|---|
+| `name` | `string` | имя свойства |
+
+**Возвращает:** [`IProperty`](#свойство-iproperty) или `null`.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+- Для пустого имени и для имён свойств только для чтения (`Id`, `Lvl`, `TesterLvl` у игрока) вернёт `null`.
+
+> [!WARNING]
+> Опечатка в имени не даёт ошибки: `Get` тихо создаёт новое пустое свойство. Храните имена в константах.
+
+#### `GetReadOnly(name)`
+
+```ts
+GetReadOnly(name: string): IReadOnlyProperty
+```
+
+Свойство для чтения.
+
+| Параметр | Тип | Что это |
+|---|---|---|
+| `name` | `string` | имя свойства |
+
+**Возвращает:** `IReadOnlyProperty` — свойство без записи `Value`.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+> [!NOTE]
+> Если свойства нет, создаёт обычное, записываемое.
+
+#### `TryGetProperty(name, property)`
+
+```ts
+TryGetProperty(name: string, out property: IProperty): boolean  // out-параметр C#
+```
+
+Есть ли свойство с таким именем.
+
+| Параметр | Тип | Что это |
+|---|---|---|
+| `name` | `string` | имя свойства |
+| `property` | `IProperty` | `out`: найденное свойство или `null` |
+
+**Возвращает:** `boolean` — `true`, если свойство есть.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+- Из JS неудобен из-за `out`-параметра.
+- Свойства только для чтения не находит.
+
+#### `GetAllProperties()`
+
+```ts
+GetAllProperties(): IReadOnlyProperty[]
+```
+
+Все свойства контекста, включая свойства только для чтения.
+
+**Возвращает:** `IReadOnlyProperty[]`.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+- Только те свойства, которые уже созданы или пришли по сети.
+
+#### `GetProperties()`
+
+```ts
+GetProperties(): IProperty[]
+```
+
+Все записываемые свойства контекста.
+
+**Возвращает:** `IProperty[]`.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+- Только те свойства, которые уже созданы или пришли по сети.
+
+### События
+
+#### `OnProperty`
+
+```ts
+OnProperty.Add((context: IRoomPropertiesContext | ITeamPropertiesContext | IPlayerPropertiesContext, property: IReadOnlyProperty) => void)
+```
+
+Изменилось любое свойство этого контекста. Первый аргумент — сам контекст.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+> [!WARNING]
+> У команды может срабатывать не на каждое изменение. У игрока надёжно срабатывает только у хозяина комнаты.
+
+## Контекст комнаты `IRoomPropertiesContext`
+
+Доступ: `Properties.GetContext()`. Кроме общих членов [контекста](#контекст-свойств-ipropertiescontext) есть два готовых свойства.
+
+### Свойства
+
+#### `GameModeName`
+
+```ts
+readonly GameModeName: IProperty<string>  // пишите .Value
+```
+
+Название режима как метка.
+
+**С версии:** ≤1.733 · **Где работает:** у всех (запись — только у хозяина)
+
+- Сам клиент это свойство не показывает.
+
+#### `IsOpen` — не работает
+
+```ts
+readonly IsOpen: IProperty<boolean>  // пишите .Value
+```
+
+Задумано как «комната открыта».
+
+**С версии:** ≤1.733 · **Где работает:** нигде (обычное свойство без эффекта)
+
+> [!CAUTION]
+> **Не работает** как задумано: комнату не открывает и не закрывает. Это обычное свойство с таким именем.
+
+## Контекст игрока `IPlayerPropertiesContext`
+
+Доступ: `player.Properties` или `Properties.GetContext(player)`. Кроме общих членов [контекста](#контекст-свойств-ipropertiescontext) есть готовые свойства.
+
+### Свойства
+
+#### `Id`
+
+```ts
+readonly Id: IReadOnlyProperty<string>
+```
+
+ID игрока.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `Lvl`
+
+```ts
+readonly Lvl: IReadOnlyProperty<number>
+```
+
+Уровень игрока.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `TesterLvl`
+
+```ts
+readonly TesterLvl: IReadOnlyProperty<number>
+```
+
+Уровень тестировщика.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `Immortality`
+
+```ts
+readonly Immortality: IProperty<boolean>  // пишите .Value
+```
+
+`true` — игрок неуязвим.
+
+**С версии:** ≤1.733 · **Где работает:** только у хозяина
+
+> [!TIP]
+> Часто включают на несколько секунд после спавна — см. [примеры](#примеры).
+
+#### `Kills`
+
+```ts
+readonly Kills: IProperty<number>  // пишите .Value
+```
+
+Убийства.
+
+**С версии:** ≤1.733 · **Где работает:** у всех (запись — только у хозяина)
+
+- Режим ведёт счёт сам: игра не прибавляет.
+
+#### `Deaths`
+
+```ts
+readonly Deaths: IProperty<number>  // пишите .Value
+```
+
+Смерти.
+
+**С версии:** ≤1.733 · **Где работает:** у всех (запись — только у хозяина)
+
+- Режим ведёт счёт сам.
+
+#### `Spawns`
+
+```ts
+readonly Spawns: IProperty<number>  // пишите .Value
+```
+
+Спавны.
+
+**С версии:** ≤1.733 · **Где работает:** у всех (запись — только у хозяина)
+
+- Режим ведёт счёт сам.
+
+#### `Scores`
+
+```ts
+readonly Scores: IProperty<number>  // пишите .Value
+```
+
+Очки.
+
+**С версии:** ≤1.733 · **Где работает:** у всех (запись — только у хозяина)
+
+- Режим ведёт счёт сам.
+
+## Свойство `IProperty`
+
+То, что возвращает `ctx.Get(name)`. У свойства только для чтения (`IReadOnlyProperty`) те же члены, но `Value` записать нельзя.
+
+### Свойства
+
+#### `Value`
+
+```ts
+Value: any  // number, string или boolean
+```
+
+Значение свойства.
+
+**С версии:** ≤1.733 · **Где работает:** у всех (запись — только у хозяина)
+
+- Новое значение приходит другим игрокам не мгновенно. Реагируйте через [`OnValue`](#onvalue).
+
+#### `Name`
+
+```ts
+readonly Name: string
+```
+
+Имя свойства.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `Context`
+
+```ts
+readonly Context: IPropertiesContext
+```
+
+Контекст, в котором лежит свойство.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `ValueType`
+
+```ts
+readonly ValueType: Type | null  // тип C#
+```
+
+Тип значения или `null`, если свойство хранит значение любого типа.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+### События
+
+#### `OnValue`
+
+```ts
+OnValue.Add((property: IProperty) => void)
+```
+
+Значение изменилось.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+- Срабатывает только при настоящей смене значения.
+
+## Свойство с наследованием `IApiProp`
+
+Так устроены свойства [contextedProperties](contexted-properties.md), правила [Damage](damage.md), флаги [Inventory](inventory.md), `RespawnTime` в [Spawns](spawns.md) и настройки [Build](build.md). Игрок берёт значение со своего уровня, если не задано — с команды, потом с комнаты, потом значение по умолчанию.
+
+### Свойства
+
+#### `Value`
+
+```ts
+Value: T  // тип значения конкретного свойства
+```
+
+Итоговое значение с учётом верхних уровней. Запись задаёт значение этого уровня.
+
+**С версии:** ≤1.733 · **Где работает:** у всех (запись — только у хозяина)
+
+- Значения перечислений передавайте числами: `SkinType.Value = 1`.
+
+#### `IsChanged`
+
+```ts
+readonly IsChanged: boolean
+```
+
+Задано ли значение именно на этом уровне.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+- Смотрит только свой уровень, не верхние.
+
+#### `ValueType`
+
+```ts
+readonly ValueType: Type  // тип C#
+```
+
+Тип значения.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+### Методы
+
+#### `Reset()`
+
+```ts
+Reset(): void
+```
+
+Убирает значение этого уровня: дальше берётся значение сверху, `IsChanged` становится `false`.
+
+**С версии:** ≤1.733 · **Где работает:** только у хозяина
+
+#### `AddListener(action)`
+
+```ts
+AddListener(action: (a: any, b: any) => void): void
+```
+
+Подписка на смену значения.
+
+| Параметр | Тип | Что это |
+|---|---|---|
+| `action` | функция | обработчик смены значения |
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+- Что именно приходит в аргументах, не проверено. Надёжнее заново прочитать `.Value` внутри обработчика.
+
+> [!WARNING]
+> У хозяина на одну запись может прийти два вызова. Не пишите в то же свойство из обработчика — получится цикл.
+
+#### `RemoveListener(action)`
+
+```ts
+RemoveListener(action: (a: any, b: any) => void): void
+```
+
+Снимает подписку, добавленную через [`AddListener(action)`](#addlisteneraction).
+
+| Параметр | Тип | Что это |
+|---|---|---|
+| `action` | функция | та же функция, что передавали в `AddListener` |
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+## Только для чтения `IReadOnlyApiProp`
+
+Базовая часть `IApiProp`: `Value` только для чтения и событие смены значения. Каждый `IApiProp` её включает.
+
+### События
+
+#### `OnValue`
+
+```ts
+OnValue  // событие C# (value, context), не ApiEvent
+```
+
+Сменилось итоговое значение или `IsChanged`.
+
+**С версии:** ≤1.733 · **Где работает:** не проверено из JS
+
+> [!WARNING]
+> Это событие C#, а не `ApiEvent`: работа из JS не проверена. Используйте [`AddListener(action)`](#addlisteneraction).
 
 ## Примеры
-```js
-import { Properties, Damage, Spawns, Timers } from 'pixel_combats/room';
 
+```js
 // состояние режима в свойстве комнаты
+import { Properties } from 'pixel_combats/room';
+
 const state = Properties.GetContext().Get('State');
 state.Value = 'Waiting';
 state.OnValue.Add(function (p) {
     // реагируем на смену стадии
 });
+```
 
+```js
 // счёт: используйте готовые свойства игрока
+import { Damage } from 'pixel_combats/room';
+
 Damage.OnKill.Add(function (killer, victim) {
     if (killer && victim && killer !== victim) killer.Properties.Kills.Value += 1;
 });
 Damage.OnDeath.Add(function (victim) {
     victim.Properties.Deaths.Value += 1;
 });
+```
 
+```js
 // 3 секунды неуязвимости после спавна
+import { Spawns, Timers } from 'pixel_combats/room';
+
 Spawns.GetContext().OnSpawn.Add(function (player) {
     player.Properties.Immortality.Value = true;
     const t = player.Timers.Get('immortality');
@@ -88,21 +580,31 @@ Spawns.GetContext().OnSpawn.Add(function (player) {
 Timers.OnPlayerTimer.Add(function (timer) {
     if (timer.Id === 'immortality') timer.Player.Properties.Immortality.Value = false;
 });
+```
 
+```js
 // объект — только строкой
+import { Properties } from 'pixel_combats/room';
+
 const cfg = Properties.GetContext().Get('Config');
 cfg.Value = JSON.stringify({ round: 1, limit: 30 });
 const parsed = JSON.parse(cfg.Value);
 ```
 
 ## Подводные камни
-- Значения команды и игрока не берутся из комнаты. Это обычные отдельные свойства. Наследование «игрок → команда → комната» есть у [contextedProperties](contexted-properties.md), [Damage](damage.md), [Inventory](inventory.md) и [Spawns](spawns.md).
+
+- Значения команды и игрока не берутся из комнаты. Это обычные отдельные свойства. Наследование «игрок → команда → комната» есть только у [`IApiProp`](#свойство-с-наследованием-iapiprop): в [contextedProperties](contexted-properties.md), [Damage](damage.md), [Inventory](inventory.md) и [Spawns](spawns.md).
+- Записывать может только хозяин комнаты. На других устройствах запись молча ничего не делает.
 - Новое значение приходит другим игрокам не мгновенно. Реагируйте через `OnValue`.
 - Счёт пишите через готовые свойства (`Kills`, `Scores`...). Запись числа через `Get('Kills')` может не сработать из-за типа значения (поведение не проверено).
-- `Get` с опечаткой в имени тихо создаёт новое пустое свойство. Храните имена в константах.
+- Объект JS в `Value` не сохранится — храните его строкой через `JSON.stringify`.
 - Свойства игрока живут, пока игрок в комнате. После выхода они пропадают.
 - Некоторые имена свойств клиент читает сам и меняет по ним интерфейс. Список — в [свойствах, которые читает клиент](../client-properties.md). Не используйте эти имена для своих данных.
 
-## Связанные страницы
-- [contextedProperties](contexted-properties.md), [Players](players.md), [Damage](damage.md)
+## См. также
+
+- [Свойства и контексты](../concepts/properties-and-contexts.md) — как устроены контексты и наследование
+- [contextedProperties](contexted-properties.md) — готовые свойства бойца с наследованием
+- [Players](players.md), [Teams](teams.md), [Damage](damage.md)
 - [Свойства, которые читает клиент](../client-properties.md)
+- [Таблица версий](../version-table.md)
