@@ -14,7 +14,7 @@
 - Три контекста: комната `Properties.GetContext()`, команда `team.Properties`, игрок `player.Properties`. Значения здесь **не наследуются**: свойство команды и свойство комнаты с тем же именем — разные свойства.
 - `ctx.Get('Имя')` возвращает свойство, а если его ещё нет — создаёт. Читайте и пишите `.Value`.
 - Храните числа, строки и логические значения. Объект JS превратите в строку через `JSON.stringify` и обратно через `JSON.parse`.
-- У игрока есть готовые свойства: `Kills`, `Deaths`, `Spawns`, `Scores`, `Immortality` и только для чтения `Id`, `Lvl`, `TesterLvl`.
+- У игрока есть готовые свойства: `Kills`, `Deaths`, `Spawns`, `Scores`, `Immortality` и только для чтения `Id`, `Lvl`, `TesterLvl`, `ClientVersion` (последнее — готовится).
 - Настройки [contextedProperties](contexted-properties.md), [Damage](damage.md), [Inventory](inventory.md), [Spawns](spawns.md) и [Build](build.md) — другой тип, [`IApiProp`](#свойство-с-наследованием-iapiprop): он наследует значение «игрок → команда → комната».
 
 ## Содержание
@@ -22,7 +22,7 @@
 - [Служба `Properties`](#служба-properties): [`GetContext()`](#getcontext) · [`GetContext(team)`](#getcontextteam) · [`GetContext(player)`](#getcontextplayer) · [`OnRoomProperty`](#onroomproperty) · [`OnTeamProperty`](#onteamproperty) · [`OnPlayerProperty`](#onplayerproperty)
 - [Контекст свойств `IPropertiesContext`](#контекст-свойств-ipropertiescontext): [`Team`](#team) · [`Player`](#player) · [`Get(name)`](#getname) · [`GetReadOnly(name)`](#getreadonlyname) · [`TryGetProperty(name, property)`](#trygetpropertyname-property) · [`GetAllProperties()`](#getallproperties) · [`GetProperties()`](#getproperties) · [`OnProperty`](#onproperty)
 - [Контекст комнаты `IRoomPropertiesContext`](#контекст-комнаты-iroompropertiescontext): [`GameModeName`](#gamemodename) · [`IsOpen`](#isopen--не-работает)
-- [Контекст игрока `IPlayerPropertiesContext`](#контекст-игрока-iplayerpropertiescontext): [`Id`](#id) · [`Lvl`](#lvl) · [`TesterLvl`](#testerlvl) · [`Immortality`](#immortality) · [`Kills`](#kills) · [`Deaths`](#deaths) · [`Spawns`](#spawns) · [`Scores`](#scores)
+- [Контекст игрока `IPlayerPropertiesContext`](#контекст-игрока-iplayerpropertiescontext): [`Id`](#id) · [`Lvl`](#lvl) · [`TesterLvl`](#testerlvl) · [`ClientVersion`](#clientversion) · [`Immortality`](#immortality) · [`Kills`](#kills) · [`Deaths`](#deaths) · [`Spawns`](#spawns) · [`Scores`](#scores)
 - [Свойство `IProperty`](#свойство-iproperty): [`Value`](#value) · [`Name`](#name) · [`Context`](#context) · [`ValueType`](#valuetype) · [`OnValue`](#onvalue)
 - [Свойство с наследованием `IApiProp`](#свойство-с-наследованием-iapiprop): [`Value`](#value-1) · [`IsChanged`](#ischanged) · [`ValueType`](#valuetype-1) · [`Reset()`](#reset) · [`AddListener(action)`](#addlisteneraction) · [`RemoveListener(action)`](#removelisteneraction)
 - [Только для чтения `IReadOnlyApiProp`](#только-для-чтения-ireadonlyapiprop): [`OnValue`](#onvalue-1)
@@ -316,6 +316,26 @@ readonly TesterLvl: IReadOnlyProperty<number>
 
 **С версии:** ≤1.733 · **Где работает:** у всех
 
+#### `ClientVersion`
+
+```ts
+readonly ClientVersion: IReadOnlyProperty<number>
+```
+
+Версия клиента этого игрока числом после точки: 1.741 → `741`. `0`, если версия неизвестна или пришла не числом.
+
+**С версии:** после 1.802 (готовится, ещё не в клиенте) · **Где работает:** у всех
+
+- Значение сообщает сам клиент игрока при входе в комнату (так делают все клиенты с 2022 года). Режим его не меняет: свойство только для чтения.
+- Нужно, чтобы понять, есть ли у **этого** игрока новая функция API: скрипт режима выполняется у каждого игрока на его версии клиента.
+- Число сравнивается так же, как `StartClientVersion` в `gamemode.json`.
+
+> [!WARNING]
+> В клиентах до выхода этого свойства его нет: `player.Properties.ClientVersion` даёт `undefined`. Проверяйте `player.Properties.ClientVersion !== undefined` перед чтением `.Value`.
+
+> [!CAUTION]
+> Версию пишет сам клиент игрока. Не используйте её для защиты и наказаний: изменённый клиент может прислать любое число.
+
 #### `Immortality`
 
 ```ts
@@ -601,6 +621,7 @@ const parsed = JSON.parse(cfg.Value);
 - Счёт пишите через готовые свойства (`Kills`, `Scores`...). Запись числа через `Get('Kills')` может не сработать из-за типа значения (поведение не проверено).
 - Объект JS в `Value` не сохранится — храните его строкой через `JSON.stringify`.
 - Свойства игрока живут, пока игрок в комнате. После выхода они пропадают.
+- `ClientVersion` есть не во всех клиентах: проверяйте `player.Properties.ClientVersion !== undefined`.
 - Некоторые имена свойств клиент читает сам и меняет по ним интерфейс. Список — в [свойствах, которые читает клиент](../client-properties.md). Не используйте эти имена для своих данных.
 
 ## См. также
