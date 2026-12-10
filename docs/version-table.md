@@ -5,7 +5,7 @@
 Здесь видно, с какой версии клиента Pixel Combats работает каждый член API режимов
 и есть ли он у игроков на старых версиях 1.740/1.741.
 
-Всего строк: 569. Новых (нет в 1.740/1.741): 7.
+Всего строк: 572. Новых (нет в 1.740/1.741): 10.
 
 ## Как читать
 
@@ -29,6 +29,9 @@
 | `SeeThroughWallsOutline` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
 | `RestoreHealth` | [IInventoryContext](#iinventorycontext) | метод | 1.800 |
 | `SelectSlot` | [IInventoryContext](#iinventorycontext) | метод | 1.742 |
+| `ClientVersion` | [IPlayerPropertiesContext](#iplayerpropertiescontext) | свойство | после 1.802 |
+| `MinClientVersion` | [Players](#players) | свойство | после 1.802 |
+| `IsHost` | [Room](#room) | свойство | после 1.802 |
 
 ## Содержание
 
@@ -774,6 +777,7 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
+| `ClientVersion` | свойство | после 1.802 | нет |
 | `Deaths` | свойство | ≤1.733 | да |
 | `Id` | свойство | ≤1.733 | да |
 | `Immortality` | свойство | ≤1.733 | да |
@@ -1313,6 +1317,7 @@
 | `GetByRoomId` | метод | ≤1.733 | да |
 | `GetEnumerator` | метод | ≤1.733 | да |
 | `MaxCount` | свойство | ≤1.733 | да |
+| `MinClientVersion` | свойство | после 1.802 | нет |
 | `OnPlayerConnected` | событие | ≤1.733 | да |
 | `OnPlayerDisconnected` | событие | ≤1.733 | да |
 
@@ -1334,6 +1339,7 @@
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `Close` | метод | ≤1.733 | да |
+| `IsHost` | свойство | после 1.802 | нет |
 
 ## room
 

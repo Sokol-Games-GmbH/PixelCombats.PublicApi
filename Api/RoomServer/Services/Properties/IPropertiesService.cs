@@ -174,6 +174,13 @@ namespace PixelCombats.Api.RoomServer.Services.Properties
 		/// </summary>
 		IReadOnlyProperty<int> TesterLvl { get; }
 		/// <summary>
+		/// версия клиента игрока числом минора (1.741 → 741), только для чтения
+		/// <para>берётся из того, что сообщает сам клиент игрока; 0, если версия неизвестна или не число</para>
+		/// <para>помогает понять, есть ли у этого игрока новые функции API: скрипт режима идёт у каждого игрока своей версии</para>
+		/// <para>с версии клиента: следующая после 1.802; в старом клиенте свойства нет (undefined)</para>
+		/// </summary>
+		IReadOnlyProperty<int> ClientVersion { get; }
+		/// <summary>
 		/// если истина, то игрок неуязвим
 		/// </summary>
 		IProperty<bool> Immortality { get; }

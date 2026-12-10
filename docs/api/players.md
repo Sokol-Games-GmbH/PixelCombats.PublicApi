@@ -19,7 +19,7 @@
 
 ## Содержание
 
-- [Служба `Players`](#служба-players): [`Count`](#count) · [`All`](#all) · [`MaxCount`](#maxcount) · [`Get(playerId)`](#getplayerid) · [`GetByRoomId(roomId)`](#getbyroomidroomid) · [`GetEnumerator()` — перебор `for...of`](#getenumerator--перебор-forof) · [`OnPlayerConnected`](#onplayerconnected) · [`OnPlayerDisconnected`](#onplayerdisconnected)
+- [Служба `Players`](#служба-players): [`Count`](#count) · [`All`](#all) · [`MaxCount`](#maxcount) · [`MinClientVersion`](#minclientversion) · [`Get(playerId)`](#getplayerid) · [`GetByRoomId(roomId)`](#getbyroomidroomid) · [`GetEnumerator()` — перебор `for...of`](#getenumerator--перебор-forof) · [`OnPlayerConnected`](#onplayerconnected) · [`OnPlayerDisconnected`](#onplayerdisconnected)
 - [Игрок `IPlayerApi`](#игрок-iplayerapi): [`Id`](#id) · [`IdInRoom`](#idinroom) · [`NickName`](#nickname) · [`IsOnline`](#isonline) · [`Team`](#team) · [`IsAlive`](#isalive) · [`Position`](#position) · [`PositionIndex`](#positionindex) · [`Rotation`](#rotation) · [`Properties`](#properties) · [`Spawns`](#spawns) · [`Inventory`](#inventory) · [`Damage`](#damage) · [`ContextedProperties`](#contextedproperties) · [`Timers`](#timers) · [`Build`](#build) · [`Ui`](#ui) · [`SetPositionAndRotation(position, rotation)`](#setpositionandrotationposition-rotation) · [`PopUp(text)`](#popuptext) · [`OnTeam`](#onteam) · [`OnIsAlive`](#onisalive) · [`OnIsOnline`](#onisonline) · [`OnNickName`](#onnickname--не-работает)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
@@ -62,6 +62,29 @@ readonly MaxCount: number
 
 > [!NOTE]
 > Работает только в комнате.
+
+#### `MinClientVersion`
+
+```ts
+readonly MinClientVersion: number
+```
+
+Самая старая версия клиента среди игроков в комнате, числом после точки: 1.741 → `741`. Версия каждого игрока — [`player.Properties.ClientVersion`](properties.md#clientversion).
+
+**С версии:** после 1.802 (готовится, ещё не в клиенте) · **Где работает:** у всех
+
+- `0`, если в комнате нет игроков или версия хотя бы одного игрока неизвестна. Тогда считайте, что новой функции может не быть у кого-то из игроков.
+- Считается заново при каждом чтении: после входа или выхода игрока значение может измениться. Читайте его там, где решаете, а не один раз при запуске.
+
+> [!WARNING]
+> В клиентах до выхода этого свойства его нет: `Players.MinClientVersion` даёт `undefined`. Проверяйте `Players.MinClientVersion !== undefined`.
+
+```js
+import { Players } from 'pixel_combats/room';
+
+// новая функция нужна у всех игроков (803 — условный номер версии с этой функцией)
+const everyoneHasIt = Players.MinClientVersion !== undefined && Players.MinClientVersion >= 803;
+```
 
 ### Методы
 
