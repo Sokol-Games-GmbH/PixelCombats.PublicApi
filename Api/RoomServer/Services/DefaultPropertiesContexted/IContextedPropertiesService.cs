@@ -53,7 +53,7 @@ namespace PixelCombats.Api.RoomServer.Services.DefaultPropertiesContexted
 		ZombieJumper = 4,
 		/// <summary>
 		/// базовый зомби Infection v2: как <see cref="Zombie"/>, но нож бьёт раз в 0,45 с (псевдоним ножа 44; урон 75 тот же).
-		/// Другие режимы с <see cref="Zombie"/> не меняются (владелец 10.12: баланс скоростью удара только в Infection v2)
+		/// Другие режимы с <see cref="Zombie"/> не меняются (баланс скоростью удара — только в Infection v2)
 		/// <para>клиенты до этой версии значения не знают — режим пишет его только при room.GameMode.ClientApiLevel >= 2</para>
 		/// </summary>
 		ZombieBase = 5
