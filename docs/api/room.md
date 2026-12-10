@@ -19,7 +19,7 @@
 ## Содержание
 
 - [Служба `Room`](#служба-room): [`Close()`](#close)
-- [Объект комнаты `room`](#объект-комнаты-room): [`PopupsEnable`](#popupsenable) · [`PopUp(text)`](#popuptext) · [`Properties`, `Players`, `Teams` и другие службы](#properties-players-teams-и-другие-службы)
+- [Объект комнаты `room`](#объект-комнаты-room): [`PopupsEnable`](#popupsenable) · [`PopUp(text)`](#popuptext) · [`Properties`, `Players`, `Teams` и другие службы](#properties-players-teams-и-другие-службы) · [`Timers`](#timers) · [`Spawns`](#spawns) · [`Inventory`](#inventory) · [`TeamsBalancer`](#teamsbalancer) · [`Game`](#game) · [`LeaderBoard`](#leaderboard) · [`Ui`](#ui)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
 ## Служба `Room`
@@ -83,6 +83,76 @@ readonly Ui: IUiService
 
 - В новом коде импортируйте службы напрямую: `import { Timers } from 'pixel_combats/room';`. Свойства `room` оставлены для старых режимов.
 
+#### `Timers`
+
+```ts
+readonly Timers: ITimersService
+```
+
+Служба [`Timers`](timers.md) (таймеры) — тот же объект, что `import { Timers } from 'pixel_combats/room';`.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `Spawns`
+
+```ts
+readonly Spawns: ISpawnsService
+```
+
+Служба [`Spawns`](spawns.md) (появление игроков) — тот же объект, что `import { Spawns } from 'pixel_combats/room';`.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `Inventory`
+
+```ts
+readonly Inventory: IInventoryService
+```
+
+Служба [`Inventory`](inventory.md) (оружие и патроны) — тот же объект, что `import { Inventory } from 'pixel_combats/room';`.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `TeamsBalancer`
+
+```ts
+readonly TeamsBalancer: ITeamsBalancerService
+```
+
+Служба [`TeamsBalancer`](teams-balancer.md) (автобаланс команд) — тот же объект, что `import { TeamsBalancer } from 'pixel_combats/room';`.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `Game`
+
+```ts
+readonly Game: IGameService
+```
+
+Служба [`Game`](game.md) (конец матча) — тот же объект, что `import { Game } from 'pixel_combats/room';`.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `LeaderBoard`
+
+```ts
+readonly LeaderBoard: ILeaderBoardService
+```
+
+Служба [`LeaderBoard`](leaderboard.md) (таблица лидеров) — тот же объект, что `import { LeaderBoard } from 'pixel_combats/room';`.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `Ui`
+
+```ts
+readonly Ui: IUiService
+```
+
+Служба [`Ui`](ui.md) (интерфейс игрока) — тот же объект, что `import { Ui } from 'pixel_combats/room';`.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
 ### Методы
 
 #### `PopUp(text)`
@@ -132,6 +202,7 @@ closeTimer.OnTimer.Add(function () {
 
 - **Исключение у не-хозяина.** Остальные методы API у не-хозяина молча ничего не делают, а `Room.Close()` бросает исключение и прерывает обработчик.
 - **Без разрешения ничего не происходит.** Если в `permissions.json` нет `"CloseRoom": true` или в файле ошибка, комната не закроется. Скрипт об этом не узнает — проверяйте `Permissions.Value.CloseRoom` заранее.
+  Учтите: по коду клиента поле `CloseRoom` из JS может читаться как `undefined` — подробнее в [Permissions](permissions.md#closeroom).
 - **Игроки выходят, а не переходят в другой матч.** Закрытие подходит для обучения и одиночных сценариев. Для обычного матча нужен перезапуск — [NewGame](new-game.md).
 - **`Room` и `room` — разные объекты.** `PopupsEnable` и `PopUp` есть только у `room`; `Close()` — только у `Room`.
 

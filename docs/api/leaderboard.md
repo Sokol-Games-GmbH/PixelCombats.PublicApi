@@ -20,7 +20,7 @@
 
 - [Служба `LeaderBoard`](#служба-leaderboard): [`PlayerLeaderBoardValues`](#playerleaderboardvalues) · [`TeamLeaderBoardValue`](#teamleaderboardvalue) · [`PlayersWeightGetter`](#playersweightgetter) · [`TeamWeightGetter`](#teamweightgetter) · [`GetPlayers()`](#getplayers) · [`GetPlayers(team)`](#getplayersteam) · [`GetTeams()`](#getteams) · [`Compare(x, y)`](#comparex-y)
 - [Столбец `DisplayValueHeader`](#столбец-displayvalueheader): [`Value`](#value) · [`DisplayName`](#displayname) · [`ShortDisplayName`](#shortdisplayname)
-- [Строки результата `LeaderBoardPlayerItem` и `LeaderBoardTeamItem`](#строки-результата-leaderboardplayeritem-и-leaderboardteamitem)
+- [Строки результата `LeaderBoardPlayerItem` и `LeaderBoardTeamItem`](#строки-результата-leaderboardplayeritem-и-leaderboardteamitem): [`Team`](#team) · [`Weight`](#weight)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
 ## Служба `LeaderBoard`
@@ -185,8 +185,30 @@ ShortDisplayName: string | null
 |---|---|---|---|
 | `LeaderBoardPlayerItem` | `Player` | `IPlayerApi` | игрок |
 | `LeaderBoardPlayerItem` | `Weight` | `number` | вес игрока |
-| `LeaderBoardTeamItem` | `Team` | `ITeamApi` | команда |
-| `LeaderBoardTeamItem` | `Weight` | `number` | вес команды |
+| `LeaderBoardTeamItem` | [`Team`](#team) | `ITeamApi` | команда |
+| `LeaderBoardTeamItem` | [`Weight`](#weight) | `number` | вес команды |
+
+### Свойства `LeaderBoardTeamItem`
+
+#### `Team`
+
+```ts
+Team: ITeamApi
+```
+
+Команда.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `Weight`
+
+```ts
+Weight: number
+```
+
+Вес команды в лидерборде: значение [`TeamWeightGetter`](#teamweightgetter) на момент вызова `GetTeams()`. По нему `GetTeams()` сортирует команды по убыванию.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
 
 ## Примеры
 

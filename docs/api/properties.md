@@ -494,7 +494,8 @@ Reset(): void
 #### `AddListener(action)`
 
 ```ts
-AddListener(action: (a: any, b: any) => void): void
+AddListener(action: Listener): void
+type Listener = (a: any, b: any) => void  // в C#: Action<object, object>
 ```
 
 Подписка на смену значения.
@@ -513,7 +514,8 @@ AddListener(action: (a: any, b: any) => void): void
 #### `RemoveListener(action)`
 
 ```ts
-RemoveListener(action: (a: any, b: any) => void): void
+RemoveListener(action: Listener): void
+type Listener = (a: any, b: any) => void  // в C#: Action<object, object>
 ```
 
 Снимает подписку, добавленную через [`AddListener(action)`](#addlisteneraction).

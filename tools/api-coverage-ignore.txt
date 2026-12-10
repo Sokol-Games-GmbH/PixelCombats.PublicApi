@@ -1,0 +1,56 @@
+# Члены Api/*.cs, для которых намеренно нет строки в tools/api-members.json.
+# Проверка покрытия (каждый член Api — строка в таблице версий) пропускает их.
+# Формат: `Тип.Член  # причина` или `Тип.*  # причина` (весь тип). Тип — как в C#.
+# Сюда только то, чего режим не видит, служебное .NET или дубли строк, уже описанных
+# под другим именем. Видимый режиму член сюда не прятать — ему нужна строка.
+
+# Служебные члены движка (как EXCLUDE в gen_version_table.py): JS их не вызывает.
+ApiEvent.Event  # поле-делегат C#, внутреннее
+ApiEvent.Invoke  # вызов события из C#; в описании не рекламируем
+ApiFunc<T1,TRes>.Func  # поле-делегат C#, внутреннее
+ApiFunc<T1,TRes>.Invoke  # вызов из C#; режиму нужны только Set/Remove
+IApiProp.SetValueInternal  # запись в обход проверок, только для C#
+
+# Обобщённые ApiEvent<...>: Add/Remove те же, что у ApiEvent (строки ApiEvent.Add/Remove);
+# Event/Invoke — служебные, как выше.
+ApiEvent<T>.*  # дубль ApiEvent: Add/Remove описаны строками ApiEvent
+ApiEvent<T1, T2>.*  # дубль ApiEvent: Add/Remove описаны строками ApiEvent
+ApiEvent<T1, T2, T3>.*  # дубль ApiEvent: Add/Remove описаны строками ApiEvent
+
+# Стандартные методы .NET у структур: не часть API режимов.
+Color.Equals  # стандартный метод .NET (IEquatable/object)
+Color.GetHashCode  # стандартный метод .NET
+Color.ToString  # стандартный метод .NET
+Index.ToString  # стандартный метод .NET
+IndexRange.ToString  # стандартный метод .NET
+Vector2.ToString  # стандартный метод .NET
+Vector3.ToString  # стандартный метод .NET
+
+# Константа интерфейса: JS видит объект реализации, у него этой константы нет.
+IPermissionsService.GAME_MODE_ROOM_PERMISSIONS  # const C# (путь client/room/permissions.json), режиму недоступна
+
+# Службы клиента без [ScriptObject]: ни один модуль JS их не отдаёт, ни один видимый член
+# их не возвращает (проверено по Api/*.cs и установщикам движка в клиенте, origin/main).
+IPlayersSkinService.*  # служба клиента, в JS не регистрируется
+ISkinDataService.*  # служба клиента, в JS не регистрируется
+ISaveMapOnServerService.*  # служба клиента, в JS не регистрируется
+IMapByMetaDownloader.*  # служба клиента, в JS не регистрируется
+IClientVersionService.*  # служба клиента, в JS не регистрируется
+IMapSourcesService.*  # служба клиента, в JS не регистрируется
+IMapFilterStreamAnalyzer.*  # служба клиента, в JS не регистрируется
+IGameModeSourcesService.*  # только старый движок главного меню (имя GameModes), не модуль API; режиму недоступно
+IGameModesSource.*  # возвращается только IGameModeSourcesService (см. выше)
+
+# Сироты проверки: описаны на страницах и есть в таблице версий, но тип лежит вне Api/
+# или не помечен для скриптов, поэтому проверка не сопоставляет их с Api/*.cs.
+GameMode.GameLength  # reachable via GameMode.Parameters (GameModeParametersValues, [ScriptAllowedContract]), type outside Api/
+GameMode.GetBool  # reachable via GameMode.Parameters, type outside Api/
+GameMode.GetInt  # reachable via GameMode.Parameters, type outside Api/
+GameMode.GetFloat  # reachable via GameMode.Parameters, type outside Api/
+GameMode.GetString  # reachable via GameMode.Parameters, type outside Api/
+ContextTypes.Room  # значение перечисления ContextTypes; проверка не сопоставляет значения enum
+ContextTypes.Team  # значение перечисления ContextTypes
+ContextTypes.Player  # значение перечисления ContextTypes
+TeamPropertyBinding.Team  # тип вне Api/ без [ScriptAllowed]: запись объектом работает, чтение поля из JS, по коду, недоступно (WARNING в ui.md)
+TeamPropertyBinding.Prop  # то же
+RoomPermissions.CloseRoom  # тип вне Api/ без [ScriptAllowed]: по коду поле из JS может быть не видно (WARNING в permissions.md), не проверено запуском

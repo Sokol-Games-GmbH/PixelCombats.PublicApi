@@ -22,12 +22,12 @@
 - [`Vector3`](#vector3): [`new Vector3(x, y, z)`](#new-vector3x-y-z) · [`x`, `y`, `z`](#x-y-z) · [`ToIndex()`](#toindex)
 - [`Vector2`](#vector2): [`new Vector2(x, y)`](#new-vector2x-y) · [`x`, `y`](#x-y)
 - [`Index`](#index): [`new Index(x, y, z)`](#new-indexx-y-z) · [`x`, `y`, `z`](#x-y-z-1) · [`ToVector()`](#tovector) · [`CompareTo(other)`](#comparetoother)
-- [`IndexRange`](#indexrange): [`new IndexRange(sx, sy, sz, ex, ey, ez)`](#new-indexrangesx-sy-sz-ex-ey-ez) · [`new IndexRange(start, end)`](#new-indexrangestart-end) · [`Start`](#start) · [`End`](#end) · [`Size`](#size) · [`BlocksCount`](#blockscount) · [`Center`](#center) · [`IsCorrect`](#iscorrect)
+- [`IndexRange`](#indexrange): [`new IndexRange(startX, startY, startZ, endX, endY, endZ)`](#new-indexrangestartx-starty-startz-endx-endy-endz) · [`new IndexRange(start, end)`](#new-indexrangestart-end) · [`Start`](#start) · [`End`](#end) · [`Size`](#size) · [`BlocksCount`](#blockscount) · [`Center`](#center) · [`IsCorrect`](#iscorrect)
 - [`BlockArea`](#blockarea): [`BlockId`](#blockid) · [`Range`](#range)
-- [`Color`](#color): [`new Color(r, g, b, a)`](#new-colorr-g-b-a) · [`new Color(r, g, b)`](#new-colorr-g-b) · [`r`, `g`, `b`, `a`](#r-g-b-a) · [`ToInt32()`](#toint32)
+- [`Color`](#color): [`new Color(r, g, b, a)`](#new-colorr-g-b-a) · [`new Color(r, g, b)`](#new-colorr-g-b) · [`r`, `g`, `b`, `a`](#r-g-b-a) · [`ToInt32()`](#toint32) · [`Color.FromInt32(color)`](#colorfromint32color)
 - [`DisplayValueHeader`](#displayvalueheader): [`new DisplayValueHeader(value, displayName, shortDisplayName)`](#new-displayvalueheadervalue-displayname-shortdisplayname) · [`Value`](#value) · [`DisplayName`](#displayname) · [`ShortDisplayName`](#shortdisplayname)
 - [`ScoreInformMessage`](#scoreinformmessage): [`Type`](#type) · [`WeaponId`](#weaponid) · [`Scores`](#scores) · [`IsHeadshot`](#isheadshot)
-- [Объект `basic` и журнал](#объект-basic-и-журнал): [`basic.Log.Debug(obj)`](#basiclogdebugobj) · [`basic.Log.Warn(obj)`](#basiclogwarnobj) · [`basic.Log.Err(obj)`](#basiclogerrobj) · [`basic.Msg.Show(content[, caption])`](#basicmsgshowcontent-caption) · [`basic.Msg.ShowError(content[, caption])`](#basicmsgshowerrorcontent-caption) · [`msg`](#msg)
+- [Объект `basic` и журнал](#объект-basic-и-журнал): [`basic.Log`](#basiclog) · [`basic.Msg`](#basicmsg) · [`basic.Log.Debug(obj)`](#basiclogdebugobj) · [`basic.Log.Warn(obj)`](#basiclogwarnobj) · [`basic.Log.Err(obj)`](#basiclogerrobj) · [`basic.Msg.Show(content[, caption])`](#basicmsgshowcontent-caption) · [`basic.Msg.ShowError(content[, caption])`](#basicmsgshowerrorcontent-caption) · [`msg`](#msg)
 - [Модуль `pixel_combats/types/new_game_vote`](#модуль-pixel_combatstypesnew_game_vote)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
@@ -204,18 +204,18 @@ CompareTo(other: Index): number
 
 ### Конструктор
 
-#### `new IndexRange(sx, sy, sz, ex, ey, ez)`
+#### `new IndexRange(startX, startY, startZ, endX, endY, endZ)`
 
 ```ts
-new IndexRange(sx: number, sy: number, sz: number, ex: number, ey: number, ez: number)
+new IndexRange(startX: number, startY: number, startZ: number, endX: number, endY: number, endZ: number)
 ```
 
 Область по шести числам.
 
 | Параметр | Тип | Что это |
 |---|---|---|
-| `sx`, `sy`, `sz` | `number` (целое) | начало, включительно |
-| `ex`, `ey`, `ez` | `number` (целое) | конец, не включительно |
+| `startX`, `startY`, `startZ` | `number` (целое) | начало, включительно |
+| `endX`, `endY`, `endZ` | `number` (целое) | конец, не включительно |
 
 **С версии:** ≤1.733 · **Где работает:** у всех
 
@@ -397,6 +397,24 @@ ToInt32(): number  // целое
 
 **С версии:** ≤1.733 · **Где работает:** у всех
 
+#### `Color.FromInt32(color)`
+
+```ts
+Color.FromInt32(color: number): Color  // статический метод типа Color
+```
+
+Обратное к [`ToInt32()`](#toint32): собирает цвет из одного целого числа. Старший байт — `r`, затем `g`, `b`, младший — `a`; каждый байт делится на 255.
+
+| Параметр | Тип | Что это |
+|---|---|---|
+| `color` | `number` (целое) | цвет одним числом, например результат `ToInt32()` |
+
+**Возвращает:** новый `Color` с составляющими 0–1.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+- Вызывается у самого типа, а не у значения: `Color.FromInt32(n)`, где `Color` импортирован из `pixel_combats/basic`.
+
 ## `DisplayValueHeader`
 
 Столбец таблицы лидеров. Как пользоваться — в [LeaderBoard](leaderboard.md).
@@ -517,6 +535,28 @@ IsHeadshot: boolean
 
 > [!NOTE]
 > Журнал и `basic` мы не проверяли запуском в комнате. Официальные режимы ими почти не пользуются: вызовы журнала в них закомментированы.
+
+### Свойства
+
+#### `basic.Log`
+
+```ts
+readonly Log: ILogService
+```
+
+Журнал устройства: методы [`Debug`](#basiclogdebugobj), [`Warn`](#basiclogwarnobj), [`Err`](#basiclogerrobj).
+
+**С версии:** ≤1.733 · **Где работает:** на устройстве, где выполняется код
+
+#### `basic.Msg`
+
+```ts
+readonly Msg: IMessageService
+```
+
+Окна с сообщением на экране: методы [`Show`](#basicmsgshowcontent-caption) и [`ShowError`](#basicmsgshowerrorcontent-caption). То же, что объект [`msg`](#msg).
+
+**С версии:** ≤1.733 · **Где работает:** на устройстве, где выполняется код
 
 ### Методы
 

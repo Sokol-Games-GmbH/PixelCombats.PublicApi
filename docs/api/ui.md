@@ -347,6 +347,9 @@ Prop: string
 
 **С версии:** ≤1.733 · **Где работает:** у всех
 
+> [!WARNING]
+> Записывайте значение обычным объектом, как в официальных режимах: `Ui.GetContext().TeamProp1.Value = { Team: 'Blue', Prop: 'Scores' }`. Читать поля обратно не рассчитывайте: тип `TeamPropertyBinding` не помечен как доступный скриптам (`[ScriptAllowed]`), поэтому по коду клиента `TeamProp1.Value.Team` и `.Prop` в JS дадут `undefined`. Запуском не проверено.
+
 ## Примеры
 
 ```js
