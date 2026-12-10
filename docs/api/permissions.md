@@ -18,7 +18,7 @@
 
 ## Содержание
 
-- [Служба `Permissions`](#служба-permissions): [`Value`](#value) · [файл `permissions.json`](#файл-permissionsjson)
+- [Служба `Permissions`](#служба-permissions): [`Value`](#value) · [файл `permissions.json`](#файл-permissionsjson) · [`GAME_MODE_ROOM_PERMISSIONS`](#game_mode_room_permissions)
 - [Разрешения `RoomPermissions`](#разрешения-roompermissions): [`CloseRoom`](#closeroom)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
@@ -50,6 +50,19 @@ readonly Value: RoomPermissions
 
 Поля, которых нет в файле, берутся по умолчанию (`false`).
 
+#### `GAME_MODE_ROOM_PERMISSIONS`
+
+```ts
+const GAME_MODE_ROOM_PERMISSIONS = "client/room/permissions.json"  // константа C#-интерфейса
+```
+
+Путь к файлу разрешений в пакете режима. По нему клиент читает файл для [`Value`](#value).
+
+**С версии:** ≤1.733 · **Где работает:** недоступно из JS
+
+> [!NOTE]
+> Это константа C#-интерфейса `IPermissionsService`, а не член объекта `Permissions`: из скрипта `Permissions.GAME_MODE_ROOM_PERMISSIONS` её не даёт. Путь пишите строкой: `client/room/permissions.json`.
+
 ## Разрешения `RoomPermissions`
 
 Доступ: `Permissions.Value`.
@@ -67,6 +80,9 @@ readonly CloseRoom: boolean
 **С версии:** ≤1.733 · **Где работает:** у всех
 
 - По умолчанию `false`.
+
+> [!WARNING]
+> По коду клиента это поле из JS может быть не видно: тип `RoomPermissions` не помечен как доступный скриптам (`[ScriptAllowed]`), а движок отдаёт скрипту только члены интерфейсов API и таких типов. Тогда `Permissions.Value.CloseRoom` вернёт `undefined`, и проверка из примера ниже не пропустит `Room.Close()`. Запуском в комнате не проверено. Надёжнее держать флаг в своём коде режима рядом с `permissions.json`.
 
 ## Примеры
 

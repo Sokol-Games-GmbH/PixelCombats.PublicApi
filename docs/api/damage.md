@@ -22,6 +22,9 @@
 - [Служба `Damage`](#служба-damage): [`GetContext()`](#getcontext) · [`GetContext(team)`](#getcontextteam) · [`GetContext(player)`](#getcontextplayer) · [`OnHit`](#onhit) · [`OnDamage`](#ondamage) · [`OnDeath`](#ondeath) · [`OnKill`](#onkill) · [`OnKillReport`](#onkillreport)
 - [Контекст урона `IDamageContext`](#контекст-урона-idamagecontext): [`DamageIn`](#damagein) · [`DamageOut`](#damageout) · [`FriendlyFire`](#friendlyfire) · [`GranadeTouchExplosion`](#granadetouchexplosion)
 - [Типы данных](#типы-данных): [`IHitData`](#ihitdata) · [`IKillReport`](#ikillreport) · [`IKillContributionItem`](#ikillcontributionitem)
+- [Тип `IHitData`](#тип-ihitdata): [`Damage`](#damage-1) · [`WeaponID`](#weaponid) · [`ShootPoint`](#shootpoint) · [`ColliderID`](#colliderid) · [`Death`](#death) · [`IsHeadShot`](#isheadshot)
+- [Тип `IKillReport`](#тип-ikillreport): [`Victim`](#victim) · [`Killer`](#killer) · [`KillHit`](#killhit) · [`Items`](#items)
+- [Тип `IKillContributionItem`](#тип-ikillcontributionitem): [`Attacker`](#attacker) · [`Damage`](#damage-2) · [`Hits`](#hits) · [`IsKiller`](#iskiller)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
 ## Служба `Damage`
@@ -212,12 +215,12 @@ readonly GranadeTouchExplosion: IApiProp<boolean>
 
 | Поле | Тип | Что это |
 |---|---|---|
-| `Damage` | `number` | Урон. |
-| `WeaponID` | `number` | ID оружия. |
-| `ShootPoint` | `Vector3` | Откуда пришёл урон: точка выстрела, удара или лежащей гранаты. |
-| `ColliderID` | `number` | Часть тела, в которую попали. |
-| `Death` | `boolean` | Это смертельное попадание. |
-| `IsHeadShot` | `boolean` | Попадание в голову. |
+| [`Damage`](#damage-1) | `number` | Урон. |
+| [`WeaponID`](#weaponid) | `number` | ID оружия. |
+| [`ShootPoint`](#shootpoint) | `Vector3` | Откуда пришёл урон: точка выстрела, удара или лежащей гранаты. |
+| [`ColliderID`](#colliderid) | `number` | Часть тела, в которую попали. |
+| [`Death`](#death) | `boolean` | Это смертельное попадание. |
+| [`IsHeadShot`](#isheadshot) | `boolean` | Попадание в голову. |
 
 **С версии:** ≤1.733 · **Где работает:** у всех
 
@@ -231,10 +234,10 @@ readonly GranadeTouchExplosion: IApiProp<boolean>
 
 | Поле | Тип | Что это |
 |---|---|---|
-| `Victim` | `IPlayerApi` | Жертва. |
-| `Killer` | `IPlayerApi` | Убийца. При самоубийстве — сама жертва. |
-| `KillHit` | `IHitData` | Убившее попадание. |
-| `Items` | `IKillContributionItem[]` | Первым идёт убийца, дальше помощники по убыванию урона. |
+| [`Victim`](#victim) | `IPlayerApi` | Жертва. |
+| [`Killer`](#killer) | `IPlayerApi` | Убийца. При самоубийстве — сама жертва. |
+| [`KillHit`](#killhit) | `IHitData` | Убившее попадание. |
+| [`Items`](#items) | `IKillContributionItem[]` | Первым идёт убийца, дальше помощники по убыванию урона. |
 
 **С версии:** ≤1.733 · **Где работает:** у всех
 
@@ -254,10 +257,172 @@ readonly GranadeTouchExplosion: IApiProp<boolean>
 
 | Поле | Тип | Что это |
 |---|---|---|
-| `Attacker` | `IPlayerApi` | Кто наносил урон. |
-| `Damage` | `number` | Засчитанный урон. |
-| `Hits` | `number` | Число засчитанных попаданий. |
-| `IsKiller` | `boolean` | Это убийца. |
+| [`Attacker`](#attacker) | `IPlayerApi` | Кто наносил урон. |
+| [`Damage`](#damage-2) | `number` | Засчитанный урон. |
+| [`Hits`](#hits) | `number` | Число засчитанных попаданий. |
+| [`IsKiller`](#iskiller) | `boolean` | Это убийца. |
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+## Тип `IHitData`
+
+Поля [`IHitData`](#ihitdata): данные попадания в `OnHit` и [`KillHit`](#killhit).
+
+### Свойства
+
+#### `Damage`
+
+```ts
+readonly Damage: number
+```
+
+Нанесённый урон.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `WeaponID`
+
+```ts
+readonly WeaponID: number
+```
+
+ID оружия, которым нанесли урон.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `ShootPoint`
+
+```ts
+readonly ShootPoint: Vector3
+```
+
+Точка, откуда пришёл урон: откуда стреляли, где ударили ножом или где лежала граната.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `ColliderID`
+
+```ts
+readonly ColliderID: number
+```
+
+ID коллайдера аватара, в который попали: часть тела.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `Death`
+
+```ts
+readonly Death: boolean
+```
+
+`true`, если это смертельное попадание.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+- Саму смерть берите из [`OnDeath`](#ondeath): `OnHit` приходит до того, как жертва применит урон.
+
+#### `IsHeadShot`
+
+```ts
+readonly IsHeadShot: boolean
+```
+
+`true`, если попали в голову.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+## Тип `IKillReport`
+
+Поля [`IKillReport`](#ikillreport): отчёт об убийстве в [`OnKillReport`](#onkillreport).
+
+### Свойства
+
+#### `Victim`
+
+```ts
+readonly Victim: IPlayerApi
+```
+
+Жертва.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `Killer`
+
+```ts
+readonly Killer: IPlayerApi
+```
+
+Кто убил. При самоубийстве — сама жертва (`Victim`).
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `KillHit`
+
+```ts
+readonly KillHit: IHitData
+```
+
+Убившее попадание, см. [`IHitData`](#тип-ihitdata).
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `Items`
+
+```ts
+readonly Items: IKillContributionItem[]
+```
+
+Вклад каждого причастного: первым идёт убийца, дальше помощники по убыванию урона. Элемент — [`IKillContributionItem`](#тип-ikillcontributionitem).
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+- Кто попадает в помощники — см. [`IKillReport`](#ikillreport).
+
+## Тип `IKillContributionItem`
+
+Поля [`IKillContributionItem`](#ikillcontributionitem): вклад одного игрока, элемент [`Items`](#items).
+
+### Свойства
+
+#### `Attacker`
+
+```ts
+readonly Attacker: IPlayerApi
+```
+
+Кто наносил урон.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `Damage`
+
+```ts
+readonly Damage: number
+```
+
+Урон этого игрока, засчитанный в помощь.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `Hits`
+
+```ts
+readonly Hits: number
+```
+
+Число попаданий этого игрока, засчитанных в помощь.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `IsKiller`
+
+```ts
+readonly IsKiller: boolean
+```
+
+`true`, если это убийца, нанёсший последний удар.
 
 **С версии:** ≤1.733 · **Где работает:** у всех
 

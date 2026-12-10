@@ -1,0 +1,13 @@
+# Все текстовые файлы хранятся и выписываются с LF — на Windows тоже.
+# Так проверки CI (gen_version_table.py --check, sync_api.py --verify-stamp) не зависят от ОС.
+* text=auto eol=lf
+
+# Двоичные файлы (если появятся): не трогать окончания строк.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.zip binary
+*.pdf binary

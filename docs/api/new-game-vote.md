@@ -22,6 +22,7 @@
 - [Параметры запуска `NewGameVoteStartParameters`](#параметры-запуска-newgamevotestartparameters): [`Variants`](#variants) · [`Timer`](#timer)
 - [Данные голосования `NewGameVoteDTO`](#данные-голосования-newgamevotedto): [`Variants`](#variants-1) · [`EndTime`](#endtime)
 - [Запросы вариантов `pixel_combats/types/new_game_vote`](#запросы-вариантов-pixel_combatstypesnew_game_vote): [`SameVariant`](#new-samevariant) · [`Variant`](#new-variantmapid-maplistid) · [`FromSameMapList`](#new-fromsamemaplistcount) · [`FromOfficialMapLists`](#new-fromofficialmaplistscount-excludesamemaplist) · [`OnlyUniqueVariants`](#new-onlyuniquevariantsmapunique-maplistunique)
+- Поля объектов-запросов: [Тип `Variant`](#тип-variant): [`MapId`](#mapid) · [`MapListId`](#maplistid) · [Тип `OnlyUniqueVariants`](#тип-onlyuniquevariants): [`MapUnique`](#mapunique) · [`MapListUnique`](#maplistunique) · [Тип `FromSameMapList`](#тип-fromsamemaplist): [`Count`](#count) · [Тип `FromOfficialMapLists`](#тип-fromofficialmaplists): [`Count`](#count-1) · [`ExcludeSameMapList`](#excludesamemaplist)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
 ## Служба `NewGameVote`
@@ -315,6 +316,104 @@ new OnlyUniqueVariants(mapUnique?: boolean, mapListUnique?: boolean)
 **С версии:** ≤1.733 · **Где работает:** у всех
 
 - В наборе действует только первый такой запрос, остальные пропускаются.
+
+## Тип `Variant`
+
+Объект, который создаёт [`new Variant(mapId, mapListId)`](#new-variantmapid-maplistid). У [`new SameVariant()`](#new-samevariant) те же поля, оба равны `0`.
+
+### Свойства
+
+#### `MapId`
+
+```ts
+MapId: number
+```
+
+Id карты; `0` — та же карта, что сейчас.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `MapListId`
+
+```ts
+MapListId: number
+```
+
+Id списка карт; `0` — тот же список карт, что сейчас.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+## Тип `OnlyUniqueVariants`
+
+Объект, который создаёт [`new OnlyUniqueVariants(mapUnique, mapListUnique)`](#new-onlyuniquevariantsmapunique-maplistunique).
+
+### Свойства
+
+#### `MapUnique`
+
+```ts
+MapUnique: boolean
+```
+
+`true` — в итоговом наборе карты не повторяются.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `MapListUnique`
+
+```ts
+MapListUnique: boolean
+```
+
+`true` — в итоговом наборе списки карт не повторяются.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+## Тип `FromSameMapList`
+
+Объект, который создаёт [`new FromSameMapList(count)`](#new-fromsamemaplistcount).
+
+### Свойства
+
+#### `Count`
+
+```ts
+Count: number
+```
+
+Сколько вариантов запросить из текущего списка карт.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+- Повторы исключаются: если `Count` не меньше числа карт в списке, вернутся все карты списка.
+
+## Тип `FromOfficialMapLists`
+
+Объект, который создаёт [`new FromOfficialMapLists(count, excludeSameMapList)`](#new-fromofficialmaplistscount-excludesamemaplist).
+
+### Свойства
+
+#### `Count`
+
+```ts
+Count: number
+```
+
+Сколько вариантов запросить из всех официальных списков карт режима.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+- Повторы исключаются: если `Count` не меньше числа карт во всех списках, вернутся все карты.
+
+#### `ExcludeSameMapList`
+
+```ts
+ExcludeSameMapList: boolean
+```
+
+`true` — текущий список карт не учитывается.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
 
 ## Примеры
 

@@ -22,6 +22,7 @@
 - [Служба `Inventory`](#служба-inventory): [`GetContext()`](#getcontext) · [`GetContext(team)`](#getcontextteam) · [`GetContext(player)`](#getcontextplayer)
 - [Контекст инвентаря `IInventoryContext`](#контекст-инвентаря-iinventorycontext): [`Main`](#main) · [`Secondary`](#secondary) · [`Melee`](#melee) · [`Explosive`](#explosive) · [`Build`](#build) · [`MainInfinity`](#maininfinity) · [`SecondaryInfinity`](#secondaryinfinity) · [`ExplosiveInfinity`](#explosiveinfinity) · [`BuildInfinity`](#buildinfinity) · [`Restore()`](#restore) · [`Restore(...slots)`](#restoreslots) · [`RestoreMagazine()`](#restoremagazine) · [`RestoreMagazine(...slots)`](#restoremagazineslots) · [`TrySetFirstItem(...items)`](#trysetfirstitemitems) · [`SelectSlot(slot)`](#selectslotslot) · [`RestoreHealth(hp)`](#restorehealthhp)
 - [Типы данных](#типы-данных): [`GetInventoryItemParams`](#getinventoryitemparams)
+- [Тип `GetInventoryItemParams`](#тип-getinventoryitemparams): [`Id`](#id) · [`GetItemType`](#getitemtype) · [`AmmoCount`](#ammocount) · [`GetInventoryItemTypes`](#getinventoryitemtypes)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
 ## Служба `Inventory`
@@ -317,9 +318,9 @@ RestoreHealth(hp: number): void
 
 | Поле | Тип | Что это |
 |---|---|---|
-| `Id` | `number` | ID оружия. |
-| `GetItemType` | `number` | Как выдать, см. ниже. По умолчанию `0`. |
-| `AmmoCount` | `number` | Сколько патронов для типа `3`. |
+| [`Id`](#id) | `number` | ID оружия. |
+| [`GetItemType`](#getitemtype) | `number` | Как выдать, см. ниже. По умолчанию `0`. |
+| [`AmmoCount`](#ammocount) | `number` | Сколько патронов для типа `3`. |
 
 Значения `GetItemType`:
 
@@ -327,6 +328,56 @@ RestoreHealth(hp: number): void
 - `1` — один магазин;
 - `2` — без патронов;
 - `3` — с числом патронов из `AmmoCount`. `0` и меньше — полный боезапас. Патроны прибавляются к имеющимся, но не больше максимума оружия.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+## Тип `GetInventoryItemParams`
+
+Поля [`GetInventoryItemParams`](#getinventoryitemparams). Можно передать обычный объект с этими полями.
+
+### Свойства
+
+#### `Id`
+
+```ts
+Id: number
+```
+
+ID оружия (вещи), которое выдать.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `GetItemType`
+
+```ts
+GetItemType: number
+```
+
+Как выдать: `0` — с полным боезапасом, `1` — один магазин, `2` — без патронов, `3` — с числом патронов из [`AmmoCount`](#ammocount). По умолчанию `0`.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `AmmoCount`
+
+```ts
+AmmoCount: number
+```
+
+Сколько патронов выдать при `GetItemType` = `3`. `0` и меньше — полный боезапас.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+- Патроны прибавляются к имеющимся, но не больше максимума оружия.
+
+### Перечисление
+
+#### `GetInventoryItemTypes`
+
+```ts
+enum GetInventoryItemTypes { Default = 0, OneMagazine = 1, HasNoAmmo = 2, WithAmmoCount = 3 }
+```
+
+Как выдать вещь — значения поля [`GetItemType`](#getitemtype): полным комплектом с патронами, только один магазин, без боекомплекта, с числом патронов из [`AmmoCount`](#ammocount). В режиме пишите число.
 
 **С версии:** ≤1.733 · **Где работает:** у всех
 

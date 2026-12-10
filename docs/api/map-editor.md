@@ -21,6 +21,7 @@
 
 - [Служба `MapEditor`](#служба-mapeditor): [`SetBlock(x, y, z, blockId)`](#setblockx-y-z-blockid) · [`SetBlock(index, blockId)`](#setblockindex-blockid) · [`SetBlock(range, blockId)`](#setblockrange-blockid) · [`SetBlock(area, blockId)`](#setblockarea-blockid) · [`SetBlockRange(...)`](#setblockrangexstart-ystart-zstart-xend-yend-zend-blockid) · [`SetBlockArea(blockArea)`](#setblockareablockarea) · [`GetBlockId(x, y, z)`](#getblockidx-y-z) · [`GetBlockId(index)`](#getblockidindex) · [`GetBlockAreas(range)`](#getblockareasrange) · [`OnMapEdited`](#onmapedited)
 - [Детали изменения `IMapChangeDetails`](#детали-изменения-imapchangedetails): [`Player`](#player) · [`MapChange`](#mapchange) · [`OldMapData`](#oldmapdata)
+- [Тип `IMapChange`](#тип-imapchange): [`BlockId`](#blockid) · [`Range`](#range)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
 ## Служба `MapEditor`
@@ -240,6 +241,32 @@ readonly OldMapData: IMapChange[] // массив { BlockId, Range }
 **С версии:** ≤1.733 · **Где работает:** только у хозяина
 
 - Только чтение.
+
+## Тип `IMapChange`
+
+Изменение прямоугольной области карты: [`MapChange`](#mapchange) и элементы [`OldMapData`](#oldmapdata).
+
+### Свойства
+
+#### `BlockId`
+
+```ts
+readonly BlockId: number
+```
+
+ID блока. `0` — стирание.
+
+**С версии:** ≤1.733 · **Где работает:** только у хозяина
+
+#### `Range`
+
+```ts
+readonly Range: IndexRange
+```
+
+Область изменения (для массового изменения). Конец `IndexRange` не включается.
+
+**С версии:** ≤1.733 · **Где работает:** только у хозяина
 
 ## Примеры
 

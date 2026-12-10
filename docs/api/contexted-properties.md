@@ -21,6 +21,7 @@
 
 - [Служба `contextedProperties`](#служба-contextedproperties): [`GetContext()`](#getcontext) · [`GetContext(team)`](#getcontextteam) · [`GetContext(player)`](#getcontextplayer)
 - [Контекст `IContextedPropertiesContext`](#контекст-icontextedpropertiescontext): [`MaxHp`](#maxhp) · [`SkinType`](#skintype) · [`InventoryType`](#inventorytype) · [`BuildSpeed`](#buildspeed) · [`StartBlocksCount`](#startblockscount) · [`SeeThroughWalls`](#seethroughwalls) · [`SeeThroughWallsDistance`](#seethroughwallsdistance) · [`SeeThroughWallsOutline`](#seethroughwallsoutline) · [`SeeThroughWallsArrows`](#seethroughwallsarrows)
+- [Перечисления](#перечисления): [`SkinTypes`](#skintypes) · [`InventoryTypes`](#inventorytypes) · [`BuildSpeedTypes`](#buildspeedtypes) · [`SeeThroughWallsTypes`](#seethroughwallstypes)
 - [Внутренняя служба `IPropertiesContextedService`](#внутренняя-служба-ipropertiescontextedservice): [`GetProperty(name)`](#getpropertyname)
 - [Внутреннее свойство `IContextedProperty`](#внутреннее-свойство-icontextedproperty): [`Name`](#name) · [`Value`](#value) · [`HasValue`](#hasvalue) · [`Reset()`](#reset) · [`ResetUp()`](#resetup) · [`OnValue`](#onvalue)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
@@ -220,6 +221,50 @@ readonly SeeThroughWallsArrows: IApiProp<boolean>  // пишите .Value
 **С версии:** 1.800 · **Где работает:** у всех (запись — только у хозяина)
 
 - `false` — только контур.
+
+### Перечисления
+
+Объявлены в [`IContextedPropertiesService.cs`](../../Api/RoomServer/Services/DefaultPropertiesContexted/IContextedPropertiesService.cs). В режиме пишите в `.Value` число из таблицы у свойства.
+
+#### `SkinTypes`
+
+```ts
+enum SkinTypes { Default = 0, Zombie = 1, Prizoner = 2 }
+```
+
+Типы скинов — значения свойства [`SkinType`](#skintype): стандартный скин, зомби, заключённый.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `InventoryTypes`
+
+```ts
+enum InventoryTypes { Default = 0, Zombie = 1 }
+```
+
+Типы инвентаря — значения свойства [`InventoryType`](#inventorytype): стандартный инвентарь, зомби.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `BuildSpeedTypes`
+
+```ts
+enum BuildSpeedTypes { Default = 1, X2 = 2, X3 = 3 }
+```
+
+Скорость строительства — значения свойства [`BuildSpeed`](#buildspeed): по умолчанию, ×2, ×3. Значения `0` нет.
+
+**С версии:** ≤1.733 · **Где работает:** у всех
+
+#### `SeeThroughWallsTypes`
+
+```ts
+enum SeeThroughWallsTypes { Allies = 0, AlliesAndEnemies = 1, Nobody = 2 }
+```
+
+Кого игрок видит сквозь стены — значения свойства [`SeeThroughWalls`](#seethroughwalls): только союзников, союзников и всех остальных, никого.
+
+**С версии:** 1.800 · **Где работает:** у всех
 
 ## Внутренняя служба `IPropertiesContextedService`
 

@@ -1,0 +1,70 @@
+name: Предложить функцию API
+description: Режиму не хватает функции API, или API может сделать это заметно лучше.
+title: "[API] "
+labels: ["api-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Сначала поищите в [справочнике служб](https://github.com/Sokol-Games-GmbH/PixelCombats.PublicApi/blob/main/docs/README.md) и в [известных ошибках](https://github.com/Sokol-Games-GmbH/PixelCombats.PublicApi/blob/main/docs/known-issues.md): возможно, это уже можно сделать.
+        Одна заявка — одно предложение. Имена пишите точно, как в C#-интерфейсах в папке `Api/`.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Что нужно сделать в режиме
+      description: Задача игрока или режима, без слов про реализацию.
+      placeholder: Игрок в зоне лечения должен получать 5 единиц здоровья в секунду.
+    validations:
+      required: true
+  - type: textarea
+    id: why-not-now
+    attributes:
+      label: Почему нельзя сейчас
+      description: Какие функции вы смотрели и чего в них не хватает. Если обход есть, чем он плох.
+    validations:
+      required: true
+  - type: textarea
+    id: functions
+    attributes:
+      label: Предлагаемые функции
+      description: Служба или тип и имя члена, как они будут в C#, и сигнатура так, как её видит JS.
+      render: ts
+      placeholder: |
+        // IInventoryContext (контекст инвентаря: Inventory.GetContext(player))
+        SelectSlot(slot: number): void
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Где работает
+      options:
+        - у всех
+        - только у хозяина
+        - у всех (запись — только у хозяина)
+        - на устройстве, где выполняется код
+        - не знаю
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Совместимость
+      description: Что будет на старом клиенте без этой функции. Если это замена старой функции — какую и как перейти.
+    validations:
+      required: false
+  - type: textarea
+    id: modes
+    attributes:
+      label: Каким режимам поможет
+      description: Какие режимы (ваши или официальные) станут лучше с этой функцией. Необязательно.
+    validations:
+      required: false
+  - type: textarea
+    id: example
+    attributes:
+      label: Пример кода режима
+      description: Короткий кусок, как режим будет вызывать функцию.
+      render: js
+    validations:
+      required: true

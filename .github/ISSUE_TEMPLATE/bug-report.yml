@@ -1,0 +1,45 @@
+name: Сообщить об ошибке API
+description: Функция API работает не так, как описано.
+title: "[Ошибка] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Сначала поищите среди открытых заявок и в [известных ошибках](https://github.com/Sokol-Games-GmbH/PixelCombats.PublicApi/blob/main/docs/known-issues.md). Если заявка уже есть, подпишитесь на неё.
+        Одна заявка — одна ошибка.
+  - type: input
+    id: version
+    attributes:
+      label: Версия игры
+      description: Номер версии клиента Pixel Combats, например 1.800.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Что делали
+      description: По шагам, как повторить ошибку.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Кусок кода режима
+      description: Самый короткий код, на котором видна ошибка.
+      render: js
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Что ожидали
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Что получили
+      description: Что произошло на самом деле. Текст ошибки, если он есть.
+    validations:
+      required: true

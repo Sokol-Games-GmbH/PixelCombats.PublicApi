@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Задать вопрос
+    url: https://github.com/Sokol-Games-GmbH/PixelCombats.PublicApi/discussions/categories/q-a
+    about: Вопросы о том, как написать режим, задавайте в Discussions, категория Q&A.
+  - name: Обсудить идею
+    url: https://github.com/Sokol-Games-GmbH/PixelCombats.PublicApi/discussions/categories/ideas
+    about: Идеи, которые ещё не готовы стать предложением по API.
