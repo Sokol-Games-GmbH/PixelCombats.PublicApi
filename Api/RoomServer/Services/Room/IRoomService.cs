@@ -21,6 +21,7 @@ namespace PixelCombats.Api.RoomServer.Services.Room
 		void Close();
 		/// <summary>
 		/// исполняется ли скрипт у хозяина комнаты (только хозяин может записывать свойства)
+		/// <para>то же, что IsHost; оставлено для совместимости, в новых режимах используйте IsHost</para>
 		/// <para>у клиентов до уровня API 2 свойства нет (undefined)</para>
 		/// </summary>
 		bool IsMasterClient { get; }

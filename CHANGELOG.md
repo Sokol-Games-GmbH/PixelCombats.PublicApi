@@ -24,8 +24,8 @@
   - [`GameMode.ClientApiLevel`](docs/api/game-mode.md#clientapilevel) — уровень API клиента хозяина одним числом; `2` — всё из этого списка;
   - служба [`AreaEffectService`](docs/api/area-effects.md) — зона сама ранит (`DamagePerTick`, `TickSec`), убивает (`Kill`),
     замедляет (`SlowMul`) или не пускает (`Solid`) игроков из `Teams`; `Owner` — кому засчитать урон и фраги;
-  - [`Inventory.Hurt(hp)`](docs/api/inventory.md#hurthp) и [`Hurt(hp, attacker)`](docs/api/inventory.md#hurthp-attacker) — урон из скрипта, до 1000 за вызов,
-    фраг — автору;
+  - [`Inventory.Hurt(hp)`](docs/api/inventory.md#hurthp) и [`Hurt(hp, attacker)`](docs/api/inventory.md#hurthp-attacker) — урон из скрипта, до 1000 за вызов
+    (больше 1000 урезается до 1000 с предупреждением в журнале клиента; `0`, отрицательное, `NaN` — урона нет, тоже с предупреждением), фраг — автору;
   - [`ContextedProperties.MoveSpeedMul`](docs/api/contexted-properties.md#movespeedmul) (0,1…3) и
     [`JumpHeightMul`](docs/api/contexted-properties.md#jumpheightmul) (0,25…4) — скорость и высота прыжка;
   - [`ZombieLook`](docs/api/contexted-properties.md#zombielook), [`PumpLevel`](docs/api/contexted-properties.md#pumplevel),
@@ -34,7 +34,8 @@
   - [`SeeThroughWalls`](docs/api/contexted-properties.md#seethroughwalls) `= 3` (`Enemies`) — только чужих, без своих;
   - [`Spawns.AutoRespawn`](docs/api/spawns.md#autorespawn) — возрождение без кнопки, когда истёк `RespawnTime`;
   - [`BuildBlocksSet.Green`](docs/api/build.md#green) — зелёный набор блоков зомби (ID 5);
-  - [`Room.IsMasterClient`](docs/api/room.md#ismasterclient) — то же значение, что `Room.IsHost`.
+  - [`Room.IsMasterClient`](docs/api/room.md#ismasterclient) — то же значение, что `Room.IsHost`. Устарело: оставлено для
+    совместимости, в новых режимах используйте `Room.IsHost`.
 - Стиль подсказки для одного игрока и уровни сообщений (следующая версия клиента после 1.802). Подробно — в
   [свойствах, которые читает клиент](docs/client-properties.md#hint_style):
   - свойство игрока `hint_style`: главнее стиля комнаты;
