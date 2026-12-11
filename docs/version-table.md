@@ -45,7 +45,7 @@
 | `SeeThroughWalls` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
 | `SeeThroughWallsArrows` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
 | `SeeThroughWallsDistance` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
-| `SeeThroughWallsEnemyArea` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
+| `SeeThroughWallsEnemyArea` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.802 (ещё не вышла) |
 | `SeeThroughWallsOutline` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
 | `ZombieLook` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
 | `ZombieSounds` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
@@ -643,7 +643,7 @@
 | `SeeThroughWalls` | свойство | 1.800 | нет |
 | `SeeThroughWallsArrows` | свойство | 1.800 | нет |
 | `SeeThroughWallsDistance` | свойство | 1.800 | нет |
-| `SeeThroughWallsEnemyArea` | свойство | после 1.802 | нет |
+| `SeeThroughWallsEnemyArea` | свойство | 1.802 (ещё не вышла) | нет |
 | `SeeThroughWallsOutline` | свойство | 1.800 | нет |
 | `SkinType` | свойство | ≤1.733 | да |
 | `StartBlocksCount` | свойство | ≤1.733 | да |
