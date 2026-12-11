@@ -194,6 +194,7 @@
   {"service": "IContextedPropertiesContext", "member": "SeeThroughWalls", "kind": "property", "since": "1.800", "on_1740": false},
   {"service": "IContextedPropertiesContext", "member": "SeeThroughWallsArrows", "kind": "property", "since": "1.800", "on_1740": false},
   {"service": "IContextedPropertiesContext", "member": "SeeThroughWallsDistance", "kind": "property", "since": "1.800", "on_1740": false},
+  {"service": "IContextedPropertiesContext", "member": "SeeThroughWallsEnemyArea", "kind": "property", "since": "1.802", "on_1740": false},
   {"service": "IContextedPropertiesContext", "member": "SeeThroughWallsOutline", "kind": "property", "since": "1.800", "on_1740": false},
   {"service": "IContextedPropertiesContext", "member": "SkinType", "kind": "property", "since": "≤1.733", "on_1740": true},
   {"service": "IContextedPropertiesContext", "member": "StartBlocksCount", "kind": "property", "since": "≤1.733", "on_1740": true},
