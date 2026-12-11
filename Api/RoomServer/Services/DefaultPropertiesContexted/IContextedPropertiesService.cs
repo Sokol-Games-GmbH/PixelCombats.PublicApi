@@ -150,6 +150,25 @@ namespace PixelCombats.Api.RoomServer.Services.DefaultPropertiesContexted
 		/// </summary>
 		IApiProp<bool, IContextedPropertiesContext> SeeThroughWallsArrows { get; }
 		/// <summary>
+		/// имя зоны (AreaService), внутри которой игрок видит чужих сквозь стены — только красным контуром, без стрелки,
+		/// оружия и ника над головой; союзники — как раньше (SeeThroughWalls*). Пустая строка (по умолчанию) — выключено.
+		/// Свойство смотрящего — задаётся комнате, команде или игроку. Чужой — тот, кто не союзник по правилу SeeThroughWalls
+		/// (в комнате с одной командой — все остальные). Боец внутри, если клетка его ног, тела или головы входит в один из
+		/// диапазонов зоны (начало включительно, конец — нет); выходит, когда отошёл от диапазона больше чем на 0,5 м.
+		/// Контур виден на любом расстоянии; SeeThroughWallsDistance, SeeThroughWallsOutline и SeeThroughWallsArrows на таких
+		/// бойцов не действуют. Если чужой и так виден по SeeThroughWalls (AlliesAndEnemies, Enemies) — действует прежнее правило.
+		/// Несуществующая зона или зона без диапазонов — никого. Клиент проверяет 10 раз в секунду, без работы в сети.
+		/// Имя длиннее 64 символов — выключено.
+		/// <para>пример, радар команды: team.ContextedProperties.SeeThroughWallsEnemyArea.Value = "radar_" + team.Id;
+		/// AreaService.Get("radar_" + team.Id).Ranges.Add(tunnel)</para>
+		/// <para>выключить: очистить диапазоны зоны (Ranges.Clear() — работает у любого хозяина) или Reset() свойства</para>
+		/// <para>новый диапазон зоны (например, построен радар) клиент 5 с показывает тонкой рамкой коробки цветом своей команды,
+		/// затем плавно гасит — только тем, у кого это свойство указывает на эту зону (своей команде)</para>
+		/// <para>с версии после 1.802: клиенты до неё ключ пропускают — не падают и чужих не видят; проверяйте
+		/// team.ContextedProperties.SeeThroughWallsEnemyArea !== undefined перед записью</para>
+		/// </summary>
+		IApiProp<string, IContextedPropertiesContext> SeeThroughWallsEnemyArea { get; }
+		/// <summary>
 		/// множитель скорости ходьбы, бега и движения в воздухе своего игрока (по умолчанию 1). Клиент ограничивает 0.1…3
 		/// <para>пример, быстрые зомби: infected.ContextedProperties.MoveSpeedMul.Value = 1.2</para>
 		/// <para>применяется сразу, не ждёт возрождения; замедление зон и отравления умножается поверх</para>
