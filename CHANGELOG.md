@@ -57,6 +57,12 @@
   - [`player.Properties.ClientVersion`](docs/api/properties.md#clientversion) — версия клиента игрока числом после точки (1.741 → `741`), только для чтения; `0`, если неизвестна;
   - [`Players.MinClientVersion`](docs/api/players.md#minclientversion) — самая старая версия клиента среди игроков; `0`, если неизвестна;
   - [`Room.IsHost`](docs/api/room.md#ishost) — `true` у хозяина комнаты.
+- [`ContextedProperties.SeeThroughWallsEnemyArea`](docs/api/contexted-properties.md#seethroughwallsenemyarea) — чужие видны сквозь стены
+  только внутри зоны (версия клиента — следующая после 1.802; у старого хозяина свойства нет — проверяйте `!== undefined`):
+  - значение — имя зоны `AreaService`, свойство смотрящего (комната → команда → игрок); по умолчанию `""` — выключено;
+  - чужой, у которого клетка ног, тела или головы в ящике зоны, виден только красным контуром, на любом расстоянии, без стрелки и ника;
+  - пример — радар команды: `team.ContextedProperties.SeeThroughWallsEnemyArea.Value = "radar_" + team.Id`, ящики туннеля — в зоне `radar_<id>`;
+  - игроки со старым клиентом свойство не знают: не падают и чужих в зоне не видят.
 - Служба [`Interact`](docs/api/interact.md) — кнопка «Использовать» в зоне (версия клиента — следующая после 1.802; у старого
   хозяина службы нет, у игрока со старым клиентом нет кнопки — нужен запасной путь):
   - `Interact.Get(name)` → интерактив: `Area` (где стоять), `Hint` (подсказка у прицела, до 48 символов), `Enable`, событие `OnUse(player)`;

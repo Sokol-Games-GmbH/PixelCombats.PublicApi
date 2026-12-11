@@ -17,11 +17,12 @@
 - Диапазоны значений игра не проверяет. Значение вне списка у `InventoryType` и `BuildSpeed` вызывает ошибки у игроков. Пишите только значения из таблиц ниже.
 - Свойства `SeeThroughWalls*` есть только в клиенте 1.800 и новее. Перед записью проверяйте, что свойство есть.
 - Готовится (клиент после 1.802): `MoveSpeedMul`, `JumpHeightMul`, `ZombieLook`, `PumpLevel`, `ZombieSounds`, наборы зомби-классов `InventoryType` 2–5 и `SeeThroughWalls = 3`. Проверяйте `(GameMode.ClientApiLevel | 0) >= 2` — см. [`ClientApiLevel`](game-mode.md#clientapilevel).
+- Готовится (клиент после 1.802, ещё не в клиенте): `SeeThroughWallsEnemyArea` — чужие видны красным контуром сквозь стены только внутри зоны (радар). Проверяйте `ctx.SeeThroughWallsEnemyArea !== undefined`.
 
 ## Содержание
 
 - [Служба `contextedProperties`](#служба-contextedproperties): [`GetContext()`](#getcontext) · [`GetContext(team)`](#getcontextteam) · [`GetContext(player)`](#getcontextplayer)
-- [Контекст `IContextedPropertiesContext`](#контекст-icontextedpropertiescontext): [`MaxHp`](#maxhp) · [`SkinType`](#skintype) · [`InventoryType`](#inventorytype) · [`BuildSpeed`](#buildspeed) · [`StartBlocksCount`](#startblockscount) · [`SeeThroughWalls`](#seethroughwalls) · [`SeeThroughWallsDistance`](#seethroughwallsdistance) · [`SeeThroughWallsOutline`](#seethroughwallsoutline) · [`SeeThroughWallsArrows`](#seethroughwallsarrows) · [`MoveSpeedMul`](#movespeedmul) · [`JumpHeightMul`](#jumpheightmul) · [`ZombieLook`](#zombielook) · [`PumpLevel`](#pumplevel) · [`ZombieSounds`](#zombiesounds)
+- [Контекст `IContextedPropertiesContext`](#контекст-icontextedpropertiescontext): [`MaxHp`](#maxhp) · [`SkinType`](#skintype) · [`InventoryType`](#inventorytype) · [`BuildSpeed`](#buildspeed) · [`StartBlocksCount`](#startblockscount) · [`SeeThroughWalls`](#seethroughwalls) · [`SeeThroughWallsDistance`](#seethroughwallsdistance) · [`SeeThroughWallsOutline`](#seethroughwallsoutline) · [`SeeThroughWallsArrows`](#seethroughwallsarrows) · [`SeeThroughWallsEnemyArea`](#seethroughwallsenemyarea) · [`MoveSpeedMul`](#movespeedmul) · [`JumpHeightMul`](#jumpheightmul) · [`ZombieLook`](#zombielook) · [`PumpLevel`](#pumplevel) · [`ZombieSounds`](#zombiesounds)
 - [Перечисления](#перечисления): [`SkinTypes`](#skintypes) · [`InventoryTypes`](#inventorytypes) · [`BuildSpeedTypes`](#buildspeedtypes) · [`SeeThroughWallsTypes`](#seethroughwallstypes)
 - [Внутренняя служба `IPropertiesContextedService`](#внутренняя-служба-ipropertiescontextedservice): [`GetProperty(name)`](#getpropertyname)
 - [Внутреннее свойство `IContextedProperty`](#внутреннее-свойство-icontextedproperty): [`Name`](#name) · [`Value`](#value) · [`HasValue`](#hasvalue) · [`Reset()`](#reset) · [`ResetUp()`](#resetup) · [`OnValue`](#onvalue)
@@ -233,6 +234,30 @@ readonly SeeThroughWallsArrows: IApiProp<boolean>  // пишите .Value
 **С версии:** 1.800 · **Где работает:** у всех (запись — только у хозяина)
 
 - `false` — только контур.
+
+#### `SeeThroughWallsEnemyArea`
+
+```ts
+readonly SeeThroughWallsEnemyArea: IApiProp<string>  // имя зоны, пишите .Value
+```
+
+Имя [зоны](areas.md), внутри которой игрок видит чужих сквозь стены. Это свойство **смотрящего**: задайте его тем, кто должен видеть, — комнате, команде или игроку. По умолчанию `""` — выключено, всё как раньше.
+
+**С версии:** после 1.802 (готовится, ещё не в клиенте) · **Где работает:** у всех (запись — только у хозяина)
+
+- Чужой — не союзник по правилу [`SeeThroughWalls`](#seethroughwalls): боец другой команды; в комнате с одной командой — все остальные.
+- Боец внутри зоны, если клетка его ног, тела или головы попадает в один из ящиков зоны ([`IndexRange`](basic-types.md#indexrange): `Start` включительно, `End` — нет). Выходит, когда отошёл от ящика больше чем на 0,5 м, — на границе контур не мигает.
+- Вид: только красный контур сквозь стены, на любом расстоянии внутри зоны. Стрелки, оружия и ника над головой нет. [`SeeThroughWallsDistance`](#seethroughwallsdistance), [`SeeThroughWallsOutline`](#seethroughwallsoutline) и [`SeeThroughWallsArrows`](#seethroughwallsarrows) на таких бойцов не действуют.
+- Союзников свойство не меняет. Если чужой и так виден по `SeeThroughWalls` `= 1` или `= 3`, действует прежнее правило.
+- `""`, `null` и имя длиннее 64 символов — выключено. Зоны с таким именем нет или в ней нет ящиков — никого не видно.
+- Кто внутри, проверяет клиент смотрящего (10 раз в секунду). Пока бойцы ходят, режим ничего не пишет: свойство задаётся один раз, ящики меняются только вместе с зоной.
+- Выключить показ: `Reset()` свойства или убрать ящики зоны (`Ranges.Clear()`, `Ranges.Remove(range)`).
+
+> [!WARNING]
+> У старых клиентов свойства нет. Проверяйте `ctx.SeeThroughWallsEnemyArea !== undefined` перед записью — проверка видит API хозяина комнаты. Нет свойства — не заменяйте его на `SeeThroughWalls = 1`: так видны все чужие на всей карте, со стрелками и никами. Лучше объясните игрокам, что функция работает в новой версии игры.
+
+> [!NOTE]
+> Игрок со старым клиентом свойство не знает: ошибки у него нет, чужих в зоне он не видит. Готовится, в комнате ещё не проверено.
 
 #### `MoveSpeedMul`
 
@@ -505,6 +530,30 @@ if (zp.SeeThroughWalls) {
 ```
 
 ```js
+// радар команды: чужие в «туннеле» 30×11×11 перед радаром видны красным контуром сквозь стены.
+// Готовится: только у хозяина, у которого есть SeeThroughWallsEnemyArea.
+import { AreaService } from 'pixel_combats/room';
+import { IndexRange } from 'pixel_combats/basic';
+
+// x, y, z — клетка центра радара; туннель идёт вдоль +z
+function radarOn(team, x, y, z) {
+    const cp = team.ContextedProperties;
+    if (cp.SeeThroughWallsEnemyArea === undefined) return false; // старый хозяин: объясните игрокам, не включайте SeeThroughWalls = 1
+    const area = AreaService.Get('radar_' + team.Id);
+    area.Ranges.Clear();
+    area.Ranges.Add(new IndexRange(x - 5, Math.max(0, y - 5), z + 1, x + 6, y + 6, z + 31));
+    cp.SeeThroughWallsEnemyArea.Value = 'radar_' + team.Id;
+    return true;
+}
+
+function radarOff(team) {
+    AreaService.Get('radar_' + team.Id).Ranges.Clear(); // работает у хозяина любой версии
+    const cp = team.ContextedProperties;
+    if (cp.SeeThroughWallsEnemyArea !== undefined) cp.SeeThroughWallsEnemyArea.Reset();
+}
+```
+
+```js
 // один игрок-«босс»: свой максимум здоровья поверх команды
 function makeBoss(player) {
     player.ContextedProperties.MaxHp.Value = 1000;
@@ -538,6 +587,7 @@ function makeJumper(player) {
 - Порядок настройки: сначала комната, потом команды, потом отдельные игроки.
 - У флагов [Inventory](inventory.md) и `RespawnTime` в [Spawns](spawns.md) запись значения, которое и так приходит сверху, может не сохраниться на нижнем уровне. Если потом поменять верхний уровень, нижний поменяется вместе с ним. Меняете комнату посреди игры — задайте переопределения команд и игроков заново.
 - Проверка `if (ctx.SeeThroughWalls)` видит API хозяина комнаты. Игрок на старом клиенте новое свойство просто не знает: подсветки у него не будет, ошибки тоже.
+- `SeeThroughWallsEnemyArea` хранит только имя зоны. Какие клетки «внутри», задают ящики самой зоны: поменяли ящики — поменялся показ, свойство писать заново не нужно.
 - Смена `InventoryType` пересобирает инвентарь: патроны возвращаются к стартовым.
 - Множители скорости и прыжка (`MoveSpeedMul`, `JumpHeightMul`) готовятся в клиенте после 1.802. Множителей гравитации и урона в API нет.
 - `ClientApiLevel` и проверки `!== undefined` говорят об API хозяина. Игрок со старым клиентом новые свойства не знает: у него обычная скорость, прыжок, облик и звуки.

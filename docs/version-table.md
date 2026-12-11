@@ -5,7 +5,7 @@
 Здесь видно, с какой версии клиента Pixel Combats работает каждый член API режимов
 и есть ли он у игроков на старых версиях 1.740/1.741.
 
-Всего строк: 605. Новых (нет в 1.740/1.741): 42.
+Всего строк: 606. Новых (нет в 1.740/1.741): 43.
 
 ## Как читать
 
@@ -45,6 +45,7 @@
 | `SeeThroughWalls` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
 | `SeeThroughWallsArrows` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
 | `SeeThroughWallsDistance` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
+| `SeeThroughWallsEnemyArea` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
 | `SeeThroughWallsOutline` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
 | `ZombieLook` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
 | `ZombieSounds` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
@@ -642,6 +643,7 @@
 | `SeeThroughWalls` | свойство | 1.800 | нет |
 | `SeeThroughWallsArrows` | свойство | 1.800 | нет |
 | `SeeThroughWallsDistance` | свойство | 1.800 | нет |
+| `SeeThroughWallsEnemyArea` | свойство | после 1.802 | нет |
 | `SeeThroughWallsOutline` | свойство | 1.800 | нет |
 | `SkinType` | свойство | ≤1.733 | да |
 | `StartBlocksCount` | свойство | ≤1.733 | да |
