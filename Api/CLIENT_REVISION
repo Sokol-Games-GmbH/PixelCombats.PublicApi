@@ -1,6 +1,6 @@
 # Api/ скопирован из клиента Pixel Combats скриптом tools/sync_api.py. Руками не править.
 # Проверка: python -I -X utf8 tools/sync_api.py --verify-stamp
-client_commit: 5340cc43659b1d8713263e007b0571bad9d37b66
+client_commit: c63c20c2770ffdde55e087ad5f8f798bbc0e2788
 client_version: 1.802
 files:
 8d8dc64fff41161023dd5c18913605428d3d9879612da40917a4f86d75fc70cc  Basic/ILogService.cs
@@ -90,7 +90,7 @@ b143f9630ba10816e9b2df5cd1be9ef55ba269922e25790e91dae5b84c392036  RoomServer/Ser
 30f5c634aba9021265d3e068d2d6e018ec1516d5264971d29d938aa3d89092c9  RoomServer/Services/Spawn/SpawnPoint.cs
 90175a4fe0938828eab633c9a1b280650ab435170bbeb37d74042771cceff179  RoomServer/Services/Teams/ITeamApi.cs
 ec42646e1525e2f795d7126161592065c80fcb58a063d9a19e7c5bd94348710c  RoomServer/Services/Teams/ITeamsService.cs
-87d3b031a4b41c29f49c61718898107157cf3f7f5f8ac536ff2c7143d81404ce  RoomServer/Services/TeamsBalancer/ITeamsBalancerService.cs
+cdb4b2658e0e4a51dc482617bb029c92a93342297bd669851328ae7c924962d4  RoomServer/Services/TeamsBalancer/ITeamsBalancerService.cs
 58b235b280a92cd8e20ac266e9c0ce7663f9b11952040d9345ab37e341a6875f  RoomServer/Services/Timers/ITimerApi.cs
 61abcabc6881d989704144d2ea3c6f2b12a59a64513129bb32792183c9d1c088  RoomServer/Services/Timers/ITimersService.cs
 096725d40c1cf6c17637098b09d12dea391adc62de8c882ab32b5ac29fe21c1b  RoomServer/Services/Ui/IScoreInformatorService.cs
