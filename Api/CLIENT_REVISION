@@ -1,6 +1,6 @@
 # Api/ скопирован из клиента Pixel Combats скриптом tools/sync_api.py. Руками не править.
 # Проверка: python -I -X utf8 tools/sync_api.py --verify-stamp
-client_commit: c1003a97bc45a200eb061ec5fbb663492091334c
+client_commit: 887db36234f8245c9a15fba207d56fb18facd6d2
 client_version: 1.805
 files:
 8d8dc64fff41161023dd5c18913605428d3d9879612da40917a4f86d75fc70cc  Basic/ILogService.cs
@@ -56,7 +56,7 @@ bf3287c2fbdd112960eb1db38374496f2538a404c8c5c1887e139f933f9d9706  RoomServer/Ser
 5607c36259709e503517587f0649c70dd263f8d1f6cb53d1b35ca3f6dfa8282d  RoomServer/Services/Build/IMapChangeDetails.cs
 ae4f3f8cb60d31a884dc82227469087652f87487f758e0d6657e6c3bd97eda1c  RoomServer/Services/Damage/IDamageService.cs
 41867f27eddf27ac9f97d606c297c0491d88287070f059cef65211da9dcb19d5  RoomServer/Services/Damage/IHitData.cs
-31f45d4330836d33142efdf3697e9d3391c254c21e129f463e16d97df6940e4d  RoomServer/Services/DefaultPropertiesContexted/IContextedPropertiesService.cs
+727c9bde3f4a280f19a5d2b6ed5f2734cc7cf7409ce942353999906f2ee8bc23  RoomServer/Services/DefaultPropertiesContexted/IContextedPropertiesService.cs
 9687e085a6d95f5d62cafe7018ee3d6c17ee0f45d38f64f7700e6baad67ba6d2  RoomServer/Services/Game/IGameService.cs
 60b223e74a9e297951452a251cc98e4edeb80a7d204ec31a2f6e4082515fa36d  RoomServer/Services/GameMode/IGameModeService.cs
 b04981690a754b3ac75032b4a9a5f401258ff8f7af872eae038d83077a130339  RoomServer/Services/Interact/IInteractService.cs
