@@ -194,6 +194,14 @@ namespace PixelCombats.Api.RoomServer.Services.DefaultPropertiesContexted
 		/// </summary>
 		IApiProp<int, IContextedPropertiesContext> PumpLevel { get; }
 		/// <summary>
+		/// максимальная длина сообщения чата комнаты, которое может отправить игрок этого контекста (игрок → команда → комната)
+		/// <para>по умолчанию 50; допустимо 20–140, значения вне диапазона приводятся к ближайшей границе</para>
+		/// <para>в ленте над боем длинное сообщение показывается в 2 строки с «…», целиком — в окне «Чат комнаты»</para>
+		/// <para>пример для комнаты: <c>ContextedProperties.GetContext().ChatMaxLength.Value = 140</c></para>
+		/// <para>с версии клиента 1.805</para>
+		/// </summary>
+		IApiProp<int, IContextedPropertiesContext> ChatMaxLength { get; }
+		/// <summary>
 		/// звуки зомби для других игроков (по умолчанию нет): хрип при беге, редкие стоны, рык при атаке.
 		/// Переход false → true у живого игрока — вой заражения, слышен всем
 		/// <para>клиенты до этого свойства его не знают: в режиме проверяйте, что свойство есть, перед записью</para>

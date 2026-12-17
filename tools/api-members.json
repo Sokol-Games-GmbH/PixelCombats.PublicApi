@@ -186,6 +186,7 @@
   {"service": "IBuildContext", "member": "RenameMapEnable", "kind": "property", "since": "≤1.733", "on_1740": true},
   {"service": "IBuildContext", "member": "SetSkyEnable", "kind": "property", "since": "≤1.733", "on_1740": true},
   {"service": "IContextedPropertiesContext", "member": "BuildSpeed", "kind": "property", "since": "≤1.733", "on_1740": true},
+  {"service": "IContextedPropertiesContext", "member": "ChatMaxLength", "kind": "property", "since": "1.805", "on_1740": false},
   {"service": "IContextedPropertiesContext", "member": "InventoryType", "kind": "property", "since": "≤1.733", "on_1740": true},
   {"service": "IContextedPropertiesContext", "member": "JumpHeightMul", "kind": "property", "since": "после 1.802", "on_1740": false},
   {"service": "IContextedPropertiesContext", "member": "MaxHp", "kind": "property", "since": "≤1.733", "on_1740": true},

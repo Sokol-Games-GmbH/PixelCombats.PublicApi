@@ -5,7 +5,7 @@
 Здесь видно, с какой версии клиента Pixel Combats работает каждый член API режимов
 и есть ли он у игроков на старых версиях 1.740/1.741.
 
-Всего строк: 606. Новых (нет в 1.740/1.741): 43.
+Всего строк: 607. Новых (нет в 1.740/1.741): 44.
 
 ## Как читать
 
@@ -39,6 +39,7 @@
 | `Solid` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
 | `Teams` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
 | `TickSec` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
+| `ChatMaxLength` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.805 |
 | `JumpHeightMul` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
 | `MoveSpeedMul` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
 | `PumpLevel` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
@@ -635,6 +636,7 @@
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `BuildSpeed` | свойство | ≤1.733 | да |
+| `ChatMaxLength` | свойство | 1.805 | нет |
 | `InventoryType` | свойство | ≤1.733 | да |
 | `JumpHeightMul` | свойство | после 1.802 | нет |
 | `MaxHp` | свойство | ≤1.733 | да |

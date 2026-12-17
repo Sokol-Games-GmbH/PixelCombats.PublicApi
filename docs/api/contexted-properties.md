@@ -14,7 +14,7 @@
 - Три контекста: комната `contextedProperties.GetContext()`, команда `team.ContextedProperties`, игрок `player.ContextedProperties`. Игрок берёт значение со своего уровня, если не задано — с команды, потом с комнаты, потом значение по умолчанию.
 - Все свойства — [`IApiProp`](properties.md#свойство-с-наследованием-iapiprop): читайте и пишите `.Value`, сбрасывайте `Reset()`.
 - Значения перечислений передавайте числами: `SkinType.Value = 1`.
-- Диапазоны значений игра не проверяет. Значение вне списка у `InventoryType` и `BuildSpeed` вызывает ошибки у игроков. Пишите только значения из таблиц ниже.
+- Не все свойства проверяют диапазоны. Значение вне списка у `InventoryType` и `BuildSpeed` вызывает ошибки у игроков. Пишите только значения из таблиц ниже.
 - Свойства `SeeThroughWalls*` есть только в клиенте 1.800 и новее. Перед записью проверяйте, что свойство есть.
 - Готовится (клиент после 1.802): `MoveSpeedMul`, `JumpHeightMul`, `ZombieLook`, `PumpLevel`, `ZombieSounds`, наборы зомби-классов `InventoryType` 2–5 и `SeeThroughWalls = 3`. Проверяйте `(GameMode.ClientApiLevel | 0) >= 2` — см. [`ClientApiLevel`](game-mode.md#clientapilevel).
 - С 1.802 (ещё не вышла): `SeeThroughWallsEnemyArea` — чужие видны красным контуром сквозь стены только внутри зоны (радар). Проверяйте `ctx.SeeThroughWallsEnemyArea !== undefined`.
@@ -22,7 +22,7 @@
 ## Содержание
 
 - [Служба `contextedProperties`](#служба-contextedproperties): [`GetContext()`](#getcontext) · [`GetContext(team)`](#getcontextteam) · [`GetContext(player)`](#getcontextplayer)
-- [Контекст `IContextedPropertiesContext`](#контекст-icontextedpropertiescontext): [`MaxHp`](#maxhp) · [`SkinType`](#skintype) · [`InventoryType`](#inventorytype) · [`BuildSpeed`](#buildspeed) · [`StartBlocksCount`](#startblockscount) · [`SeeThroughWalls`](#seethroughwalls) · [`SeeThroughWallsDistance`](#seethroughwallsdistance) · [`SeeThroughWallsOutline`](#seethroughwallsoutline) · [`SeeThroughWallsArrows`](#seethroughwallsarrows) · [`SeeThroughWallsEnemyArea`](#seethroughwallsenemyarea) · [`MoveSpeedMul`](#movespeedmul) · [`JumpHeightMul`](#jumpheightmul) · [`ZombieLook`](#zombielook) · [`PumpLevel`](#pumplevel) · [`ZombieSounds`](#zombiesounds)
+- [Контекст `IContextedPropertiesContext`](#контекст-icontextedpropertiescontext): [`MaxHp`](#maxhp) · [`SkinType`](#skintype) · [`InventoryType`](#inventorytype) · [`BuildSpeed`](#buildspeed) · [`StartBlocksCount`](#startblockscount) · [`SeeThroughWalls`](#seethroughwalls) · [`SeeThroughWallsDistance`](#seethroughwallsdistance) · [`SeeThroughWallsOutline`](#seethroughwallsoutline) · [`SeeThroughWallsArrows`](#seethroughwallsarrows) · [`SeeThroughWallsEnemyArea`](#seethroughwallsenemyarea) · [`MoveSpeedMul`](#movespeedmul) · [`JumpHeightMul`](#jumpheightmul) · [`ZombieLook`](#zombielook) · [`PumpLevel`](#pumplevel) · [`ChatMaxLength`](#chatmaxlength) · [`ZombieSounds`](#zombiesounds)
 - [Перечисления](#перечисления): [`SkinTypes`](#skintypes) · [`InventoryTypes`](#inventorytypes) · [`BuildSpeedTypes`](#buildspeedtypes) · [`SeeThroughWallsTypes`](#seethroughwallstypes)
 - [Внутренняя служба `IPropertiesContextedService`](#внутренняя-служба-ipropertiescontextedservice): [`GetProperty(name)`](#getpropertyname)
 - [Внутреннее свойство `IContextedProperty`](#внутреннее-свойство-icontextedproperty): [`Name`](#name) · [`Value`](#value) · [`HasValue`](#hasvalue) · [`Reset()`](#reset) · [`ResetUp()`](#resetup) · [`OnValue`](#onvalue)
@@ -340,6 +340,23 @@ readonly PumpLevel: IApiProp<number>  // пишите .Value
 > [!WARNING]
 > У старых клиентов свойства нет. Проверяйте `ctx.PumpLevel !== undefined` перед записью.
 
+#### `ChatMaxLength`
+
+```ts
+readonly ChatMaxLength: IApiProp<number>  // пишите .Value
+```
+
+Максимальная длина сообщения, которое игрок может отправить в чат комнаты. Клиент отправителя берёт настройку игрока, затем команды, затем комнаты. Если настройка не задана, предел — 50 знаков.
+
+**С версии:** 1.805 (номер в ветке разработки; в выпущенной сборке 1.805 свойства нет) · **Где работает:** у всех (запись — только у хозяина)
+
+- Допустимы целые значения от 20 до 140. Меньше 20 считается как 20, больше 140 — как 140.
+- В ленте над боем сообщение занимает не больше двух строк вместе с ником. Если текст не помещается, в ленте появится «…», а в окне «Чат комнаты» сообщение видно целиком.
+- Пауза между отправками остаётся прежней: 3 секунды.
+
+> [!WARNING]
+> У старых клиентов свойства нет, и они по-прежнему отправляют не больше 50 знаков. Проверяйте `ctx.ChatMaxLength !== undefined` перед записью.
+
 #### `ZombieSounds`
 
 ```ts
@@ -581,6 +598,14 @@ function makeJumper(player) {
     cp.MoveSpeedMul.Value = 1.1;
     cp.ZombieSounds.Value = true;   // вой заражения при переходе false → true
 }
+```
+
+```js
+// мирный режим-строитель: разрешить сообщения до 140 знаков во всей комнате
+import { contextedProperties } from 'pixel_combats/room';
+
+const props = contextedProperties.GetContext();
+if (props.ChatMaxLength !== undefined) props.ChatMaxLength.Value = 140;
 ```
 
 ## Подводные камни
