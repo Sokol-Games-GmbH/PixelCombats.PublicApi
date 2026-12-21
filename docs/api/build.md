@@ -491,6 +491,7 @@ player.Build.FlyEnable.Reset();
 
 ## См. также
 
+- [Окна инструментов в комнате](../room-tools.md) — что видит строитель: консоль, преассеты, сохранение карты
 - [MapEditor](map-editor.md) — ставить и читать блоки
 - [BreackGraph](breack-graph.md) — ломкость блоков
 - [Команды](teams.md)
