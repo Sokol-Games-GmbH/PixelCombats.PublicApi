@@ -17,7 +17,7 @@ namespace PixelCombats.Api.RoomServer
 	/// API для работы с комнатой
 	/// </summary>
 	[ScriptObject("room", ScriptModuleNames.ROOM_API)]
-	public interface IRoomApi : IPopups // todo упразднить попуп перенести в отдельный объект
+	public interface IRoomApi : IPopups
 	{
 		/// <summary>
 		/// включает или выключает в комнате возможность отправки всплывающих сообщений

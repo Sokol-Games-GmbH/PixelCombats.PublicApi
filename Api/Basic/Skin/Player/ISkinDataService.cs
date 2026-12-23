@@ -5,7 +5,6 @@ namespace PixelCombats.Api.Basic.Skin.Player
 	/// <summary>
 	/// данные по скинам
 	/// </summary>
-	/// todo это дело упразднить после того, как сделаем отработку цветов команды на скинах
 	public interface ISkinDataService
 	{
 		/// <summary>
