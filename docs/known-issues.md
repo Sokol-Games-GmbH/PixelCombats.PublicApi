@@ -184,12 +184,23 @@ if (typeof inventory.SelectSlot === "function") {
 
 **Где:** [Properties](api/properties.md).
 
-**Как обойти:** храните строку: `JSON.stringify(obj)` и `JSON.parse(text)`.
+**Как обойти:**
 
-```js
-prop.Value = JSON.stringify(obj);
-const data = JSON.parse(prop.Value);
-```
+- Список чисел или строк запишите массивом. Массив доходит до всех, JSON не нужен:
+
+  ```js
+  prop.Value = [10, 20, 30];
+  const second = prop.Value[1]; // 20
+  ```
+
+- Объект с полями храните строкой:
+
+  ```js
+  prop.Value = JSON.stringify(obj);
+  const data = JSON.parse(prop.Value);
+  ```
+
+Массив с объектами внутри (`[{ a: 1 }]`) тоже не дойдёт. Как читать и менять массив, что выбрать для больших данных — в разделе [массивы в свойстве](api/properties.md#массивы-в-свойстве).
 
 **Статус:** не исправлено.
 
