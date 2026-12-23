@@ -178,6 +178,8 @@ export function button(name, use, door, blockId) {
 // button('gate', new IndexRange(10, 5, 10, 11, 6, 11), new IndexRange(12, 5, 10, 13, 8, 13), 1);
 ```
 
+Готовый пакет режима, где кнопки и проёмы задаются только тегами и именами зон карты (без координат), с состоянием двери в свойстве комнаты и запасным путём для старого хозяина: [Examples/tag-doors](../../Examples/tag-doors/README.md).
+
 > [!NOTE]
 > Что делает `import { Interact } from 'pixel_combats/room'` у хозяина со старым клиентом (ошибка импорта или `undefined`), не проверено. Поэтому пример берёт службу через `import * as`.
 
@@ -194,4 +196,5 @@ export function button(name, use, door, blockId) {
 - [AreaService](areas.md) — зоны и ящики
 - [AreaPlayerTriggerService](area-triggers.md) — вход и выход из зоны (запасной путь)
 - [MapEditor](map-editor.md) — `SetBlockRange` для дверей
+- [Пример «двери по тегам»](../../Examples/tag-doors/README.md) — готовый пакет режима
 - [Совместимость](../concepts/compatibility.md) — проверка новых функций в режиме
