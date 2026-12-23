@@ -87,7 +87,7 @@
 
 ### События на хозяине приходят дважды
 
-**Что происходит:** у хозяина комнаты обработчики `OnValue` у свойств, `AreaService.OnArea`, `IArea.OnData`, `IPlayerTrigger.OnData`,
+**Что происходит:** у хозяина комнаты обработчики `OnValue` у настроек служб и у свойств с [массивом](api/properties.md#массивы-в-свойстве), `AreaService.OnArea`, `IArea.OnData`, `IPlayerTrigger.OnData`,
 `TimersContext.OnRestart`, `Game.OnGameOver` срабатывают два раза на одну запись.
 
 **Где:** [Properties](api/properties.md), [AreaService](api/areas.md), [AreaPlayerTriggerService](api/area-triggers.md), [Timers](api/timers.md), [Game](api/game.md).
@@ -178,29 +178,21 @@ if (typeof inventory.SelectSlot === "function") {
 ### Объект JS в свойстве не сохраняется
 
 > [!WARNING]
-> Другие клиенты молча не получают значение.
+> Обработчик обрывается на этой строке: код после неё не выполнится. `try`/`catch` в JS эту ошибку не ловит.
 
-**Что происходит:** запись объекта в `Value` не доходит до других клиентов.
+**Что происходит:** запись объекта `{...}` или массива с объектами в `Value` падает с ошибкой у хозяина. Значение не меняется ни у кого.
 
 **Где:** [Properties](api/properties.md).
 
-**Как обойти:**
+**Как обойти:** список чисел или строк запишите массивом, объект — строкой JSON. Как хранить сложные данные без JSON — в разделе [массивы в свойстве](api/properties.md#массивы-в-свойстве).
 
-- Список чисел или строк запишите массивом. Массив доходит до всех, JSON не нужен:
+```js
+list.Value = [10, 20, 30];
+const second = list.Value[1]; // 20
 
-  ```js
-  prop.Value = [10, 20, 30];
-  const second = prop.Value[1]; // 20
-  ```
-
-- Объект с полями храните строкой:
-
-  ```js
-  prop.Value = JSON.stringify(obj);
-  const data = JSON.parse(prop.Value);
-  ```
-
-Массив с объектами внутри (`[{ a: 1 }]`) тоже не дойдёт. Как читать и менять массив, что выбрать для больших данных — в разделе [массивы в свойстве](api/properties.md#массивы-в-свойстве).
+config.Value = JSON.stringify(obj);
+const data = JSON.parse(config.Value);
+```
 
 **Статус:** не исправлено.
 
