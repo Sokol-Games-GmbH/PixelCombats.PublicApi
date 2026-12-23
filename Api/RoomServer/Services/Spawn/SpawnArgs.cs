@@ -7,7 +7,7 @@ namespace PixelCombats.Api.RoomServer.Services.Spawn
 	/// аргументы спавна игрока
 	/// </summary>
 	[Serializable]
-	public struct SpawnArgs // todo удалить
+	public struct SpawnArgs
 	{
 		/// <summary>
 		/// если задано, то будет учитывать <see cref="ISpawnContext.Enable"/>

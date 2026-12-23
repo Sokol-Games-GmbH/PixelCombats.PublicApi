@@ -37,7 +37,7 @@ from pathlib import Path
 
 SRC_PREFIX = "Assets/PixelCombats/Api/"
 SKIP_DIRS = {"bin", "obj"}
-SKIP_NAMES = {"AssemblyReference.cs", "link.xml"}
+SKIP_NAMES = {"AssemblyReference.cs", "link.xml", "ScriptCallGuard.cs"}
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEST = REPO_ROOT / "Api"

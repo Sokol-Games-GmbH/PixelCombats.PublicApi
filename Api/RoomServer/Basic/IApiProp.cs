@@ -22,7 +22,7 @@ namespace PixelCombats.Api.RoomServer.Basic
 		/// </summary>
 		Type ValueType { get; }
 
-		void SetValueInternal(object obj); // todo вырезать
+		void SetValueInternal(object obj); // служебный метод, режимам не нужен
 
 		/// <summary>
 		/// добавляет слушателя изменения события

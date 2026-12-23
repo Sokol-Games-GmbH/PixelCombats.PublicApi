@@ -30,7 +30,7 @@ namespace PixelCombats.Api.RoomServer.Basic
 		public TRes Invoke(T1 param1)
 		{
 			if (FuncObj != null) {
-				// вызов JS через ScriptCallGuard: ошибка обработчика — лог и default, а не исключение в код игры
+				// ошибка обработчика — лог и default, а не исключение в код игры
 				if (!ScriptCallGuard.TryCall<object, object>(FuncObj, param1, true, "ApiFunc", out var obj)) return default;
 				if (obj?.GetType() == typeof(double)) {
 					var resDouble = (double) obj;

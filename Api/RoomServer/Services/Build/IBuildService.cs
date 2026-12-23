@@ -43,7 +43,7 @@ namespace PixelCombats.Api.RoomServer.Services.Build
 		/// <summary>
 		/// длина балки
 		/// <para>по умолчанию 10</para>
-		/// <para>todo не реализовано</para>
+		/// <para>не реализовано: значение ни на что не влияет</para>
 		/// </summary>
 		IApiProp<int, IBuildContext> BalkLen { get; }
 		/// <summary>

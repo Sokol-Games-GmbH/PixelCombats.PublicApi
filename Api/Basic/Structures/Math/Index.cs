@@ -10,7 +10,7 @@ namespace PixelCombats.Api.Basic.Structures.Math
 	[Serializable]
 	[ScriptAllowed]
 	[ScriptType("Index", ScriptModuleNames.BASIC)]
-	public struct Index : IComparable<Index> // todo сделать общую математическую библиотеку и вынести это туда
+	public struct Index : IComparable<Index>
 	{
 		/// <summary>
 		/// координата X
