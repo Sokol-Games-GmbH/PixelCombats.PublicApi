@@ -179,7 +179,7 @@ export function button(name, use, door, blockId) {
 ```
 
 > [!NOTE]
-> Что делает `import { Interact } from 'pixel_combats/room'` у хозяина со старым клиентом (ошибка импорта или `undefined`), не проверено. Поэтому пример берёт службу через `import * as`.
+> У хозяина со старым клиентом `import { Interact } from 'pixel_combats/room'` может дать ошибку импорта или `undefined`. Поэтому пример берёт службу через `import * as`.
 
 ## Подводные камни
 
