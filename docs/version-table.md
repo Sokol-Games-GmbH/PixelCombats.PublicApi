@@ -15,57 +15,57 @@
 - Версия выше 1.741 — член новый. Проверяйте его наличие в коде режима и поднимайте
   `StartClientVersion`. Как это делать, смотрите в [совместимости](concepts/compatibility.md).
 - `StartClientVersion` в `gamemode.json` — число после точки: для 1.800 это `800`.
-- Версия 1.802 на момент составления таблицы ещё не вышла в магазине.
+- Версия 1.806 на момент составления таблицы ещё не вышла в магазине.
 - Имена членов пишите точно как здесь: регистр букв важен.
 
 ## Новые члены (нет в 1.740/1.741)
 
 | Член | Служба | Вид | С версии |
 |---|---|---|---|
-| `All` | [AreaEffectService](#areaeffectservice) | свойство | после 1.802 |
-| `Get` | [AreaEffectService](#areaeffectservice) | метод | после 1.802 |
-| `OnEffect` | [AreaEffectService](#areaeffectservice) | событие | после 1.802 |
-| `Green` | [BuildBlocksSet](#buildblocksset) | свойство | после 1.802 |
+| `All` | [AreaEffectService](#areaeffectservice) | свойство | 1.805 |
+| `Get` | [AreaEffectService](#areaeffectservice) | метод | 1.805 |
+| `OnEffect` | [AreaEffectService](#areaeffectservice) | событие | 1.805 |
+| `Green` | [BuildBlocksSet](#buildblocksset) | свойство | 1.805 |
 | `SeeThroughWallsTypes` | [contextedProperties](#contextedproperties) | перечисление | 1.800 |
-| `ClientApiLevel` | [GameMode](#gamemode) | свойство | после 1.802 |
-| `Area` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
-| `DamagePerTick` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
-| `Enable` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
-| `Kill` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
-| `Name` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
-| `OnData` | [IAreaEffect](#iareaeffect) | событие | после 1.802 |
-| `Owner` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
-| `SlowMul` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
-| `Solid` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
-| `Teams` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
-| `TickSec` | [IAreaEffect](#iareaeffect) | свойство | после 1.802 |
-| `ChatMaxLength` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.806 |
-| `JumpHeightMul` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
-| `MoveSpeedMul` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
-| `PumpLevel` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
+| `ClientApiLevel` | [GameMode](#gamemode) | свойство | 1.805 |
+| `Area` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
+| `DamagePerTick` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
+| `Enable` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
+| `Kill` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
+| `Name` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
+| `OnData` | [IAreaEffect](#iareaeffect) | событие | 1.805 |
+| `Owner` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
+| `SlowMul` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
+| `Solid` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
+| `Teams` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
+| `TickSec` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
+| `ChatMaxLength` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.806 (ещё не вышла) |
+| `JumpHeightMul` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.805 |
+| `MoveSpeedMul` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.805 |
+| `PumpLevel` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.805 |
 | `SeeThroughWalls` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
 | `SeeThroughWallsArrows` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
 | `SeeThroughWallsDistance` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
-| `SeeThroughWallsEnemyArea` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.802 (ещё не вышла) |
+| `SeeThroughWallsEnemyArea` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.805 |
 | `SeeThroughWallsOutline` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.800 |
-| `ZombieLook` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
-| `ZombieSounds` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | после 1.802 |
-| `Area` | [IInteractable](#iinteractable) | свойство | после 1.802 |
-| `Enable` | [IInteractable](#iinteractable) | свойство | после 1.802 |
-| `Hint` | [IInteractable](#iinteractable) | свойство | после 1.802 |
-| `Name` | [IInteractable](#iinteractable) | свойство | после 1.802 |
-| `OnUse` | [IInteractable](#iinteractable) | событие | после 1.802 |
-| `Hurt` | [IInventoryContext](#iinventorycontext) | метод | после 1.802 |
+| `ZombieLook` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.805 |
+| `ZombieSounds` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.805 |
+| `Area` | [IInteractable](#iinteractable) | свойство | 1.805 |
+| `Enable` | [IInteractable](#iinteractable) | свойство | 1.805 |
+| `Hint` | [IInteractable](#iinteractable) | свойство | 1.805 |
+| `Name` | [IInteractable](#iinteractable) | свойство | 1.805 |
+| `OnUse` | [IInteractable](#iinteractable) | событие | 1.805 |
+| `Hurt` | [IInventoryContext](#iinventorycontext) | метод | 1.805 |
 | `RestoreHealth` | [IInventoryContext](#iinventorycontext) | метод | 1.800 |
 | `SelectSlot` | [IInventoryContext](#iinventorycontext) | метод | 1.742 |
-| `Get` | [Interact](#interact) | метод | после 1.802 |
-| `OnUse` | [Interact](#interact) | событие | после 1.802 |
-| `ClientVersion` | [IPlayerPropertiesContext](#iplayerpropertiescontext) | свойство | после 1.802 |
-| `AutoRespawn` | [ISpawnContext](#ispawncontext) | свойство | после 1.802 |
-| `Weight` | [LeaderBoardPlayerItem](#leaderboardplayeritem) | поле | после 1.802 |
-| `MinClientVersion` | [Players](#players) | свойство | после 1.802 |
-| `IsHost` | [Room](#room) | свойство | после 1.802 |
-| `IsMasterClient` | [Room](#room) | свойство | после 1.802 |
+| `Get` | [Interact](#interact) | метод | 1.805 |
+| `OnUse` | [Interact](#interact) | событие | 1.805 |
+| `ClientVersion` | [IPlayerPropertiesContext](#iplayerpropertiescontext) | свойство | 1.805 |
+| `AutoRespawn` | [ISpawnContext](#ispawncontext) | свойство | 1.805 |
+| `Weight` | [LeaderBoardPlayerItem](#leaderboardplayeritem) | поле | 1.805 |
+| `MinClientVersion` | [Players](#players) | свойство | 1.805 |
+| `IsHost` | [Room](#room) | свойство | 1.805 |
+| `IsMasterClient` | [Room](#room) | свойство | 1.805 |
 
 ## Содержание
 
@@ -236,9 +236,9 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `All` | свойство | после 1.802 | нет |
-| `Get` | метод | после 1.802 | нет |
-| `OnEffect` | событие | после 1.802 | нет |
+| `All` | свойство | 1.805 | нет |
+| `Get` | метод | 1.805 | нет |
+| `OnEffect` | событие | 1.805 | нет |
 
 ## AreaPlayerTriggerService
 
@@ -338,7 +338,7 @@
 | `AllClear` | свойство | ≤1.733 | да |
 | `Blue` | свойство | ≤1.733 | да |
 | `Get` | метод | ≤1.733 | да |
-| `Green` | свойство | после 1.802 | нет |
+| `Green` | свойство | 1.805 | нет |
 | `NullSet` | свойство | ≤1.733 | да |
 | `Red` | свойство | ≤1.733 | да |
 
@@ -453,7 +453,7 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `ClientApiLevel` | свойство | после 1.802 | нет |
+| `ClientApiLevel` | свойство | 1.805 | нет |
 | `GameLength` | свойство | ≤1.733 | да |
 | `GetBool` | метод | ≤1.733 | да |
 | `GetFloat` | метод | ≤1.733 | да |
@@ -517,17 +517,17 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `Area` | свойство | после 1.802 | нет |
-| `DamagePerTick` | свойство | после 1.802 | нет |
-| `Enable` | свойство | после 1.802 | нет |
-| `Kill` | свойство | после 1.802 | нет |
-| `Name` | свойство | после 1.802 | нет |
-| `OnData` | событие | после 1.802 | нет |
-| `Owner` | свойство | после 1.802 | нет |
-| `SlowMul` | свойство | после 1.802 | нет |
-| `Solid` | свойство | после 1.802 | нет |
-| `Teams` | свойство | после 1.802 | нет |
-| `TickSec` | свойство | после 1.802 | нет |
+| `Area` | свойство | 1.805 | нет |
+| `DamagePerTick` | свойство | 1.805 | нет |
+| `Enable` | свойство | 1.805 | нет |
+| `Kill` | свойство | 1.805 | нет |
+| `Name` | свойство | 1.805 | нет |
+| `OnData` | событие | 1.805 | нет |
+| `Owner` | свойство | 1.805 | нет |
+| `SlowMul` | свойство | 1.805 | нет |
+| `Solid` | свойство | 1.805 | нет |
+| `Teams` | свойство | 1.805 | нет |
+| `TickSec` | свойство | 1.805 | нет |
 
 ## IAreaView
 
@@ -636,21 +636,21 @@
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `BuildSpeed` | свойство | ≤1.733 | да |
-| `ChatMaxLength` | свойство | 1.806 | нет |
+| `ChatMaxLength` | свойство | 1.806 (ещё не вышла) | нет |
 | `InventoryType` | свойство | ≤1.733 | да |
-| `JumpHeightMul` | свойство | после 1.802 | нет |
+| `JumpHeightMul` | свойство | 1.805 | нет |
 | `MaxHp` | свойство | ≤1.733 | да |
-| `MoveSpeedMul` | свойство | после 1.802 | нет |
-| `PumpLevel` | свойство | после 1.802 | нет |
+| `MoveSpeedMul` | свойство | 1.805 | нет |
+| `PumpLevel` | свойство | 1.805 | нет |
 | `SeeThroughWalls` | свойство | 1.800 | нет |
 | `SeeThroughWallsArrows` | свойство | 1.800 | нет |
 | `SeeThroughWallsDistance` | свойство | 1.800 | нет |
-| `SeeThroughWallsEnemyArea` | свойство | 1.802 (ещё не вышла) | нет |
+| `SeeThroughWallsEnemyArea` | свойство | 1.805 | нет |
 | `SeeThroughWallsOutline` | свойство | 1.800 | нет |
 | `SkinType` | свойство | ≤1.733 | да |
 | `StartBlocksCount` | свойство | ≤1.733 | да |
-| `ZombieLook` | свойство | после 1.802 | нет |
-| `ZombieSounds` | свойство | после 1.802 | нет |
+| `ZombieLook` | свойство | 1.805 | нет |
+| `ZombieSounds` | свойство | 1.805 | нет |
 
 ## IContextedProperty
 
@@ -695,11 +695,11 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `Area` | свойство | после 1.802 | нет |
-| `Enable` | свойство | после 1.802 | нет |
-| `Hint` | свойство | после 1.802 | нет |
-| `Name` | свойство | после 1.802 | нет |
-| `OnUse` | событие | после 1.802 | нет |
+| `Area` | свойство | 1.805 | нет |
+| `Enable` | свойство | 1.805 | нет |
+| `Hint` | свойство | 1.805 | нет |
+| `Name` | свойство | 1.805 | нет |
+| `OnUse` | событие | 1.805 | нет |
 
 ## IInventoryContext
 
@@ -711,7 +711,7 @@
 | `BuildInfinity` | свойство | ≤1.733 | да |
 | `Explosive` | свойство | ≤1.733 | да |
 | `ExplosiveInfinity` | свойство | ≤1.733 | да |
-| `Hurt` | метод | после 1.802 | нет |
+| `Hurt` | метод | 1.805 | нет |
 | `Main` | свойство | ≤1.733 | да |
 | `MainInfinity` | свойство | ≤1.733 | да |
 | `Melee` | свойство | ≤1.733 | да |
@@ -810,8 +810,8 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `Get` | метод | после 1.802 | нет |
-| `OnUse` | событие | после 1.802 | нет |
+| `Get` | метод | 1.805 | нет |
+| `OnUse` | событие | 1.805 | нет |
 
 ## Inventory
 
@@ -875,7 +875,7 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `ClientVersion` | свойство | после 1.802 | нет |
+| `ClientVersion` | свойство | 1.805 | нет |
 | `Deaths` | свойство | ≤1.733 | да |
 | `Id` | свойство | ≤1.733 | да |
 | `Immortality` | свойство | ≤1.733 | да |
@@ -1069,7 +1069,7 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `AutoRespawn` | свойство | после 1.802 | нет |
+| `AutoRespawn` | свойство | 1.805 | нет |
 | `CustomSpawnPoints` | свойство | ≤1.733 | да |
 | `Despawn` | метод | ≤1.733 | да |
 | `Enable` | свойство | ≤1.733 | да |
@@ -1264,7 +1264,7 @@
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `Player` | свойство | ≤1.733 | да |
-| `Weight` | поле | после 1.802 | нет |
+| `Weight` | поле | 1.805 | нет |
 
 ## LeaderBoardTeamItem
 
@@ -1425,7 +1425,7 @@
 | `GetByRoomId` | метод | ≤1.733 | да |
 | `GetEnumerator` | метод | ≤1.733 | да |
 | `MaxCount` | свойство | ≤1.733 | да |
-| `MinClientVersion` | свойство | после 1.802 | нет |
+| `MinClientVersion` | свойство | 1.805 | нет |
 | `OnPlayerConnected` | событие | ≤1.733 | да |
 | `OnPlayerDisconnected` | событие | ≤1.733 | да |
 
@@ -1447,8 +1447,8 @@
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `Close` | метод | ≤1.733 | да |
-| `IsHost` | свойство | после 1.802 | нет |
-| `IsMasterClient` | свойство | после 1.802 | нет |
+| `IsHost` | свойство | 1.805 | нет |
+| `IsMasterClient` | свойство | 1.805 | нет |
 
 ## room
 
