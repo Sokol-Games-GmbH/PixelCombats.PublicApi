@@ -29,7 +29,7 @@
 - [TeamsBalancer](api/teams-balancer.md) — выравнивание числа игроков в командах.
 - [Spawns](api/spawns.md) — где, когда и можно ли появляться на карте.
 - [Damage](api/damage.md) — правила урона и события боя: попадание, смерть, убийство.
-- [Interact](api/interact.md) — кнопка «Использовать» в зоне (двери, рычаги); готовится, клиент после 1.802.
+- [Interact](api/interact.md) — кнопка «Использовать» в зоне (двери, рычаги); с версии 1.805.
 - [Inventory](api/inventory.md) — доступное оружие, бесконечный запас патронов, выдача оружия, лечение.
 - [contextedProperties](api/contexted-properties.md) — свойства бойца: максимум здоровья, скин, стартовый набор оружия и другие.
 - [Bots](api/bots.md) — боты: создать, поставить, дать оружие, узнать о смерти.
@@ -43,7 +43,7 @@
 - [AreaService](api/areas.md) — зоны на карте: наборы ящиков и тэгов.
 - [AreaPlayerTriggerService](api/area-triggers.md) — события входа и выхода игроков из зон.
 - [AreaViewService](api/area-view.md) — подсветка зон цветом для всех, команды или игрока.
-- [AreaEffectService](api/area-effects.md) — эффекты зон: ранит, убивает, замедляет, не пускает; готовится, клиент после 1.802.
+- [AreaEffectService](api/area-effects.md) — эффекты зон: ранит, убивает, замедляет, не пускает; с версии 1.805.
 - [Build и BuildBlocksSet](api/build.md) — что и какими инструментами игрокам разрешено строить.
 - [BreackGraph](api/breack-graph.md) — какие блоки можно ломать и насколько они прочные.
 
