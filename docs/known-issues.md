@@ -87,7 +87,7 @@
 
 ### События на хозяине приходят дважды
 
-**Что происходит:** у хозяина комнаты обработчики `OnValue` у настроек служб и у свойств с [массивом](api/properties.md#массивы-в-свойстве), `AreaService.OnArea`, `IArea.OnData`, `IPlayerTrigger.OnData`,
+**Что происходит:** у хозяина комнаты обработчики `OnValue` у настроек служб и у свойств с [массивом](api/properties.md#массивы-в-свойстве) (до 1.806), `AreaService.OnArea`, `IArea.OnData`, `IPlayerTrigger.OnData`,
 `TimersContext.OnRestart`, `Game.OnGameOver` срабатывают два раза на одну запись.
 
 **Где:** [Properties](api/properties.md), [AreaService](api/areas.md), [AreaPlayerTriggerService](api/area-triggers.md), [Timers](api/timers.md), [Game](api/game.md).
