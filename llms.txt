@@ -78,6 +78,7 @@
 - [Пример: две команды](Examples/minimal-teams/README.md): полный пакет режима в папке `Examples/minimal-teams/`.
 - [Пример: голосование за следующую карту](Examples/vote-next-map/README.md): полный пакет режима в папке `Examples/vote-next-map/`.
 - [Пример: зомби](Examples/zombie-basics/README.md): полный пакет режима в папке `Examples/zombie-basics/`.
+- [Пример: двери по тегам](Examples/tag-doors/README.md): полный пакет режима в папке `Examples/tag-doors/` (Interact, зоны по тегам, MapEditor).
 
 ## Для агентов, которые пишут режим
 
