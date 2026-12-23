@@ -20,7 +20,7 @@ namespace PixelCombats.Api.RoomServer.Services.GameMode
 		/// <summary>
 		/// уровень API клиента, на котором исполняется скрипт (у хозяина комнаты). 2 — есть MoveSpeedMul/JumpHeightMul,
 		/// ZombieLook/PumpLevel/ZombieSounds, Spawns.AutoRespawn, Inventory.Hurt, AreaEffectService,
-		/// SeeThroughWalls = 3 (Enemies) и InventoryType 2..4
+		/// SeeThroughWalls = 3 (Enemies) и InventoryType 2..5
 		/// <para>у клиентов до этого свойства его нет (undefined): проверка (room.GameMode.ClientApiLevel|0) >= 2</para>
 		/// </summary>
 		int ClientApiLevel { get; }

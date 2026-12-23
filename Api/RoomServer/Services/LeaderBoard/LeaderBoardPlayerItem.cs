@@ -6,8 +6,8 @@ namespace PixelCombats.Api.RoomServer.Services.LeaderBoard
 {
 	/// <summary>
 	/// элемент лидерборда для игроков
-	/// <para>Виден из JS (Player, Weight) с версии: следующая после 1.802. Раньше не было [ScriptAllowed],
-	/// и LeaderBoard.GetPlayers()[i].Weight в JS был undefined.</para>
+	/// <para>Виден из JS (Player, Weight) с версии 1.805. В более старых
+	/// LeaderBoard.GetPlayers()[i].Weight в JS — undefined.</para>
 	/// </summary>
 	[ScriptAllowed]
 	public struct LeaderBoardPlayerItem: IPlayerContext

@@ -14,13 +14,13 @@ namespace PixelCombats.Api.RoomServer.Services.Spawn
 		/// разрешен ли спавн
 		/// <para>по умолчанию разрешен</para>
 		/// <para>если запрещен, то игрок или игроки будут задеспавнены</para>
-		/// <para>todo реализовано только для контекста комнаты</para>
+		/// <para>работает только для контекста комнаты</para>
 		/// </summary>
 		bool Enable { get; set; }
 		/// <summary>
 		/// разрешает или запрещает респавн уже заспавненных игроков
 		/// <para>по умолчанию true</para>
-		/// <para>todo реализовано только для контекста комнаты</para>
+		/// <para>работает только для контекста комнаты</para>
 		/// </summary>
 		bool RespawnEnable { get; set; }
 		/// <summary>

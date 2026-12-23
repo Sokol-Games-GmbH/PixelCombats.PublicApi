@@ -181,7 +181,7 @@ export function button(name, use, door, blockId) {
 Готовый пакет режима, где кнопки и проёмы задаются только тегами и именами зон карты (без координат), с состоянием двери в свойстве комнаты и запасным путём для старого хозяина: [Examples/tag-doors](../../Examples/tag-doors/README.md).
 
 > [!NOTE]
-> Что делает `import { Interact } from 'pixel_combats/room'` у хозяина со старым клиентом (ошибка импорта или `undefined`), не проверено. Поэтому пример берёт службу через `import * as`.
+> У хозяина со старым клиентом `import { Interact } from 'pixel_combats/room'` может дать ошибку импорта или `undefined`. Поэтому пример берёт службу через `import * as`.
 
 ## Подводные камни
 

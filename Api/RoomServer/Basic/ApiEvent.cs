@@ -18,7 +18,7 @@ namespace PixelCombats.Api.RoomServer.Basic
 		}
 		public void Invoke()
 		{
-			// каждый обработчик отдельно: упавший не глушит соседних (ScriptCallGuard)
+			// каждый обработчик отдельно: упавший не глушит соседних
 			ScriptCallGuard.InvokeEach(Event, true, "ApiEvent");
 		}
 	}

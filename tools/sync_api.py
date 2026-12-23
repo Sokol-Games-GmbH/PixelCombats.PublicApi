@@ -17,17 +17,19 @@ AssemblyReference.cs и всё, что не *.cs.
 окончаний строк в рабочей копии). Руками этот файл не правят.
 
 Примеры:
-  python tools/sync_api.py
-  python tools/sync_api.py --check
-  python tools/sync_api.py --check --fetch      # сначала git fetch в клиенте
   python tools/sync_api.py --verify-stamp       # клиент не нужен: Api/ == Api/CLIENT_REVISION?
-  python tools/sync_api.py --client C:/repos/PixelCombats/PixelCombatsClient --rev origin/main
+  python tools/sync_api.py --client <папка клиента>
+  python tools/sync_api.py --client <папка клиента> --check
+  python tools/sync_api.py --client <папка клиента> --check --fetch   # сначала git fetch в клиенте
+
+Вместо --client можно задать переменную окружения PC_CLIENT_REPO.
 
 Код выхода: 0 — всё совпадает или обновлено; 1 — --check или --verify-stamp
-нашёл различия; 2 — ошибка git.
+нашёл различия; 2 — ошибка git или не указан репозиторий клиента.
 """
 import argparse
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -35,7 +37,7 @@ from pathlib import Path
 
 SRC_PREFIX = "Assets/PixelCombats/Api/"
 SKIP_DIRS = {"bin", "obj"}
-SKIP_NAMES = {"AssemblyReference.cs", "link.xml"}
+SKIP_NAMES = {"AssemblyReference.cs", "link.xml", "ScriptCallGuard.cs"}
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEST = REPO_ROOT / "Api"
@@ -134,8 +136,9 @@ def main():
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Синхронизация Api/ из клиента Pixel Combats")
-    ap.add_argument("--client", default="C:/repos/PixelCombats/PixelCombatsClient",
-                    help="путь к git-репозиторию клиента")
+    ap.add_argument("--client", default=os.environ.get("PC_CLIENT_REPO"),
+                    help="путь к git-репозиторию клиента (или переменная окружения PC_CLIENT_REPO); "
+                         "не нужен для --verify-stamp")
     ap.add_argument("--rev", default="origin/main", help="ревизия клиента (по умолчанию origin/main)")
     ap.add_argument("--check", action="store_true",
                     help="только сравнить; код 1, если есть различия")
@@ -147,6 +150,8 @@ def main():
 
     if args.verify_stamp:
         return verify_stamp()
+    if not args.client:
+        ap.error("укажите --client или переменную окружения PC_CLIENT_REPO")
     if args.fetch:
         git(args.client, "fetch", "-q", "origin")
 
