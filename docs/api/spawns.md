@@ -299,7 +299,7 @@ Spawn(spawnPoint: SpawnPoint): void
 **С версии:** ≤1.733 · **Где работает:** только у хозяина
 
 > [!NOTE]
-> Как собрать `SpawnPoint` в JS, не проверено — проще задать `CustomSpawnPoints`.
+> Не рассчитывайте, что `SpawnPoint` удастся собрать в JS, — проще задать `CustomSpawnPoints`.
 
 #### `Spawn(args)`
 
@@ -316,7 +316,7 @@ Spawn(args: SpawnArgs): void
 **С версии:** ≤1.733 · **Где работает:** только у хозяина
 
 > [!NOTE]
-> Как собрать `SpawnArgs` в JS, не проверено.
+> Не рассчитывайте, что `SpawnArgs` удастся собрать в JS. Надёжнее вызывать [`Spawn()`](#spawn) без аргументов.
 
 #### `Spawn(spawnPoint, args)`
 
@@ -334,7 +334,7 @@ Spawn(spawnPoint: SpawnPoint, args: SpawnArgs): void
 **С версии:** ≤1.733 · **Где работает:** только у хозяина
 
 > [!NOTE]
-> Как собрать `SpawnPoint` и `SpawnArgs` в JS, не проверено.
+> Не рассчитывайте, что `SpawnPoint` и `SpawnArgs` удастся собрать в JS. Надёжнее задать `CustomSpawnPoints` и вызвать [`Spawn()`](#spawn) без аргументов.
 
 #### `Despawn()`
 
@@ -751,7 +751,7 @@ OnRemove.Add((spawnPoint: SpawnPoint) => void)
 **С версии:** ≤1.733 · **Где работает:** у всех
 
 - `Index` — см. [базовые типы](basic-types.md).
-- Как создать `SpawnPoint` в JS, не проверено; точки, которые возвращает API, читать можно.
+- Не рассчитывайте, что `SpawnPoint` удастся создать в JS; точки, которые возвращает API, читать можно.
 
 #### `SpawnArgs`
 
@@ -772,7 +772,7 @@ OnRemove.Add((spawnPoint: SpawnPoint) => void)
 **С версии:** ≤1.733 · **Где работает:** только у хозяина (в `Spawn(args)`)
 
 > [!CAUTION]
-> `AddSpawns` ничего не делает. Счётчик спавнов ведите сами: `player.Properties.Spawns.Value += 1` в `OnSpawn`. Как собрать `SpawnArgs` в JS, не проверено; в C# тип помечен к удалению.
+> `AddSpawns` ничего не делает. Счётчик спавнов ведите сами: `player.Properties.Spawns.Value += 1` в `OnSpawn`. Не рассчитывайте, что `SpawnArgs` удастся собрать в JS: тип устарел, и его могут убрать.
 
 ## Примеры
 

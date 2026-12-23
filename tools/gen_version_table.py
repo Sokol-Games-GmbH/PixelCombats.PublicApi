@@ -13,17 +13,14 @@ tools/api-members.json — список членов API режимов. Пол�
 Новый член API: добавьте строку в tools/api-members.json и запустите скрипт заново.
 
 Версии и страницы служб — в tools/versions.json: вышедшие версии (released),
-готовящиеся (unreleased, в таблице помечаются «ещё не вышла»), даты смены версии
-(bumps) и служба -> страница справочника (service_pages). Когда версия вышла в
-магазине, перенесите её из unreleased в released и запустите скрипт.
+готовящиеся (unreleased, в таблице помечаются «ещё не вышла»)
+и служба -> страница справочника (service_pages).
+Когда версия вышла в магазине, перенесите её из unreleased в released и запустите скрипт.
 
     python -I -X utf8 tools/gen_version_table.py --check
 собирает таблицу в памяти и сравнивает с docs/version-table.md (код 1, если отличается).
 Скрипт также предупреждает о членах Api/, которых нет в api-members.json
 (разбор Api/ — из tools/check_api_coverage.py).
-
-Для команды Pixel Combats: ключ --catalogs <папка> заново собирает tools/api-members.json
-из внутренних каталогов аудита (JSON-файлы D1..D4), а потом таблицу.
 
 Только стандартная библиотека. Вывод детерминирован: строки отсортированы.
 """
@@ -38,39 +35,22 @@ MEMBERS = os.path.join(HERE, "api-members.json")
 VERSIONS = os.path.join(HERE, "versions.json")
 OUT = os.path.join(HERE, "..", "docs", "version-table.md")
 
-CATALOG_FILES = (
-    "D1-combat-player.json",
-    "D2-world.json",
-    "D3-lifecycle.json",
-    "D4-ui-host.json",
-)
-
 # Служебные члены движка: в публичном описании их не показываем.
 EXCLUDE = {
     ("ApiEvent", "Invoke"),
     ("IApiProp", "SetValueInternal"),
 }
-# Замена строк при сборке из каталогов: у ApiFunc показываем только Set/Remove.
-RENAME = {
-    ("ApiFunc", "Set/Remove/Invoke"): ("ApiFunc", "Set/Remove"),
-}
 
 
 def load_versions(path=VERSIONS):
     with open(path, encoding="utf-8") as f:
-        data = json.load(f)
-    data["bumps"] = [(b["date"], b["version"]) for b in data["bumps"]]
-    return data
+        return json.load(f)
 
 
-# Дата смены версии -> версия; дата выпуска 1.733; невышедшие версии; служба -> страница.
+# Невышедшие версии; служба -> страница.
 _V = load_versions()
-VERSION_BUMPS = tuple(_V["bumps"])
-OLD_CUTOFF = _V["old_cutoff"]
 UNRELEASED = tuple(_V["unreleased"])
 SERVICE_PAGES = _V["service_pages"]
-
-DATE_RE = re.compile(r"(\d{4})-(\d{2})(?:-(\d{2}))?")
 
 
 def warn(text):
@@ -85,71 +65,8 @@ def cell(text):
     return clean(text).replace("|", "\\|")
 
 
-def since_date(text):
-    m = DATE_RE.search(text or "")
-    if not m:
-        return ""
-    return "%s-%s-%s" % (m.group(1), m.group(2), m.group(3) or "01")
-
-
-def since_version(row):
-    date = since_date(str(row.get("since", "")))
-    if row.get("on_1740") is True:
-        if date and date >= OLD_CUTOFF:
-            warn("%s.%s есть в 1.740, но добавлен после 1.733" % (row["service"], row["member"]))
-            return "≤1.740"
-        return "≤1.733"
-    if not date:
-        return "?"
-    for bump_date, version in VERSION_BUMPS:
-        if date < bump_date:
-            return version
-    return "?"
-
-
 def sort_rows(rows):
     return sorted(rows, key=lambda r: (r["service"].lower(), r["member"].lower(), r["service"], r["member"]))
-
-
-def build_members(folder):
-    """Каталоги аудита -> строки api-members.json (только открытые поля)."""
-    raw = []
-    for name in CATALOG_FILES:
-        with open(os.path.join(folder, name), encoding="utf-8") as f:
-            data = json.load(f)
-        if isinstance(data, dict):
-            data = data["rows"]
-        raw.extend(data)
-    table = {}
-    for row in raw:
-        key = (clean(row["service"]), clean(row["member"]))
-        if key in EXCLUDE:
-            continue
-        key = RENAME.get(key, key)
-        value = {
-            "service": key[0],
-            "member": key[1],
-            "kind": clean(row.get("kind", "")),
-            "since": since_version(row),
-            "on_1740": row.get("on_1740") is True,
-        }
-        old = table.get(key)
-        if old is not None:
-            if (old["since"], old["on_1740"]) != (value["since"], value["on_1740"]):
-                warn("разные данные для %s.%s" % key)
-                # Берём более осторожный вариант: «нет» в старых клиентах.
-                if not value["on_1740"]:
-                    table[key] = value
-            continue
-        table[key] = value
-    return sort_rows(table.values())
-
-
-def write_members(rows, path):
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write("[\n")
-        f.write(",\n".join("  " + json.dumps(r, ensure_ascii=False) for r in rows))
-        f.write("\n]\n")
 
 
 def load_members(path):
@@ -307,16 +224,10 @@ def main():
     ap = argparse.ArgumentParser(description="Таблица версий API режимов Pixel Combats")
     ap.add_argument("--members", default=MEMBERS,
                     help="файл членов API (по умолчанию tools/api-members.json)")
-    ap.add_argument("--catalogs",
-                    help="папка внутренних каталогов D1..D4: пересобрать файл членов из них")
     ap.add_argument("--check", action="store_true",
                     help="не записывать: собрать в памяти и сравнить с docs/version-table.md (код 1, если отличается)")
     args = ap.parse_args()
 
-    if args.catalogs:
-        rows = build_members(args.catalogs)
-        write_members(rows, args.members)
-        print("записано %d строк в %s" % (len(rows), os.path.normpath(args.members)))
     rows = load_members(args.members)
 
     missing = missing_api_rows(rows)
