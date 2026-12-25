@@ -27,7 +27,7 @@
 - [AreaViewService](docs/api/area-view.md): подсветка зон цветом для всех, команды или игрока.
 - [AreaService](docs/api/areas.md): зоны на карте: наборы ящиков и тэгов.
 - [Базовые типы](docs/api/basic-types.md): `Vector3`, `Index`, `IndexRange`, `Color`, заголовки таблицы и другие типы из `pixel_combats/basic`.
-- [Bots](docs/api/bots.md): боты: создать, поставить, дать оружие, узнать о смерти.
+- [Bots](docs/api/bots.md): куклы: создать, настроить готовое поведение и узнать о смерти.
 - [BreackGraph](docs/api/breack-graph.md): какие блоки можно ломать и насколько они прочные.
 - [Build и BuildBlocksSet](docs/api/build.md): что и какими инструментами игрокам разрешено строить.
 - [Chat](docs/api/chat.md): чтение чата комнаты, например для текстовых команд.
@@ -79,6 +79,8 @@
 - [Пример: голосование за следующую карту](Examples/vote-next-map/README.md): полный пакет режима в папке `Examples/vote-next-map/`.
 - [Пример: зомби](Examples/zombie-basics/README.md): полный пакет режима в папке `Examples/zombie-basics/`.
 - [Пример: двери по тегам](Examples/tag-doors/README.md): полный пакет режима в папке `Examples/tag-doors/` (Interact, зоны по тегам, MapEditor).
+- [Пример: тир](Examples/bot-range/README.md): три движения мишеней, безвредный стрелок, возрождение и счёт сбитых мишеней.
+- [Пример: волны зомби](Examples/zombie-waves/README.md): спавн по тегам зон, пауза после гибели последнего зомби, лимит кукол.
 
 ## Для агентов, которые пишут режим
 

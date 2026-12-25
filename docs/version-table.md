@@ -5,7 +5,7 @@
 Здесь видно, с какой версии клиента Pixel Combats работает каждый член API режимов
 и есть ли он у игроков на старых версиях 1.740/1.741.
 
-Всего строк: 607. Новых (нет в 1.740/1.741): 44.
+Всего строк: 639. Новых (нет в 1.740/1.741): 76.
 
 ## Как читать
 
@@ -25,6 +25,36 @@
 | `All` | [AreaEffectService](#areaeffectservice) | свойство | 1.805 |
 | `Get` | [AreaEffectService](#areaeffectservice) | метод | 1.805 |
 | `OnEffect` | [AreaEffectService](#areaeffectservice) | событие | 1.805 |
+| `BotBehavior` | [BotBehavior](#botbehavior) | перечисление | 1.806 (ещё не вышла) |
+| `None` | [BotBehavior](#botbehavior) | поле | 1.806 (ещё не вышла) |
+| `Shooter` | [BotBehavior](#botbehavior) | поле | 1.806 (ещё не вышла) |
+| `Target` | [BotBehavior](#botbehavior) | поле | 1.806 (ещё не вышла) |
+| `Zombie` | [BotBehavior](#botbehavior) | поле | 1.806 (ещё не вышла) |
+| `ZombieKnife` | [BotBehavior](#botbehavior) | поле | 1.806 (ещё не вышла) |
+| `Attack` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `AttackPause` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `Behavior` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `Damage` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `DealDamage` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `Difficulty` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `Health` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `HearRange` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `Move` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `SightRange` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `Speed` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `StrafeWidth` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `Team` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `WakeOnHit` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `WakeOnNoise` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `WakeOnSight` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `Auto` | [BotMove](#botmove) | поле | 1.806 (ещё не вышла) |
+| `BotMove` | [BotMove](#botmove) | перечисление | 1.806 (ещё не вышла) |
+| `Jump` | [BotMove](#botmove) | поле | 1.806 (ещё не вышла) |
+| `Stand` | [BotMove](#botmove) | поле | 1.806 (ещё не вышла) |
+| `Strafe` | [BotMove](#botmove) | поле | 1.806 (ещё не вышла) |
+| `CreateBehaviorData` | [Bots](#bots) | метод | 1.806 (ещё не вышла) |
+| `MaxBehaviorBots` | [Bots](#bots) | свойство | 1.806 (ещё не вышла) |
+| `SetBehavior` | [Bots](#bots) | метод | 1.806 (ещё не вышла) |
 | `Green` | [BuildBlocksSet](#buildblocksset) | свойство | 1.805 |
 | `SeeThroughWallsTypes` | [contextedProperties](#contextedproperties) | перечисление | 1.800 |
 | `ClientApiLevel` | [GameMode](#gamemode) | свойство | 1.805 |
@@ -39,6 +69,8 @@
 | `Solid` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
 | `Teams` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
 | `TickSec` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
+| `Behavior` | [IBot](#ibot) | свойство | 1.806 (ещё не вышла) |
+| `Health` | [IBot](#ibot) | свойство | 1.806 (ещё не вышла) |
 | `ChatMaxLength` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.806 (ещё не вышла) |
 | `JumpHeightMul` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.805 |
 | `MoveSpeedMul` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.805 |
@@ -79,6 +111,9 @@
 - [AreaViewService](#areaviewservice)
 - [basic](#basic)
 - [BlockArea](#blockarea)
+- [BotBehavior](#botbehavior)
+- [BotBehaviorData](#botbehaviordata)
+- [BotMove](#botmove)
 - [Bots](#bots)
 - [BreackGraph](#breackgraph)
 - [Build](#build)
@@ -289,6 +324,54 @@
 | `BlockId` | поле | ≤1.733 | да |
 | `Range` | поле | ≤1.733 | да |
 
+## BotBehavior
+
+Страница в справочнике: [BotBehavior](api/bots.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `BotBehavior` | перечисление | 1.806 (ещё не вышла) | нет |
+| `None` | поле | 1.806 (ещё не вышла) | нет |
+| `Shooter` | поле | 1.806 (ещё не вышла) | нет |
+| `Target` | поле | 1.806 (ещё не вышла) | нет |
+| `Zombie` | поле | 1.806 (ещё не вышла) | нет |
+| `ZombieKnife` | поле | 1.806 (ещё не вышла) | нет |
+
+## BotBehaviorData
+
+Страница в справочнике: [BotBehaviorData](api/bots.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `Attack` | поле | 1.806 (ещё не вышла) | нет |
+| `AttackPause` | поле | 1.806 (ещё не вышла) | нет |
+| `Behavior` | поле | 1.806 (ещё не вышла) | нет |
+| `Damage` | поле | 1.806 (ещё не вышла) | нет |
+| `DealDamage` | поле | 1.806 (ещё не вышла) | нет |
+| `Difficulty` | поле | 1.806 (ещё не вышла) | нет |
+| `Health` | поле | 1.806 (ещё не вышла) | нет |
+| `HearRange` | поле | 1.806 (ещё не вышла) | нет |
+| `Move` | поле | 1.806 (ещё не вышла) | нет |
+| `SightRange` | поле | 1.806 (ещё не вышла) | нет |
+| `Speed` | поле | 1.806 (ещё не вышла) | нет |
+| `StrafeWidth` | поле | 1.806 (ещё не вышла) | нет |
+| `Team` | поле | 1.806 (ещё не вышла) | нет |
+| `WakeOnHit` | поле | 1.806 (ещё не вышла) | нет |
+| `WakeOnNoise` | поле | 1.806 (ещё не вышла) | нет |
+| `WakeOnSight` | поле | 1.806 (ещё не вышла) | нет |
+
+## BotMove
+
+Страница в справочнике: [BotMove](api/bots.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `Auto` | поле | 1.806 (ещё не вышла) | нет |
+| `BotMove` | перечисление | 1.806 (ещё не вышла) | нет |
+| `Jump` | поле | 1.806 (ещё не вышла) | нет |
+| `Stand` | поле | 1.806 (ещё не вышла) | нет |
+| `Strafe` | поле | 1.806 (ещё не вышла) | нет |
+
 ## Bots
 
 Страница в справочнике: [Bots](api/bots.md).
@@ -298,12 +381,15 @@
 | `Alive` | свойство | ≤1.733 | да |
 | `All` | свойство | ≤1.733 | да |
 | `Count` | свойство | ≤1.733 | да |
+| `CreateBehaviorData` | метод | 1.806 (ещё не вышла) | нет |
 | `CreateHuman` | метод | ≤1.733 | да |
 | `Get` | метод | ≤1.733 | да |
+| `MaxBehaviorBots` | свойство | 1.806 (ещё не вышла) | нет |
 | `OnBotDeath` | событие | ≤1.733 | да |
 | `OnBotRemove` | событие | ≤1.733 | да |
 | `OnNewBot` | событие | ≤1.733 | да |
 | `PoolSize` | свойство | ≤1.733 | да |
+| `SetBehavior` | метод | 1.806 (ещё не вышла) | нет |
 
 ## BreackGraph
 
@@ -584,7 +670,9 @@
 |---|---|---|---|
 | `Alive` | свойство | ≤1.733 | да |
 | `Attack` | свойство | ≤1.733 | да |
+| `Behavior` | свойство | 1.806 (ещё не вышла) | нет |
 | `Destroy` | метод | ≤1.733 | да |
+| `Health` | свойство | 1.806 (ещё не вышла) | нет |
 | `Id` | свойство | ≤1.733 | да |
 | `LookAt` | метод | ≤1.733 | да |
 | `LookDirection` | свойство | ≤1.733 | да |

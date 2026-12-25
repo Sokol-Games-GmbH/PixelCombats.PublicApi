@@ -45,6 +45,16 @@ namespace PixelCombats.Api.RoomServer.Services.Bots
 		/// </summary>
 		bool Alive { get; }
 		/// <summary>
+		/// Набор поведения бота. На устройстве гостя возвращает None.
+		/// <para>с версии клиента 1.806</para>
+		/// </summary>
+		BotBehavior Behavior { get; }
+		/// <summary>
+		/// Текущее здоровье бота; у погибшего равно нулю.
+		/// <para>с версии клиента 1.806</para>
+		/// </summary>
+		float Health { get; }
+		/// <summary>
 		/// задает точку, в которую смотрит бот
 		/// </summary>
 		/// <param name="lookPoint">точка, в которую смотрит</param>
@@ -81,6 +91,106 @@ namespace PixelCombats.Api.RoomServer.Services.Bots
 		[SerializeMember(5)]
 		public Vector3? LookAt;
 	}
+	/// <summary>
+	/// Готовые наборы поведения бота.
+	/// <para>с версии клиента 1.806</para>
+	/// </summary>
+	public enum BotBehavior
+	{
+		/// <summary>Обычный бот без автоматического поведения.</summary>
+		None = 0,
+		/// <summary>Зомби с ударом руками.</summary>
+		Zombie = 1,
+		/// <summary>Зомби с ножом.</summary>
+		ZombieKnife = 2,
+		/// <summary>Стрелок с MP5.</summary>
+		Shooter = 3,
+		/// <summary>Мишень: по умолчанию стоит и не стреляет.</summary>
+		Target = 4,
+	}
+
+	/// <summary>
+	/// Как движется бот.
+	/// <para>с версии клиента 1.806</para>
+	/// </summary>
+	public enum BotMove
+	{
+		/// <summary>Движение по правилам набора; мишень стоит.</summary>
+		Auto = 0,
+		/// <summary>Стоит на месте.</summary>
+		Stand = 1,
+		/// <summary>Прыгает на месте.</summary>
+		Jump = 2,
+		/// <summary>Бегает влево и вправо поперёк начального взгляда.</summary>
+		Strafe = 3,
+	}
+
+	/// <summary>Значения BotBehavior для JavaScript.</summary>
+	[ScriptAllowed]
+	[ScriptType("BotBehavior", ScriptModuleNames.ROOM_API)]
+	public static class BotBehaviorValues
+	{
+		public const BotBehavior None = BotBehavior.None;
+		public const BotBehavior Zombie = BotBehavior.Zombie;
+		public const BotBehavior ZombieKnife = BotBehavior.ZombieKnife;
+		public const BotBehavior Shooter = BotBehavior.Shooter;
+		public const BotBehavior Target = BotBehavior.Target;
+	}
+
+	/// <summary>Значения BotMove для JavaScript.</summary>
+	[ScriptAllowed]
+	[ScriptType("BotMove", ScriptModuleNames.ROOM_API)]
+	public static class BotMoveValues
+	{
+		public const BotMove Auto = BotMove.Auto;
+		public const BotMove Stand = BotMove.Stand;
+		public const BotMove Jump = BotMove.Jump;
+		public const BotMove Strafe = BotMove.Strafe;
+	}
+
+	/// <summary>
+	/// Настройки поведения. Получите их через Bots.CreateBehaviorData и измените нужные поля.
+	/// Числа вне диапазона ограничиваются. В дробных полях NaN и бесконечность заменяются значениями набора.
+	/// <para>с версии клиента 1.806</para>
+	/// </summary>
+	[ScriptAllowed]
+	[ScriptType("BotBehaviorData", ScriptModuleNames.ROOM_API)]
+	public sealed class BotBehaviorData
+	{
+		/// <summary>Набор поведения. None выключает поведение, не возвращая прежнее оружие.</summary>
+		public BotBehavior Behavior;
+		/// <summary>Максимальное здоровье: 1–1000; по умолчанию 100, у зомби с ножом 200.</summary>
+		public float Health;
+		/// <summary>Скорость в клетках в секунду: 0,5–8; по умолчанию 4, у зомби с ножом 4,5.</summary>
+		public float Speed;
+		/// <summary>Урон за попадание: 1–100; по умолчанию 20 / 40 / 8 / 8 для зомби, зомби с ножом, стрелка и мишени.</summary>
+		public float Damage;
+		/// <summary>Пауза между ударами или очередями в секундах: 0,35–5; по умолчанию 1, у зомби с ножом 0,8.</summary>
+		public float AttackPause;
+		/// <summary>Дальность зрения в клетках: 0–40; по умолчанию 20 у зомби и 30 у стрелка и мишени.</summary>
+		public float SightRange;
+		/// <summary>Дальность слышимости выстрелов в клетках: 0–24; по умолчанию 10 у зомби и 15 у стрелка и мишени.</summary>
+		public float HearRange;
+		/// <summary>Просыпается при виде врага. По умолчанию включено.</summary>
+		public bool WakeOnSight;
+		/// <summary>Просыпается, услышав начало стрельбы врага. По умолчанию включено.</summary>
+		public bool WakeOnNoise;
+		/// <summary>Просыпается, получив урон от живого врага. По умолчанию включено.</summary>
+		public bool WakeOnHit;
+		/// <summary>Сложность стрельбы: целое число 1–3; по умолчанию 1.</summary>
+		public int Difficulty;
+		/// <summary>ID команды бота, до 32 символов. По умолчанию пусто — враг всем. Своих бот не атакует; их урон по нему зависит от FriendlyFire.</summary>
+		public string Team;
+		/// <summary>Как движется бот. По умолчанию Auto, у мишени Stand.</summary>
+		public BotMove Move;
+		/// <summary>Полный размах бега влево-вправо в клетках: 1–10; по умолчанию 4.</summary>
+		public float StrafeWidth;
+		/// <summary>Разрешает бить и стрелять. По умолчанию выключено у Target и None, включено у остальных наборов.</summary>
+		public bool Attack;
+		/// <summary>Разрешает наносить урон. Если выключено, атака только видна. По умолчанию включено.</summary>
+		public bool DealDamage;
+	}
+
 	/// <summary>
 	/// гуманоидный бот
 	/// </summary>
@@ -129,6 +239,25 @@ namespace PixelCombats.Api.RoomServer.Services.Bots
 		/// Не храните эти значения - они не синхронизированы между игроками,
 		/// для этого есть синхронизованный метод <see cref="OnNewBot"/>, значения которого можно хранить</returns>
 		IBot CreateHuman(HumanBotSpawnData data);
+		/// <summary>
+		/// Возвращает настройки выбранного набора со значениями по умолчанию.
+		/// <para>с версии клиента 1.806</para>
+		/// <para>На старых клиентах сначала проверьте <c>typeof Bots.CreateBehaviorData === "function"</c>.</para>
+		/// </summary>
+		BotBehaviorData CreateBehaviorData(BotBehavior behavior);
+		/// <summary>
+		/// Включает или перенастраивает поведение у хозяина комнаты. None выключает его, не возвращая прежнее оружие.
+		/// <para>Возвращает false без изменений у гостя, для мёртвого или чужого бота либо при достижении предела для нового бота с поведением.</para>
+		/// <para>с версии клиента 1.806</para>
+		/// <para>На старых клиентах сначала проверьте <c>typeof Bots.SetBehavior === "function"</c>.</para>
+		/// </summary>
+		bool SetBehavior(IBot bot, BotBehaviorData data);
+		/// <summary>
+		/// Не более 20 ботов с поведением; погибшие считаются до удаления.
+		/// <para>с версии клиента 1.806</para>
+		/// <para>На старых клиентах сначала проверьте <c>typeof Bots.MaxBehaviorBots !== "undefined"</c>.</para>
+		/// </summary>
+		int MaxBehaviorBots { get; }
 		/// <summary>
 		/// возвращает бота по его ID или null, если такого бота нет
 		/// </summary>
