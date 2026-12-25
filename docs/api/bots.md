@@ -1,28 +1,29 @@
 # Bots
 
-Боты-люди: создать, поставить, повернуть, дать оружие, узнать о смерти.
+Куклы для режима: создать, настроить готовое поведение и узнать о смерти.
 
 | | |
 |---|---|
 | **Импорт** | `import { Bots } from 'pixel_combats/room';` |
 | **Что это** | служба комнаты |
-| **Запись** | только у хозяина комнаты, у остальных молча ничего не делает (`CreateHuman` возвращает `null`) |
+| **Запись** | только у хозяина комнаты (`CreateHuman` у гостя возвращает `null`, `SetBehavior` вызывает ошибку) |
 | **C#-интерфейс** | [`IBotsService.cs`](../../Api/RoomServer/Services/Bots/IBotsService.cs) (там же `IBot`, `HumanBotSpawnData`, `IBotDeathData`) |
 
 ## Коротко
 
 - Создаёт и управляет ботами только хозяин комнаты. `CreateHuman` у остальных возвращает `null`.
 - Боты не считаются игроками: их нет в `Players`, они не входят в команды и в баланс.
-- Ботов, которые нужны «надолго», запоминайте в `OnNewBot`, а не из результата `CreateHuman`: событие приходит у всех.
+- Для появления без рывков задайте `PoolSize` заранее. Ботов, которые нужны надолго, запоминайте в `OnNewBot`, а не из результата `CreateHuman`: событие приходит у всех.
 - `bot.Destroy()` **работает только у хозяина**: у остальных игроков бот остаётся. Убитые боты исчезают у всех сами примерно через 3 секунды.
-- Заранее задайте `PoolSize` — тогда появление ботов не вызывает рывков.
+- С 1.806 можно [включить готовое поведение](#как-ведут-себя-куклы): зомби, зомби с ножом, стрелок или мишень.
 
 ## Содержание
 
-- [Служба `Bots`](#служба-bots): [`Count`](#count) · [`PoolSize`](#poolsize) · [`All`](#all) · [`Alive`](#alive) · [`CreateHuman(data)`](#createhumandata) · [`Get(id)`](#getid) · [`OnNewBot`](#onnewbot) · [`OnBotDeath`](#onbotdeath) · [`OnBotRemove`](#onbotremove)
+- [Служба `Bots`](#служба-bots): [`Count`](#count) · [`PoolSize`](#poolsize) · [`All`](#all) · [`Alive`](#alive) · [`CreateHuman(data)`](#createhumandata) · [`Get(id)`](#getid) · [`OnNewBot`](#onnewbot) · [`OnBotDeath`](#onbotdeath) · [`OnBotRemove`](#onbotremove) · [`MaxBehaviorBots`](#maxbehaviorbots) · [`CreateBehaviorData(behavior)`](#createbehaviordatabehavior) · [`SetBehavior(bot, data)`](#setbehaviorbot-data)
 - [Данные для создания `HumanBotSpawnData`](#данные-для-создания-humanbotspawndata): [`Position`](#position) · [`Rotation`](#rotation) · [`WeaponId`](#weaponid) · [`SkinId`](#skinid) · [`LookAt`](#lookat)
-- [Бот `IBot`](#бот-ibot): [`Id`](#id) · [`Position`](#position-1) · [`LookDirection`](#lookdirection) · [`Rotation`](#rotation-1) · [`WeaponId`](#weaponid-1) · [`SkinId`](#skinid-1) · [`Attack`](#attack) · [`Alive`](#alive-1) · [`LookAt(lookPoint)`](#lookatlookpoint) · [`SetPositionAndDirection(position, lookDirection)`](#setpositionanddirectionposition-lookdirection) · [`Destroy()`](#destroy--не-работает)
+- [Бот `IBot`](#бот-ibot): [`Id`](#id) · [`Position`](#position-1) · [`LookDirection`](#lookdirection) · [`Rotation`](#rotation-1) · [`WeaponId`](#weaponid-1) · [`SkinId`](#skinid-1) · [`Attack`](#attack) · [`Alive`](#alive-1) · [`LookAt(lookPoint)`](#lookatlookpoint) · [`SetPositionAndDirection(position, lookDirection)`](#setpositionanddirectionposition-lookdirection) · [`Destroy()`](#destroy--не-работает) · [`Behavior`](#behavior) · [`Health`](#health)
 - [Данные смерти `IBotDeathData`](#данные-смерти-ibotdeathdata): [`Bot`](#bot) · [`Player`](#player)
+- [Как ведут себя куклы](#как-ведут-себя-куклы) · [Наборы `BotBehavior`](#наборы-botbehavior) · [Движение `BotMove`](#движение-botmove) · [Настройки `BotBehaviorData`](#настройки-botbehaviordata) · [Таблица настроек](#значения-по-умолчанию-и-диапазоны)
 - [Примеры](#примеры) · [Подводные камни](#подводные-камни) · [См. также](#см-также)
 
 ## Служба `Bots`
@@ -72,6 +73,16 @@ readonly Alive: IBot[]
 
 **С версии:** ≤1.733 · **Где работает:** у всех
 
+#### `MaxBehaviorBots`
+
+```ts
+readonly MaxBehaviorBots: number
+```
+
+Предельное число ботов с готовым поведением — 20. Погибшие занимают место до удаления. Боты без автоматического поведения в этот предел не входят.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
 ### Методы
 
 #### `CreateHuman(data)`
@@ -94,6 +105,42 @@ CreateHuman(data: HumanBotSpawnData): IBot | null
 
 > [!WARNING]
 > Не храните результат как единственную ссылку на бота: у других игроков его нет. Запоминайте ботов в `OnNewBot`.
+
+#### `CreateBehaviorData(behavior)`
+
+```ts
+CreateBehaviorData(behavior: BotBehavior): BotBehaviorData
+```
+
+Возвращает новый объект с настройками выбранного набора. Вызов сам по себе не меняет бота.
+
+| Параметр | Тип | Что это |
+|---|---|---|
+| `behavior` | [`BotBehavior`](#наборы-botbehavior) | готовый набор или `None` для выключения |
+
+**Возвращает:** [`BotBehaviorData`](#настройки-botbehaviordata) со значениями по умолчанию.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `SetBehavior(bot, data)`
+
+```ts
+SetBehavior(bot: IBot, data: BotBehaviorData): boolean
+```
+
+Включает или меняет поведение живого бота. `data.Behavior = BotBehavior.None` выключает поведение и освобождает место. Выбранный набор сам задаёт оружие; выключение не возвращает прежнее оружие.
+
+| Параметр | Тип | Что это |
+|---|---|---|
+| `bot` | [`IBot`](#бот-ibot) | живой бот этой комнаты |
+| `data` | [`BotBehaviorData`](#настройки-botbehaviordata) | настройки из `CreateBehaviorData` |
+
+**Возвращает:** `true` при применении; `false`, если бот отсутствует, не зарегистрирован в комнате, погиб или для нового поведения нет места. У уже настроенного живого бота поведение можно менять и при заполненном лимите.
+
+**С версии:** 1.806 · **Где работает:** только у хозяина
+
+> [!WARNING]
+> Вызывайте только при `Room.IsHost`: у гостя вызов бросает исключение. Не передавайте `null` вместо настроек. В клиентах до 1.806 проверяйте наличие методов через `typeof`.
 
 #### `Get(id)`
 
@@ -302,6 +349,26 @@ readonly Alive: boolean
 
 **С версии:** ≤1.733 · **Где работает:** у всех
 
+#### `Behavior`
+
+```ts
+readonly Behavior: BotBehavior
+```
+
+Текущий набор. У гостя возвращает `BotBehavior.None`, даже если бот движется и атакует.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `Health`
+
+```ts
+readonly Health: number
+```
+
+Текущее здоровье; у погибшего бота — `0`. Для решений о здоровье и смерти ориентируйтесь на значение у хозяина.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
 ### Методы
 
 #### `LookAt(lookPoint)`
@@ -372,6 +439,311 @@ readonly Player: IPlayerApi | null
 
 **С версии:** ≤1.733 · **Где работает:** у всех
 
+## Как ведут себя куклы
+
+### Как бот замечает игрока
+
+Зомби и стрелок с настройками по умолчанию стоят, пока не заметят живого врага. Они реагируют на видимого игрока, слышат выстрел в пределах `HearRange` даже за стеной, а попадание с уроном обращает внимание на стрелявшего. Дружественную команду можно исключить через `FriendlyTeam`.
+
+### Движение и атака
+
+- **Зомби** бежит прямо к цели и бьёт вблизи. **Зомби с ножом** делает то же, но быстрее и с более сильным ударом.
+- **Стрелок** сближается с дальней целью, отходит от слишком близкой и стреляет очередями, пока цель видна. Если игрок скрылся, стрелок не продолжает стрелять сквозь стену; спустя примерно три секунды может пойти к месту, где заметил цель в последний раз.
+- **Мишень** по умолчанию не атакует и стоит. С `BotMove.Strafe` она бегает поперёк начального взгляда, с `BotMove.Jump` — прыгает на месте. Если включить `Attack`, она стреляет как стрелок, но сохраняет выбранное движение.
+- Кукла может подняться на ступеньку в одну клетку и спуститься с уступа до трёх клеток. При движении к цели она пробует шагнуть вбок у стены, но **не ищет путь** и может застрять. Ставьте кукол на открытых участках с проходимым подходом к игрокам.
+- Если игрок погиб от атаки куклы, это смерть **без убийцы**: фраг игроку не засчитывается.
+
+> [!TIP]
+> Поведение рассчитывается на устройстве хозяина. При смене хозяина сохраняйте нужные настройки в свойствах комнаты; пусть новый хозяин заново применит их к живым ботам через `Bots.Get(id)` и `Bots.SetBehavior(bot, data)`. Не рассчитывайте, что настройки сами перейдут к нему.
+
+## Наборы `BotBehavior`
+
+В новых клиентах значения доступны как `BotBehavior` из `pixel_combats/room`. `None` не запускает автоматическое поведение.
+
+### Значения
+
+#### `None`
+
+```ts
+readonly None: BotBehavior // 0
+```
+
+Без автоматического поведения.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `Zombie`
+
+```ts
+readonly Zombie: BotBehavior // 1
+```
+
+Зомби бьёт руками.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `ZombieKnife`
+
+```ts
+readonly ZombieKnife: BotBehavior // 2
+```
+
+Зомби с ножом: быстрее, крепче и бьёт сильнее.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `Shooter`
+
+```ts
+readonly Shooter: BotBehavior // 3
+```
+
+Стрелок с MP5.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `Target`
+
+```ts
+readonly Target: BotBehavior // 4
+```
+
+Мишень: по умолчанию стоит и не стреляет.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+## Движение `BotMove`
+
+Значения доступны как `BotMove` из `pixel_combats/room`. Движение задаётся полем `BotBehaviorData.Move`.
+
+### Значения
+
+#### `Auto`
+
+```ts
+readonly Auto: BotMove // 0
+```
+
+Движение по правилам набора. Мишень не перемещается по горизонтали.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `Stand`
+
+```ts
+readonly Stand: BotMove // 1
+```
+
+Не перемещается по горизонтали.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `Jump`
+
+```ts
+readonly Jump: BotMove // 2
+```
+
+Прыгает на месте, когда стоит на земле.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `Strafe`
+
+```ts
+readonly Strafe: BotMove // 3
+```
+
+Бегает из стороны в сторону поперёк взгляда в момент включения поведения. У препятствия разворачивается раньше.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+## Настройки `BotBehaviorData`
+
+Возьмите готовый набор через `Bots.CreateBehaviorData(behavior)`, измените нужные поля и передайте объект в `Bots.SetBehavior(bot, data)`. Настройки применяются в момент вызова; изменение объекта после вызова само по себе не меняет бота.
+
+### Значения по умолчанию и диапазоны
+
+| Поле | `Zombie` | `ZombieKnife` | `Shooter` | `Target` | Допустимые значения |
+|---|---:|---:|---:|---:|---|
+| `Health` | 100 | 200 | 100 | 100 | 1–1000 |
+| `Speed`, клеток/с | 4 | 4,5 | 4 | 4 | 0,5–8 |
+| `Damage` за попадание | 20 | 40 | 8 | 8 | 1–100 |
+| `AttackPause`, с | 1 | 0,8 | 1 | 1 | 0,35–5 |
+| `SightRange`, клеток | 20 | 20 | 30 | 30 | 0–40 |
+| `HearRange`, клеток | 10 | 10 | 15 | 15 | 0–24 |
+| `Difficulty` | 1 | 1 | 1 | 1 | целое 1–3 |
+| `Move` | `Auto` | `Auto` | `Auto` | `Stand` | значения `BotMove` |
+| `StrafeWidth`, клеток | 4 | 4 | 4 | 4 | 1–10 |
+| `Attack` | `true` | `true` | `true` | `false` | `true` / `false` |
+| `DealDamage` | `true` | `true` | `true` | `true` | `true` / `false` |
+| `WakeOnSight`, `WakeOnNoise`, `WakeOnHit` | `true` | `true` | `true` | `true` | `true` / `false` |
+| `FriendlyTeam` | `""` | `""` | `""` | `""` | до 32 символов |
+
+`None` возвращает такие же настройки, как `Zombie`, кроме `Attack = false`; при применении этого набора остальные поля не используются. При `SetBehavior` числовые поля ограничиваются указанными пределами. Для дробных полей `NaN` и бесконечность заменяются значением набора. Неизвестное значение `Move` заменяется движением набора; неизвестное значение `Behavior` вызывает ошибку.
+
+### Поля
+
+#### `Behavior`
+
+```ts
+Behavior: BotBehavior
+```
+
+Выбранный набор. `BotBehavior.None` выключает поведение. Чтобы сменить набор вместе со значениями по умолчанию, вызовите `CreateBehaviorData` заново.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `Health`
+
+```ts
+Health: number
+```
+
+Максимум здоровья. При первом включении бот начинает с полного здоровья; перенастройка не лечит и обрезает текущее здоровье до нового максимума.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `Speed`
+
+```ts
+Speed: number
+```
+
+Скорость движения в клетках в секунду.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `Damage`
+
+```ts
+Damage: number
+```
+
+Урон за попадание. Чтобы не наносить урон, установите `DealDamage = false`, а не `Damage = 0`.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `AttackPause`
+
+```ts
+AttackPause: number
+```
+
+Пауза в секундах между ударами или от конца одной очереди до начала следующей.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `SightRange`
+
+```ts
+SightRange: number
+```
+
+Дальность зрения в клетках. Стрелок не стреляет за этим пределом.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `HearRange`
+
+```ts
+HearRange: number
+```
+
+Дальность слышимости выстрелов в клетках. Выстрел можно услышать за стеной.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `WakeOnSight`
+
+```ts
+WakeOnSight: boolean
+```
+
+Бот выбирает видимого врага в пределах `SightRange`. Выключение не мешает ему видеть уже выбранную цель.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `WakeOnNoise`
+
+```ts
+WakeOnNoise: boolean
+```
+
+Бот реагирует на начало стрельбы врага в пределах `HearRange`, а не на каждую пулю непрерывной очереди.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `WakeOnHit`
+
+```ts
+WakeOnHit: boolean
+```
+
+Бот реагирует, когда попадание живого врага снимает ему здоровье.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `Difficulty`
+
+```ts
+Difficulty: number
+```
+
+Сложность стрельбы: целое число от 1 до 3. Чем выше, тем быстрее первый выстрел после обнаружения цели и выше шанс попасть.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `FriendlyTeam`
+
+```ts
+FriendlyTeam: string
+```
+
+ID дружественной команды (с учётом регистра), до 32 символов. Её игроков бот не выбирает целью. Пустая строка — дружественной команды нет.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `Move`
+
+```ts
+Move: BotMove
+```
+
+Как двигается бот. Режим движения можно менять независимо от набора.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `StrafeWidth`
+
+```ts
+StrafeWidth: number
+```
+
+Полный размах бега из стороны в сторону в клетках. Например, 6 — по 3 клетки от середины в каждую сторону.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `Attack`
+
+```ts
+Attack: boolean
+```
+
+Разрешает боту бить или стрелять. Перемещение не выключает. Мишень с `Attack = false` не выбирает цель.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
+#### `DealDamage`
+
+```ts
+DealDamage: boolean
+```
+
+Разрешает наносить урон. При `false` атака видна, но здоровье игрока не снимается.
+
+**С версии:** 1.806 · **Где работает:** у всех
+
 ## Примеры
 
 ```js
@@ -404,6 +776,68 @@ function spawnBot(x, y, z) {
 		SkinId: 11
 	});
 	if (bot !== null) bot.Attack = true; // null у всех, кроме хозяина
+}
+```
+
+### Готовое поведение
+
+Каждый пример — отдельный фрагмент. Передайте в функцию живую куклу из `Bots.CreateHuman(data)` или `Bots.Get(id)`. `false` означает, что поведение не применилось. Импорт всего модуля позволяет пропустить новые вызовы на старых клиентах, где нет `BotBehavior` и `BotMove`.
+
+```js
+// Зомби стоит, пока попадание не снимет ему здоровье
+import * as room from 'pixel_combats/room';
+
+function wakeOnHit(bot) {
+    const { Bots, BotBehavior, Room } = room;
+    if (!Room.IsHost || typeof BotBehavior === 'undefined' ||
+        typeof Bots.CreateBehaviorData !== 'function' || typeof Bots.SetBehavior !== 'function') return false;
+    const data = Bots.CreateBehaviorData(BotBehavior.Zombie);
+    data.WakeOnSight = false;
+    data.WakeOnNoise = false;
+    return Bots.SetBehavior(bot, data);
+}
+```
+
+```js
+// Стрелок быстрее реагирует и чаще попадает
+import * as room from 'pixel_combats/room';
+
+function hardShooter(bot) {
+    const { Bots, BotBehavior, Room } = room;
+    if (!Room.IsHost || typeof BotBehavior === 'undefined' ||
+        typeof Bots.CreateBehaviorData !== 'function' || typeof Bots.SetBehavior !== 'function') return false;
+    const data = Bots.CreateBehaviorData(BotBehavior.Shooter);
+    data.Difficulty = 3;
+    return Bots.SetBehavior(bot, data);
+}
+```
+
+```js
+// Мишень бегает из стороны в сторону на открытом участке
+import * as room from 'pixel_combats/room';
+
+function movingTarget(bot) {
+    const { Bots, BotBehavior, BotMove, Room } = room;
+    if (!Room.IsHost || typeof BotBehavior === 'undefined' || typeof BotMove === 'undefined' ||
+        typeof Bots.CreateBehaviorData !== 'function' || typeof Bots.SetBehavior !== 'function') return false;
+    const data = Bots.CreateBehaviorData(BotBehavior.Target);
+    data.Move = BotMove.Strafe;
+    data.StrafeWidth = 6;
+    return Bots.SetBehavior(bot, data);
+}
+```
+
+```js
+// Стрелок открывает огонь, но не ранит игроков
+import * as room from 'pixel_combats/room';
+
+function harmlessShooter(bot) {
+    const { Bots, BotBehavior, Room } = room;
+    if (!Room.IsHost || typeof BotBehavior === 'undefined' ||
+        typeof Bots.CreateBehaviorData !== 'function' || typeof Bots.SetBehavior !== 'function') return false;
+    const data = Bots.CreateBehaviorData(BotBehavior.Shooter);
+    data.DealDamage = false;
+    return Bots.SetBehavior(bot, data);
 }
 ```
 

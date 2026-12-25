@@ -1,6 +1,6 @@
 # Api/ скопирован из клиента Pixel Combats скриптом tools/sync_api.py. Руками не править.
 # Проверка: python -I -X utf8 tools/sync_api.py --verify-stamp
-client_commit: ac29576dfc0fff1b4d94d2af2d87e15846c577cd
+client_commit: 02b439ec910ec0aec41fef6869d6950adba75450
 client_version: 1.806
 files:
 8d8dc64fff41161023dd5c18913605428d3d9879612da40917a4f86d75fc70cc  Basic/ILogService.cs
@@ -46,7 +46,7 @@ fe3817183612c8591631b5b36cb04e3673d983df000ad57db1c09a6b6386ca02  RoomServer/Ser
 c85581a312c68310d253e850d797d2bd3476d82f6102e7f8ae4e4f07e8dc8247  RoomServer/Services/Areas/ITagsSet.cs
 48ebe08ec113e16fa0ee8dd454bbebd037b1727db968635282233912d6eaf146  RoomServer/Services/Areas/Triggers/IAreaPlayerTriggerService.cs
 c2bf1a94c198063502823f6fb28608a63225093d073046ab262cc1400db7a449  RoomServer/Services/Areas/View/IAreaViewService.cs
-ed6cc41227fafba54d58d2a899cc6cb1a21ad979adeec40a4aa80527f2a5b25f  RoomServer/Services/Bots/IBotsService.cs
+2e9692a0f8742835d7ac046c47a8128a1a40569d0c4d554e3ed6f7adbfd4358b  RoomServer/Services/Bots/IBotsService.cs
 0b1877e9135e273bd344925acb29cd640a3e62c472a3db1d60b01633a48ee5a5  RoomServer/Services/BreackGraph/IBreackGraphService.cs
 f826e3631fa7957a8fbff5a3e990322d915896131b55d383b83f7e60673dc4d2  RoomServer/Services/Build/IBlockEditData.cs
 bf3287c2fbdd112960eb1db38374496f2538a404c8c5c1887e139f933f9d9706  RoomServer/Services/Build/IBlocksSet.cs
