@@ -1,0 +1,9 @@
+{
+  "ApiVersion": 2,
+  "Name": "Пример: волны зомби",
+  "Description": "Отбивайтесь от всё более многочисленных волн зомби.",
+  "StartClientVersion": 733,
+  "MapFilter": {
+    "IsBlank": false
+  }
+}

@@ -746,6 +746,8 @@ DealDamage: boolean
 
 ## Примеры
 
+Готовые режимы с точками появления из зон карты: [тир](../../Examples/bot-range/README.md) и [волны зомби](../../Examples/zombie-waves/README.md).
+
 ```js
 // пул ботов, учёт в OnNewBot, очки за убийство бота и создание бота у хозяина
 import { Bots, Players } from 'pixel_combats/room';

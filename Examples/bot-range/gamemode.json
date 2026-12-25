@@ -1,0 +1,9 @@
+{
+  "ApiVersion": 2,
+  "Name": "Пример: тир",
+  "Description": "Три мишени с разным движением и стрелок, который не ранит игроков.",
+  "StartClientVersion": 733,
+  "MapFilter": {
+    "IsBlank": false
+  }
+}
