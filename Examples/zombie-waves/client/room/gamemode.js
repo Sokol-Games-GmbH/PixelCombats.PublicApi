@@ -5,7 +5,7 @@ const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Roo
 const SPAWN_TAG = 'zombie-spawn';
 const MAX_BOTS = 20;
 const PAUSE = 4; // Погибшие занимают места до удаления.
-const RECOVERY = 15; // Сверка после смены хозяина, не запуск волн по расписанию.
+const RECHECK = 15; // Сверяем состояние текущей волны.
 const hint = Ui.GetContext().Hint;
 
 function show(text) {
@@ -36,6 +36,10 @@ function startWaves() {
     const state = Properties.GetContext().Get('ZombieWave');
     const zombie = Bots.CreateBehaviorData(BotBehavior.Zombie);
     const knife = Bots.CreateBehaviorData(BotBehavior.ZombieKnife);
+    if (zombie.Team === undefined || knife.Team === undefined) {
+        return show('Для волн зомби нужна версия 1.806 или новее');
+    }
+    zombie.Team = knife.Team = 'Zombies';
     let points = [];
 
     function readMap() {
@@ -65,11 +69,14 @@ function startWaves() {
         for (let i = 0; i < count; i++) {
             const bot = Bots.CreateHuman({ Position: points[i] });
             if (!bot) break;
+            if (!Bots.SetBehavior(bot, i % 3 === 1 ? knife : zombie)) {
+                bot.Destroy();
+                break;
+            }
             ids.push(bot.Id);
-            Bots.SetBehavior(bot, i % 3 === 1 ? knife : zombie);
         }
         if (ids.length === 0) return;
-        // Одна запись на волну: номер и порядок позволяют восстановить наборы по ID.
+        // Номер волны и ID её зомби нужны и следующему хозяину.
         state.Value = JSON.stringify({ number, ids });
         show('Волна ' + number + ': ' + ids.length + ' зомби');
     }
@@ -87,29 +94,21 @@ function startWaves() {
             if (Players.All.some(player => player.IsAlive)) startFirst();
             return;
         }
-        const { ids } = waveState();
-        let alive = false;
-        for (let i = 0; i < ids.length; i++) {
-            const bot = Bots.Get(ids[i]);
-            if (!bot || !bot.Alive) continue;
-            alive = true;
-            const withKnife = i % 3 === 1;
-            const expected = withKnife ? BotBehavior.ZombieKnife : BotBehavior.Zombie;
-            if (bot.Behavior !== undefined && bot.Behavior !== expected) {
-                Bots.SetBehavior(bot, withKnife ? knife : zombie);
-            }
-        }
-        // Если хозяин сменился в момент гибели последнего зомби, пауза не потеряется.
-        if (!alive && !next.IsStarted) next.Restart(PAUSE);
+        // Запускаем паузу, если волна закончилась в момент смены хозяина.
+        if (waveState().ids.every(id => {
+            const bot = Bots.Get(id);
+            return !bot || !bot.Alive;
+        }) && !next.IsStarted) next.Restart(PAUSE);
     }
 
-    Bots.OnBotDeath.Add(data => {
+    function finishIfLast(bot) {
         if (Room.IsHost !== true || !state.Value || next.IsStarted) return;
         const { ids } = waveState();
-        if (!ids.includes(data.Bot.Id)) return;
-        // Не ждём, пока погибший исчезнет из списка или освободит место.
-        if (!Bots.Alive.some(bot => bot.Id !== data.Bot.Id)) next.Restart(PAUSE);
-    });
+        if (!ids.includes(bot.Id)) return;
+        if (!Bots.Alive.some(other => other.Id !== bot.Id && ids.includes(other.Id))) next.Restart(PAUSE);
+    }
+    Bots.OnBotDeath.Add(data => finishIfLast(data.Bot));
+    Bots.OnBotRemove.Add(finishIfLast);
     next.OnTimer.Add(spawnWave);
     recovery.OnTimer.Add(() => maintain(true));
     Spawns.OnSpawn.Add(startFirst);
@@ -117,5 +116,5 @@ function startWaves() {
     readMap();
     maintain(false);
     // Запись действует только у хозяина, обработчики готовы у каждого игрока.
-    if (!recovery.IsStarted) recovery.RestartLoop(RECOVERY);
+    if (!recovery.IsStarted) recovery.RestartLoop(RECHECK);
 }

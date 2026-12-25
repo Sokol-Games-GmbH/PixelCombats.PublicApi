@@ -3,7 +3,7 @@ import * as room from 'pixel_combats/room';
 
 const { AreaService, Bots, BotBehavior, BotMove, Inventory, LeaderBoard, Map, Properties, Room, Teams, Timers, Ui } = room;
 const RESPAWN = 4; // Секунды: даём погибшей кукле исчезнуть.
-const RECOVERY = 15; // Редкая сверка нужна при смене хозяина, не для движения.
+const RECHECK = 15; // Сверяем, какие мишени ещё на месте.
 const KILLS = 'RangeKills';
 const hint = Ui.GetContext().Hint;
 
@@ -40,6 +40,8 @@ function startRange() {
     ].map(([tag, move]) => ({ tag, move, id: properties.Get(tag), timer: timers.Get(tag) }));
     for (const slot of slots) {
         slot.data = Bots.CreateBehaviorData(slot.move === null ? BotBehavior.Shooter : BotBehavior.Target);
+        if (slot.data.Team === undefined) return show('Для тира нужна версия 1.806 или новее');
+        slot.data.Team = 'Targets';
         if (slot.move === null) {
             if (slot.data.DealDamage === undefined) return show('Для тира нужна версия 1.806 или новее');
             slot.data.DealDamage = false; // Выстрелы видны, но не ранят.
@@ -66,8 +68,12 @@ function startRange() {
         if (Room.IsHost !== true || Bots.Count >= Bots.MaxBehaviorBots) return false;
         const bot = Bots.CreateHuman({ Position: slot.position, LookAt: lookAt });
         if (!bot) return false;
+        if (!Bots.SetBehavior(bot, slot.data)) {
+            bot.Destroy();
+            return false;
+        }
         slot.id.Value = bot.Id; // Новый хозяин найдёт куклу по этому номеру.
-        return Bots.SetBehavior(bot, slot.data);
+        return true;
     }
     function update(slot) {
         if (slot.timer.IsStarted) return;
@@ -75,10 +81,6 @@ function startRange() {
         const bot = typeof id === 'number' ? Bots.Get(id) : null;
         if (!bot) spawn(slot);
         else if (!bot.Alive) slot.timer.Restart(RESPAWN);
-        else if (bot.Behavior !== undefined &&
-            bot.Behavior !== (slot.move === null ? BotBehavior.Shooter : BotBehavior.Target)) {
-            Bots.SetBehavior(bot, slot.data);
-        }
     }
     function maintain(reportMissing) {
         if (Room.IsHost !== true) return;
@@ -109,5 +111,5 @@ function startRange() {
     Map.OnLoad.Add(() => maintain(true));
     maintain(false);
     // У гостей запуск таймера игнорируется, подписка остаётся для будущего хозяина.
-    if (!recovery.IsStarted) recovery.RestartLoop(RECOVERY);
+    if (!recovery.IsStarted) recovery.RestartLoop(RECHECK);
 }

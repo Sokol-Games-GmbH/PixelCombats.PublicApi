@@ -150,14 +150,14 @@ namespace PixelCombats.Api.RoomServer.Services.Bots
 
 	/// <summary>
 	/// Настройки поведения. Получите их через Bots.CreateBehaviorData и измените нужные поля.
-	/// Числа вне диапазона ограничиваются, а NaN и бесконечность заменяются значениями набора.
+	/// Числа вне диапазона ограничиваются. В дробных полях NaN и бесконечность заменяются значениями набора.
 	/// <para>с версии клиента 1.806</para>
 	/// </summary>
 	[ScriptAllowed]
 	[ScriptType("BotBehaviorData", ScriptModuleNames.ROOM_API)]
 	public sealed class BotBehaviorData
 	{
-		/// <summary>Набор поведения. None возвращает обычного бота.</summary>
+		/// <summary>Набор поведения. None выключает поведение, не возвращая прежнее оружие.</summary>
 		public BotBehavior Behavior;
 		/// <summary>Максимальное здоровье: 1–1000; по умолчанию 100, у зомби с ножом 200.</summary>
 		public float Health;
@@ -173,19 +173,19 @@ namespace PixelCombats.Api.RoomServer.Services.Bots
 		public float HearRange;
 		/// <summary>Просыпается при виде врага. По умолчанию включено.</summary>
 		public bool WakeOnSight;
-		/// <summary>Просыпается от выстрела врага. По умолчанию включено.</summary>
+		/// <summary>Просыпается, услышав начало стрельбы врага. По умолчанию включено.</summary>
 		public bool WakeOnNoise;
-		/// <summary>Просыпается при попадании врага. По умолчанию включено.</summary>
+		/// <summary>Просыпается, получив урон от живого врага. По умолчанию включено.</summary>
 		public bool WakeOnHit;
-		/// <summary>Сложность стрельбы: 1–3; по умолчанию 1.</summary>
+		/// <summary>Сложность стрельбы: целое число 1–3; по умолчанию 1.</summary>
 		public int Difficulty;
-		/// <summary>ID команды, которую бот не атакует. До 32 символов; пустая строка — без дружественной команды.</summary>
-		public string FriendlyTeam;
+		/// <summary>ID команды бота, до 32 символов. По умолчанию пусто — враг всем. Своих бот не атакует; их урон по нему зависит от FriendlyFire.</summary>
+		public string Team;
 		/// <summary>Как движется бот. По умолчанию Auto, у мишени Stand.</summary>
 		public BotMove Move;
 		/// <summary>Полный размах бега влево-вправо в клетках: 1–10; по умолчанию 4.</summary>
 		public float StrafeWidth;
-		/// <summary>Разрешает ботам бить и стрелять. По умолчанию включено, у мишени выключено.</summary>
+		/// <summary>Разрешает бить и стрелять. По умолчанию выключено у Target и None, включено у остальных наборов.</summary>
 		public bool Attack;
 		/// <summary>Разрешает наносить урон. Если выключено, атака только видна. По умолчанию включено.</summary>
 		public bool DealDamage;
@@ -246,8 +246,8 @@ namespace PixelCombats.Api.RoomServer.Services.Bots
 		/// </summary>
 		BotBehaviorData CreateBehaviorData(BotBehavior behavior);
 		/// <summary>
-		/// Включает или перенастраивает поведение. None выключает его. Только хозяин комнаты может вызвать этот метод.
-		/// <para>Возвращает false для мёртвого или чужого бота либо при достижении предела для нового бота с поведением.</para>
+		/// Включает или перенастраивает поведение у хозяина комнаты. None выключает его, не возвращая прежнее оружие.
+		/// <para>Возвращает false без изменений у гостя, для мёртвого или чужого бота либо при достижении предела для нового бота с поведением.</para>
 		/// <para>с версии клиента 1.806</para>
 		/// <para>На старых клиентах сначала проверьте <c>typeof Bots.SetBehavior === "function"</c>.</para>
 		/// </summary>
