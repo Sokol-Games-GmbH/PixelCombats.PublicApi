@@ -1,6 +1,6 @@
 # Api/ скопирован из клиента Pixel Combats скриптом tools/sync_api.py. Руками не править.
 # Проверка: python -I -X utf8 tools/sync_api.py --verify-stamp
-client_commit: a761308eea3928433073f32511d35d74039159c5
+client_commit: efc30235d83dd42133868f415d8e5515082713c0
 client_version: 1.806
 files:
 8d8dc64fff41161023dd5c18913605428d3d9879612da40917a4f86d75fc70cc  Basic/ILogService.cs

@@ -15,7 +15,7 @@
 - Версия выше 1.741 — член новый. Проверяйте его наличие в коде режима и поднимайте
   `StartClientVersion`. Как это делать, смотрите в [совместимости](concepts/compatibility.md).
 - `StartClientVersion` в `gamemode.json` — число после точки: для 1.800 это `800`.
-- Версии 1.806, 1.807 на момент составления таблицы ещё не вышли в магазине.
+- Версия 1.807 на момент составления таблицы ещё не вышла в магазине.
 - Имена членов пишите точно как здесь: регистр букв важен.
 
 ## Новые члены (нет в 1.740/1.741)
@@ -25,29 +25,29 @@
 | `All` | [AreaEffectService](#areaeffectservice) | свойство | 1.805 |
 | `Get` | [AreaEffectService](#areaeffectservice) | метод | 1.805 |
 | `OnEffect` | [AreaEffectService](#areaeffectservice) | событие | 1.805 |
-| `BotBehavior` | [BotBehavior](#botbehavior) | перечисление | 1.806 (ещё не вышла) |
-| `None` | [BotBehavior](#botbehavior) | поле | 1.806 (ещё не вышла) |
-| `Shooter` | [BotBehavior](#botbehavior) | поле | 1.806 (ещё не вышла) |
-| `Target` | [BotBehavior](#botbehavior) | поле | 1.806 (ещё не вышла) |
-| `Zombie` | [BotBehavior](#botbehavior) | поле | 1.806 (ещё не вышла) |
-| `ZombieKnife` | [BotBehavior](#botbehavior) | поле | 1.806 (ещё не вышла) |
+| `BotBehavior` | [BotBehavior](#botbehavior) | перечисление | 1.806 |
+| `None` | [BotBehavior](#botbehavior) | поле | 1.806 |
+| `Shooter` | [BotBehavior](#botbehavior) | поле | 1.806 |
+| `Target` | [BotBehavior](#botbehavior) | поле | 1.806 |
+| `Zombie` | [BotBehavior](#botbehavior) | поле | 1.806 |
+| `ZombieKnife` | [BotBehavior](#botbehavior) | поле | 1.806 |
 | `ZombieShooter` | [BotBehavior](#botbehavior) | поле | 1.807 (ещё не вышла) |
-| `Attack` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
-| `AttackPause` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
-| `Behavior` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
-| `Damage` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
-| `DealDamage` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
-| `Difficulty` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
-| `Health` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
-| `HearRange` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
-| `Move` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
-| `SightRange` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
-| `Speed` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
-| `StrafeWidth` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
-| `Team` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
-| `WakeOnHit` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
-| `WakeOnNoise` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
-| `WakeOnSight` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 (ещё не вышла) |
+| `Attack` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
+| `AttackPause` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
+| `Behavior` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
+| `Damage` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
+| `DealDamage` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
+| `Difficulty` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
+| `Health` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
+| `HearRange` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
+| `Move` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
+| `SightRange` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
+| `Speed` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
+| `StrafeWidth` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
+| `Team` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
+| `WakeOnHit` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
+| `WakeOnNoise` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
+| `WakeOnSight` | [BotBehaviorData](#botbehaviordata) | поле | 1.806 |
 | `BotDuty` | [BotDuty](#botduty) | перечисление | 1.807 (ещё не вышла) |
 | `Guard` | [BotDuty](#botduty) | поле | 1.807 (ещё не вышла) |
 | `None` | [BotDuty](#botduty) | поле | 1.807 (ещё не вышла) |
@@ -58,14 +58,14 @@
 | `PauseSeconds` | [BotDutyData](#botdutydata) | поле | 1.807 (ещё не вышла) |
 | `Points` | [BotDutyData](#botdutydata) | поле | 1.807 (ещё не вышла) |
 | `WalkSpeed` | [BotDutyData](#botdutydata) | поле | 1.807 (ещё не вышла) |
-| `Auto` | [BotMove](#botmove) | поле | 1.806 (ещё не вышла) |
-| `BotMove` | [BotMove](#botmove) | перечисление | 1.806 (ещё не вышла) |
-| `Jump` | [BotMove](#botmove) | поле | 1.806 (ещё не вышла) |
-| `Stand` | [BotMove](#botmove) | поле | 1.806 (ещё не вышла) |
-| `Strafe` | [BotMove](#botmove) | поле | 1.806 (ещё не вышла) |
-| `CreateBehaviorData` | [Bots](#bots) | метод | 1.806 (ещё не вышла) |
-| `MaxBehaviorBots` | [Bots](#bots) | свойство | 1.806 (ещё не вышла) |
-| `SetBehavior` | [Bots](#bots) | метод | 1.806 (ещё не вышла) |
+| `Auto` | [BotMove](#botmove) | поле | 1.806 |
+| `BotMove` | [BotMove](#botmove) | перечисление | 1.806 |
+| `Jump` | [BotMove](#botmove) | поле | 1.806 |
+| `Stand` | [BotMove](#botmove) | поле | 1.806 |
+| `Strafe` | [BotMove](#botmove) | поле | 1.806 |
+| `CreateBehaviorData` | [Bots](#bots) | метод | 1.806 |
+| `MaxBehaviorBots` | [Bots](#bots) | свойство | 1.806 |
+| `SetBehavior` | [Bots](#bots) | метод | 1.806 |
 | `TrySetDuty` | [Bots](#bots) | метод | 1.807 (ещё не вышла) |
 | `Green` | [BuildBlocksSet](#buildblocksset) | свойство | 1.805 |
 | `SeeThroughWallsTypes` | [contextedProperties](#contextedproperties) | перечисление | 1.800 |
@@ -81,9 +81,9 @@
 | `Solid` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
 | `Teams` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
 | `TickSec` | [IAreaEffect](#iareaeffect) | свойство | 1.805 |
-| `Behavior` | [IBot](#ibot) | свойство | 1.806 (ещё не вышла) |
-| `Health` | [IBot](#ibot) | свойство | 1.806 (ещё не вышла) |
-| `ChatMaxLength` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.806 (ещё не вышла) |
+| `Behavior` | [IBot](#ibot) | свойство | 1.806 |
+| `Health` | [IBot](#ibot) | свойство | 1.806 |
+| `ChatMaxLength` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.806 |
 | `JumpHeightMul` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.805 |
 | `MoveSpeedMul` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.805 |
 | `PumpLevel` | [IContextedPropertiesContext](#icontextedpropertiescontext) | свойство | 1.805 |
@@ -344,12 +344,12 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `BotBehavior` | перечисление | 1.806 (ещё не вышла) | нет |
-| `None` | поле | 1.806 (ещё не вышла) | нет |
-| `Shooter` | поле | 1.806 (ещё не вышла) | нет |
-| `Target` | поле | 1.806 (ещё не вышла) | нет |
-| `Zombie` | поле | 1.806 (ещё не вышла) | нет |
-| `ZombieKnife` | поле | 1.806 (ещё не вышла) | нет |
+| `BotBehavior` | перечисление | 1.806 | нет |
+| `None` | поле | 1.806 | нет |
+| `Shooter` | поле | 1.806 | нет |
+| `Target` | поле | 1.806 | нет |
+| `Zombie` | поле | 1.806 | нет |
+| `ZombieKnife` | поле | 1.806 | нет |
 | `ZombieShooter` | поле | 1.807 (ещё не вышла) | нет |
 
 ## BotBehaviorData
@@ -358,22 +358,22 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `Attack` | поле | 1.806 (ещё не вышла) | нет |
-| `AttackPause` | поле | 1.806 (ещё не вышла) | нет |
-| `Behavior` | поле | 1.806 (ещё не вышла) | нет |
-| `Damage` | поле | 1.806 (ещё не вышла) | нет |
-| `DealDamage` | поле | 1.806 (ещё не вышла) | нет |
-| `Difficulty` | поле | 1.806 (ещё не вышла) | нет |
-| `Health` | поле | 1.806 (ещё не вышла) | нет |
-| `HearRange` | поле | 1.806 (ещё не вышла) | нет |
-| `Move` | поле | 1.806 (ещё не вышла) | нет |
-| `SightRange` | поле | 1.806 (ещё не вышла) | нет |
-| `Speed` | поле | 1.806 (ещё не вышла) | нет |
-| `StrafeWidth` | поле | 1.806 (ещё не вышла) | нет |
-| `Team` | поле | 1.806 (ещё не вышла) | нет |
-| `WakeOnHit` | поле | 1.806 (ещё не вышла) | нет |
-| `WakeOnNoise` | поле | 1.806 (ещё не вышла) | нет |
-| `WakeOnSight` | поле | 1.806 (ещё не вышла) | нет |
+| `Attack` | поле | 1.806 | нет |
+| `AttackPause` | поле | 1.806 | нет |
+| `Behavior` | поле | 1.806 | нет |
+| `Damage` | поле | 1.806 | нет |
+| `DealDamage` | поле | 1.806 | нет |
+| `Difficulty` | поле | 1.806 | нет |
+| `Health` | поле | 1.806 | нет |
+| `HearRange` | поле | 1.806 | нет |
+| `Move` | поле | 1.806 | нет |
+| `SightRange` | поле | 1.806 | нет |
+| `Speed` | поле | 1.806 | нет |
+| `StrafeWidth` | поле | 1.806 | нет |
+| `Team` | поле | 1.806 | нет |
+| `WakeOnHit` | поле | 1.806 | нет |
+| `WakeOnNoise` | поле | 1.806 | нет |
+| `WakeOnSight` | поле | 1.806 | нет |
 
 ## BotDuty
 
@@ -405,11 +405,11 @@
 
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
-| `Auto` | поле | 1.806 (ещё не вышла) | нет |
-| `BotMove` | перечисление | 1.806 (ещё не вышла) | нет |
-| `Jump` | поле | 1.806 (ещё не вышла) | нет |
-| `Stand` | поле | 1.806 (ещё не вышла) | нет |
-| `Strafe` | поле | 1.806 (ещё не вышла) | нет |
+| `Auto` | поле | 1.806 | нет |
+| `BotMove` | перечисление | 1.806 | нет |
+| `Jump` | поле | 1.806 | нет |
+| `Stand` | поле | 1.806 | нет |
+| `Strafe` | поле | 1.806 | нет |
 
 ## Bots
 
@@ -420,15 +420,15 @@
 | `Alive` | свойство | ≤1.733 | да |
 | `All` | свойство | ≤1.733 | да |
 | `Count` | свойство | ≤1.733 | да |
-| `CreateBehaviorData` | метод | 1.806 (ещё не вышла) | нет |
+| `CreateBehaviorData` | метод | 1.806 | нет |
 | `CreateHuman` | метод | ≤1.733 | да |
 | `Get` | метод | ≤1.733 | да |
-| `MaxBehaviorBots` | свойство | 1.806 (ещё не вышла) | нет |
+| `MaxBehaviorBots` | свойство | 1.806 | нет |
 | `OnBotDeath` | событие | ≤1.733 | да |
 | `OnBotRemove` | событие | ≤1.733 | да |
 | `OnNewBot` | событие | ≤1.733 | да |
 | `PoolSize` | свойство | ≤1.733 | да |
-| `SetBehavior` | метод | 1.806 (ещё не вышла) | нет |
+| `SetBehavior` | метод | 1.806 | нет |
 | `TrySetDuty` | метод | 1.807 (ещё не вышла) | нет |
 
 ## BreackGraph
@@ -710,9 +710,9 @@
 |---|---|---|---|
 | `Alive` | свойство | ≤1.733 | да |
 | `Attack` | свойство | ≤1.733 | да |
-| `Behavior` | свойство | 1.806 (ещё не вышла) | нет |
+| `Behavior` | свойство | 1.806 | нет |
 | `Destroy` | метод | ≤1.733 | да |
-| `Health` | свойство | 1.806 (ещё не вышла) | нет |
+| `Health` | свойство | 1.806 | нет |
 | `Id` | свойство | ≤1.733 | да |
 | `LookAt` | метод | ≤1.733 | да |
 | `LookDirection` | свойство | ≤1.733 | да |
@@ -764,7 +764,7 @@
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `BuildSpeed` | свойство | ≤1.733 | да |
-| `ChatMaxLength` | свойство | 1.806 (ещё не вышла) | нет |
+| `ChatMaxLength` | свойство | 1.806 | нет |
 | `InventoryType` | свойство | ≤1.733 | да |
 | `JumpHeightMul` | свойство | 1.805 | нет |
 | `MaxHp` | свойство | ≤1.733 | да |
