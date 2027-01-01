@@ -9,7 +9,8 @@
     "1.805"
   ],
   "unreleased": [
-    "1.806"
+    "1.806",
+    "1.807"
   ],
   "oldest_supported": "1.740",
   "service_pages": {
@@ -32,6 +33,8 @@
     "TeamPropertyBinding": "basic-types.md",
     "BotBehavior": "bots.md",
     "BotBehaviorData": "bots.md",
+    "BotDuty": "bots.md",
+    "BotDutyData": "bots.md",
     "BotMove": "bots.md",
     "Bots": "bots.md",
     "HumanBotSpawnData": "bots.md",
