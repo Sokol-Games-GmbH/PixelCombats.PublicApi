@@ -107,6 +107,38 @@ namespace PixelCombats.Api.RoomServer.Services.Bots
 		Shooter = 3,
 		/// <summary>Мишень: по умолчанию стоит и не стреляет.</summary>
 		Target = 4,
+		/// <summary>Зомби с MP5: стреляет на бегу и не отступает. С версии клиента 1.807.</summary>
+		ZombieShooter = 5,
+	}
+
+	/// <summary>Занятие бота вне боя. С версии клиента 1.807.</summary>
+	public enum BotDuty { None = 0, Guard = 1, Patrol = 2, Wander = 3 }
+
+	[ScriptAllowed]
+	[ScriptType("BotDuty", ScriptModuleNames.ROOM_API)]
+	public static class BotDutyValues
+	{
+		public const BotDuty None = BotDuty.None;
+		public const BotDuty Guard = BotDuty.Guard;
+		public const BotDuty Patrol = BotDuty.Patrol;
+		public const BotDuty Wander = BotDuty.Wander;
+	}
+
+	/// <summary>Задание для бота с автоматическим движением. С версии клиента 1.807.</summary>
+	[ScriptAllowed]
+	[ScriptType("BotDutyData", ScriptModuleNames.ROOM_API)]
+	public sealed class BotDutyData
+	{
+		/// <summary>None снимает задание, Guard охраняет пост, Patrol обходит точки по порядку, Wander бродит в прямоугольнике.</summary>
+		public BotDuty Kind;
+		/// <summary>Координаты ног: одна точка поста, от 2 до 8 точек маршрута или два противоположных угла прямоугольника на одной высоте.</summary>
+		public Vector3[] Points;
+		/// <summary>Скорость вне боя. Ноль — половина боевой скорости.</summary>
+		public float WalkSpeed;
+		/// <summary>Остановка в точке в секундах, от 0 до 30.</summary>
+		public float PauseSeconds = 2;
+		/// <summary>Сколько секунд ждать после потери контакта перед возвратом, от 1 до 30.</summary>
+		public float LoseContactSeconds = 5;
 	}
 
 	/// <summary>
@@ -135,6 +167,7 @@ namespace PixelCombats.Api.RoomServer.Services.Bots
 		public const BotBehavior ZombieKnife = BotBehavior.ZombieKnife;
 		public const BotBehavior Shooter = BotBehavior.Shooter;
 		public const BotBehavior Target = BotBehavior.Target;
+		public const BotBehavior ZombieShooter = BotBehavior.ZombieShooter;
 	}
 
 	/// <summary>Значения BotMove для JavaScript.</summary>
@@ -252,6 +285,9 @@ namespace PixelCombats.Api.RoomServer.Services.Bots
 		/// <para>На старых клиентах сначала проверьте <c>typeof Bots.SetBehavior === "function"</c>.</para>
 		/// </summary>
 		bool SetBehavior(IBot bot, BotBehaviorData data);
+
+		/// <summary>Задаёт или снимает занятие вне боя у живого бота с автоматическим движением. Только у хозяина комнаты. При отказе возвращает false и сохраняет прежнее задание. С версии клиента 1.807.</summary>
+		bool TrySetDuty(IBot bot, BotDutyData duty);
 		/// <summary>
 		/// Не более 20 ботов с поведением; погибшие считаются до удаления.
 		/// <para>с версии клиента 1.806</para>

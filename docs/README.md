@@ -6,7 +6,7 @@
 
 - [Первый режим за 10 минут](getting-started.md) — от пустой папки до режима в игре.
 - [Пакет режима](mode-package.md) — `gamemode.json`, папка `client/`, модули `pixel_combats/*`, локализация, публикация и обновление.
-- [Примеры режимов](../Examples/README.md) — готовые пакеты, в том числе [тир](../Examples/bot-range/README.md) и [волны зомби](../Examples/zombie-waves/README.md).
+- [Примеры режимов](../Examples/README.md) — готовые пакеты, в том числе [тир](../Examples/bot-range/README.md), [волны зомби](../Examples/zombie-waves/README.md) и [задания ботов](../Examples/bot-patrol/README.md).
 
 ## Как устроено
 
@@ -32,7 +32,7 @@
 - [Interact](api/interact.md) — кнопка «Использовать» в зоне (двери, рычаги); с версии 1.805.
 - [Inventory](api/inventory.md) — доступное оружие, бесконечный запас патронов, выдача оружия, лечение.
 - [contextedProperties](api/contexted-properties.md) — свойства бойца: максимум здоровья, скин, стартовый набор оружия и другие.
-- [Bots](api/bots.md) — куклы: создать, настроить готовое поведение и узнать о смерти.
+- [Bots](api/bots.md) — куклы: создать, настроить поведение и задания вне боя, узнать о смерти.
 - [Properties](api/properties.md) — синхронизируемые свойства комнаты, команды и игрока.
 - [Timers](api/timers.md) — отложенные и повторяющиеся действия, фазы матча.
 

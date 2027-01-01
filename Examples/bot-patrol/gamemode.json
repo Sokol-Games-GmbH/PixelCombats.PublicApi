@@ -1,0 +1,9 @@
+{
+  "ApiVersion": 2,
+  "Name": "Пример: задания ботов",
+  "Description": "Выберите одну из трёх команд и встретите охрану, патрули и зомби-стрелка.",
+  "StartClientVersion": 807,
+  "MapFilter": {
+    "IsBlank": false
+  }
+}
