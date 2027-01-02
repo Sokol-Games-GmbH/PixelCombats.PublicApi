@@ -5,7 +5,7 @@
 Здесь видно, с какой версии клиента Pixel Combats работает каждый член API режимов
 и есть ли он у игроков на старых версиях 1.740/1.741.
 
-Всего строк: 651. Новых (нет в 1.740/1.741): 88.
+Всего строк: 655. Новых (нет в 1.740/1.741): 92.
 
 ## Как читать
 
@@ -107,6 +107,10 @@
 | `ClientVersion` | [IPlayerPropertiesContext](#iplayerpropertiescontext) | свойство | 1.805 |
 | `AutoRespawn` | [ISpawnContext](#ispawncontext) | свойство | 1.805 |
 | `Weight` | [LeaderBoardPlayerItem](#leaderboardplayeritem) | поле | 1.805 |
+| `OnAction` | [ModeUi](#modeui) | событие | 1.807 (ещё не вышла) |
+| `TryResolve` | [ModeUi](#modeui) | метод | 1.807 (ещё не вышла) |
+| `TrySetView` | [ModeUi](#modeui) | метод | 1.807 (ещё не вышла) |
+| `WatchView` | [ModeUi](#modeui) | метод | 1.807 (ещё не вышла) |
 | `MinClientVersion` | [Players](#players) | свойство | 1.805 |
 | `IsHost` | [Room](#room) | свойство | 1.805 |
 | `IsMasterClient` | [Room](#room) | свойство | 1.805 |
@@ -211,6 +215,7 @@
 - [Map](#map)
 - [MapEditor](#mapeditor)
 - [menu](#menu)
+- [ModeUi](#modeui)
 - [msg](#msg)
 - [NewGame](#newgame)
 - [NewGameData](#newgamedata)
@@ -1455,6 +1460,17 @@
 | Член | Вид | С версии | Есть в 1.740/1.741 |
 |---|---|---|---|
 | `ItemsService` | свойство | ≤1.733 | да |
+
+## ModeUi
+
+Страница в справочнике: [ModeUi](api/mode-ui.md).
+
+| Член | Вид | С версии | Есть в 1.740/1.741 |
+|---|---|---|---|
+| `OnAction` | событие | 1.807 (ещё не вышла) | нет |
+| `TryResolve` | метод | 1.807 (ещё не вышла) | нет |
+| `TrySetView` | метод | 1.807 (ещё не вышла) | нет |
+| `WatchView` | метод | 1.807 (ещё не вышла) | нет |
 
 ## msg
 

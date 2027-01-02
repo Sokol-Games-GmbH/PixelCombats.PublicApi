@@ -1,0 +1,7 @@
+{
+  "ApiVersion": 2,
+  "Name": "Shop/Title",
+  "Description": "Shop/Intro",
+  "DefaultLang": "en",
+  "StartClientVersion": 805
+}

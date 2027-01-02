@@ -1,0 +1,13 @@
+{
+  "Shop/Title": "Practice shop",
+  "Shop/Intro": "Browse both cards anywhere. To buy, stand on the pad for the selected slot.",
+  "Shop/Coins": "Match coins",
+  "Shop/Main": "Primary weapon",
+  "Shop/Secondary": "Pistol",
+  "Shop/Access": "Unlock slot",
+  "Shop/Buy": "Buy",
+  "Shop/GoToPad": "Stand on the pad for this slot",
+  "Shop/NotEnough": "Not enough coins",
+  "Shop/Unavailable": "This action is not available now",
+  "Shop/AlreadyOwned": "This slot is already unlocked"
+}

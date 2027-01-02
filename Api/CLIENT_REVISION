@@ -1,6 +1,6 @@
 # Api/ скопирован из клиента Pixel Combats скриптом tools/sync_api.py. Руками не править.
 # Проверка: python -I -X utf8 tools/sync_api.py --verify-stamp
-client_commit: efc30235d83dd42133868f415d8e5515082713c0
+client_commit: c2c7052070db31fbeec6bba37b5d3001c025fdef
 client_version: 1.806
 files:
 8d8dc64fff41161023dd5c18913605428d3d9879612da40917a4f86d75fc70cc  Basic/ILogService.cs
@@ -68,6 +68,7 @@ de773ced65924a30bc348d02f268d647eb46d5f920c23bd18ebb1514464d80d1  RoomServer/Ser
 bc08af2029fce5b6de6f3814771871ffcb44ba64d4477d8e31bfc115ca1b6ac9  RoomServer/Services/Localization/ILocalizationApi.cs
 91d81ae65064558fc52f4fc223b615473cfd38d07673eee658e5e2935df04a98  RoomServer/Services/Map/IMapService.cs
 f682be93b488f3c45e554b8846c071069d4da6e65aea2cfe588971ade8035957  RoomServer/Services/MapEditor/IMapEditorService.cs
+51a8e87c504bad98eaa88f0f7fb2c69b286a6d2d1e6e9fe364ca8d87a5bbf3c5  RoomServer/Services/ModeUi/IModeUiService.cs
 cf2b99feb037070f56cb374bbb45d0d0133ca54487b8bc8a726c174a329d4ccc  RoomServer/Services/NewGame/INewGameService.cs
 f28234f56e89b8a723e9b17e7e54c7b275493f6d4f62f858586e3c6a71d8c1f3  RoomServer/Services/NewGame/NewGameData.cs
 678433693231c1cd711f1a91e67586fb2ad1f5aca533da54aa200e1307e47cf0  RoomServer/Services/NewGameVote/INewGameVoteService.cs

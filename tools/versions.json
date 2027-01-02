@@ -59,6 +59,7 @@
     "MapEditor": "map-editor.md",
     "IBlockEditData": "map-editor.md",
     "IMapChangeDetails": "map-editor.md",
+    "ModeUi": "mode-ui.md",
     "NewGame": "new-game.md",
     "NewGameVote": "new-game-vote.md",
     "Permissions": "permissions.md",
